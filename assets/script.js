@@ -1141,7 +1141,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (projectCountEl) projectCountEl.textContent = allProjects.length;
     if (loadingEl) loadingEl.style.display = 'none';
     if (grid) grid.style.display = 'block';
-    syncCounts();
     jumpToHash();
   }
 
@@ -1153,7 +1152,6 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'products', name: 'Products & Hardware', blurb: 'Built end to end: a co-founded interview platform, web apps and a refreshable braille display.' },
   ];
   const EARLY = { id: 'early', name: 'Early work', blurb: 'Bootcamps, sprints and coursework from 2022 to 2024.' };
-  let activeTrack = 'all';
 
   function trackHead(t, count, tag) {
     const head = document.createElement('div');
@@ -1185,8 +1183,7 @@ document.addEventListener('DOMContentLoaded', () => {
     grid.style.display = 'block';
 
     const searching = !!(searchInput && searchInput.value.trim());
-    const groups = (activeTrack === 'all' ? TRACKS : TRACKS.filter((t) => t.id === activeTrack));
-    for (const t of groups) {
+    for (const t of TRACKS) {
       const items = filteredProjects.filter((p) => p.track === t.id);
       if (!items.length) continue;
       const sec = document.createElement('section');
@@ -1199,7 +1196,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sec.appendChild(g);
       grid.appendChild(sec);
     }
-    if (activeTrack === 'all') {
+    {
       const early = filteredProjects.filter((p) => p.track === EARLY.id);
       if (early.length) {
         const d = document.createElement('details');
@@ -1408,11 +1405,12 @@ document.addEventListener('DOMContentLoaded', () => {
       return card;
   }
 
-  // Filter projects by the active track and the search box
+  // Filter by tag pill and search; results stay grouped by track
   function filterProjects(){
+    const activeFilter = document.querySelector('.filters .pill.is-active')?.dataset.filter || 'all';
     const searchTerm = searchInput?.value.toLowerCase().trim() || '';
     filteredProjects = allProjects.filter(project => {
-      if (activeTrack !== 'all' && project.track !== activeTrack) return false;
+      if (activeFilter !== 'all' && !project.tags.includes(activeFilter)) return false;
       if (searchTerm) {
         const searchable = `${project.title} ${project.subtitle || ''} ${project.description} ${project.tags.join(' ')} ${project.category}`.toLowerCase();
         if (!searchable.includes(searchTerm)) return false;
@@ -1422,41 +1420,27 @@ document.addEventListener('DOMContentLoaded', () => {
     renderProjects();
   }
 
-  function syncCounts(){
-    document.querySelectorAll('[data-project-tracks] button').forEach((b) => {
-      const id = b.dataset.track;
-      const n = id === 'all' ? allProjects.length : allProjects.filter((p) => p.track === id).length;
-      let c = b.querySelector('.track-n');
-      if (!c) { c = document.createElement('span'); c.className = 'track-n'; b.appendChild(c); }
-      c.textContent = n;
-    });
-  }
-
-  function setTrack(id, push){
-    if (id !== 'all' && !TRACKS.some((t) => t.id === id)) id = 'all';
-    activeTrack = id;
-    document.querySelectorAll('[data-project-tracks] button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.track === id)));
-    if (push) history.replaceState(null, '', id === 'all' ? location.pathname + location.search : '#' + id);
-    filterProjects();
-  }
-
-  // projects.html#xr opens a track; projects.html#some-project scrolls to that card
+  // projects.html#xr scrolls to that track; projects.html#some-project to that card
   function jumpToHash(){
     const h = decodeURIComponent(location.hash.slice(1));
     if (!h) return;
-    if (TRACKS.some((t) => t.id === h)) { setTrack(h, false); return; }
-    // A project in another track: go back to All so its card exists
-    if (!document.getElementById(h) && allProjects.some((p) => p.id === h)) {
+    const known = TRACKS.some((t) => t.id === h) || h === 'early' || allProjects.some((p) => p.id === h);
+    if (!known) return;
+    const id = TRACKS.some((t) => t.id === h) || h === 'early' ? 'track-' + h : h;
+    // Make sure nothing is filtered out, or the target may not exist
+    if (!document.getElementById(id)) {
       if (searchInput) searchInput.value = '';
-      setTrack('all', false);
+      document.querySelectorAll('.filters .pill').forEach((x) => x.classList.toggle('is-active', x.dataset.filter === 'all'));
+      filterProjects();
     }
-    const card = document.getElementById(h);
-    if (card) {
-      const early = card.closest('details');
-      if (early) early.open = true;
-      card.scrollIntoView({ block: 'center' });
-      card.classList.add('is-target');
-      setTimeout(() => card.classList.remove('is-target'), 2200);
+    const el = document.getElementById(id);
+    if (!el) return;
+    const early = el.closest('details') || (el.tagName === 'DETAILS' ? el : null);
+    if (early) early.open = true;
+    el.scrollIntoView({ block: el.classList.contains('img-card') ? 'center' : 'start' });
+    if (el.classList.contains('img-card')) {
+      el.classList.add('is-target');
+      setTimeout(() => el.classList.remove('is-target'), 2200);
     }
   }
 
@@ -1476,7 +1460,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize event handlers
   function initHandlers(){
-    document.querySelectorAll('[data-project-tracks] button').forEach((b) => b.addEventListener('click', () => setTrack(b.dataset.track, true)));
+    const pills = document.querySelectorAll('.filters .pill');
+    pills.forEach(p => p.addEventListener('click', () => {
+      pills.forEach(x => { x.classList.remove('is-active'); x.setAttribute('aria-selected', 'false'); });
+      p.classList.add('is-active'); p.setAttribute('aria-selected', 'true');
+      filterProjects();
+    }));
     addEventListener('hashchange', jumpToHash);
 
     // Search handler
