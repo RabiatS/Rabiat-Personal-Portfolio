@@ -2082,6 +2082,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'planner', name: 'Agent codes', hint: 'The planner knows a few passwords.' },
     { id: 'lost', name: 'Lost in space', hint: 'Go somewhere that does not exist.' },
     { id: 'dont-click', name: 'Do not click', hint: 'Do the one thing you are told not to.' },
+    { id: 'night-shift', name: 'Night shift', hint: 'Leave the page alone for a while.' },
   ];
   const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   const write = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private window */ } };
