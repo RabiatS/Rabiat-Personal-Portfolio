@@ -102,7 +102,7 @@
         <div>
           <h1>Projects</h1>
           <p class="lead" style="margin-top: 16px;">
-            <strong id="projectCount" style="color: var(--primary-readable);"><span class="skeleton sk-num" aria-hidden="true"></span></strong> projects across multiple disciplines
+            <strong id="projectCount" style="color: var(--primary-readable);"><span class="skeleton sk-num" aria-hidden="true"></span></strong> projects in four tracks
           </p>
         </div>
       </div>
@@ -111,15 +111,12 @@
         <input type="search" id="projectSearch" class="project-search" placeholder="Search projects..." 
                aria-label="Search projects"
                >
-        <div class="filters" role="tablist" aria-label="Project filters" style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="pill is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="pill" data-filter="XR" role="tab">XR</button>
-          <button class="pill" data-filter="ML" role="tab">ML</button>
-          <button class="pill" data-filter="Research" role="tab">Research</button>
-          <button class="pill" data-filter="HCI" role="tab">HCI</button>
-          <button class="pill" data-filter="Hardware" role="tab">Hardware</button>
-          <button class="pill" data-filter="Software" role="tab">Software</button>
-          <button class="pill" data-filter="Industry" role="tab">Industry</button>
+        <div class="track-tabs" role="group" aria-label="Project tracks" data-project-tracks>
+          <button type="button" data-track="all" aria-pressed="true">All</button>
+          <button type="button" data-track="xr" aria-pressed="false">XR &amp; Spatial</button>
+          <button type="button" data-track="ai" aria-pressed="false">Applied AI</button>
+          <button type="button" data-track="design" aria-pressed="false">Design &amp; Research</button>
+          <button type="button" data-track="products" aria-pressed="false">Products &amp; Hardware</button>
         </div>
       </div>
 
@@ -132,12 +129,12 @@
           <div class="sk-card"><div class="sk-img skeleton"></div><div class="sk-line skeleton"></div><div class="sk-line skeleton short"></div></div>
           <div class="sk-card"><div class="sk-img skeleton"></div><div class="sk-line skeleton"></div><div class="sk-line skeleton short"></div></div>
         </div>
-        <section class="grid cards-3" id="projectsGrid" style="display:none">
-          <!-- Projects loaded dynamically -->
-        </section>
+        <div id="projectsGrid" style="display:none">
+          <!-- Track groups rendered from assets/projects.json -->
+        </div>
         <div id="noProjects" style="display:none;text-align:center;padding:60px 20px;color:var(--text-muted)">
           <p style="font-size:18px;margin-bottom:8px">No projects found</p>
-          <p style="font-size:14px;color:var(--text-light)">Try adjusting your filters or search terms</p>
+          <p style="font-size:14px;color:var(--text-light)">Try another track or search term</p>
         </div>
       </div>
     </section>

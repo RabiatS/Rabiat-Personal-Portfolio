@@ -22,12 +22,22 @@
 
   // Already shown as permanent cards in the featured grid.
   const FEATURED_IDS = new Set([
-    'amazon-music-capstone',
-    'perspective',
-    'magic-mitts',
-    'assuage',
-    'vr-music-visualizer',
+    'visionpro-wrist-haptics',
     'xr-pain-perception',
+    'magic-mitts',
+    'gazeflow',
+    'ai-music-identifier',
+    'playstation-internship',
+    'assuage',
+    'eyeswipe',
+    'amazon-music-capstone',
+    'watch-swipe-surface',
+    'spotify-research',
+    'ethics-of-meta',
+    'perspective',
+    'true-to-hue',
+    'applied-stem',
+    'text-to-braille',
   ]);
 
   let items = [];

@@ -12,7 +12,7 @@ data = json.loads((root / 'assets/projects.json').read_text(encoding='utf-8'))
 # `template` entries are unwritten stubs and stay out of the live grid.
 shown = [p for p in data['projects'] if p.get('status') != 'template']
 
-KEYS = ['id', 'title', 'subtitle', 'category', 'tags', 'description', 'github',
+KEYS = ['id', 'title', 'subtitle', 'category', 'track', 'tags', 'description', 'github',
         'demo', 'ppt', 'caseStudy', 'status', 'images', 'year']
 
 def emit(p):

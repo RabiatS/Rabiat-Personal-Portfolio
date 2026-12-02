@@ -173,106 +173,276 @@
         <a class="link" href="projects.html">View All →</a>
       </div>
 
-      <div class="grid cards-3">
-        <article class="card img-card feature" data-tags="XR HCI UX Research Software"
-                 style="--img:url('/assets/img/projects/visionpro/hero-pinch.jpg')">
-          <div class="card-body">
-            <h3><a href="case-studies/visionpro-wrist-haptics.html" style="color:inherit">VisionPro Wrist Spatial Feedback</a></h3>
-            <p class="muted">Spatial interfaces tell you what happened by showing you, which fails the moment you look away. Vision Pro sends semantic interaction events, an iPhone relays them, and the Apple Watch decides how each one should feel.</p>
-            <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
-              <span class="tag">XR</span>
-              <span class="tag">HCI</span>
-              <span class="tag">UX</span>
-              <span class="tag">Spatial Intelligence</span>
+      <div class="track-tabs" role="tablist" aria-label="Work tracks" data-track-tabs>
+        <button type="button" role="tab" id="tab-xr" aria-controls="panel-xr" aria-selected="true" tabindex="0">XR &amp; Spatial</button>
+        <button type="button" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" tabindex="-1">Applied AI</button>
+        <button type="button" role="tab" id="tab-design" aria-controls="panel-design" aria-selected="false" tabindex="-1">Design &amp; Research</button>
+        <button type="button" role="tab" id="tab-products" aria-controls="panel-products" aria-selected="false" tabindex="-1">Products &amp; Hardware</button>
+      </div>
+      <div class="track-panel" id="panel-xr" role="tabpanel" aria-labelledby="tab-xr" tabindex="0">
+        <p class="track-blurb muted">Vision Pro, Quest and Unity: haptics, eye tracking and perception research. <a class="link" href="projects.html#xr">All 10 XR &amp; Spatial projects →</a></p>
+        <div class="grid cards-3">
+          <article class="card img-card feature" data-tags="XR HCI UX Spatial Intelligence Research Software"
+                   style="--img:url('/assets/img/projects/visionpro/hero-pinch.jpg')">
+            <div class="card-body">
+              <h3><a href="case-studies/visionpro-wrist-haptics.html" style="color:inherit">VisionPro Wrist Spatial Feedback</a></h3>
+              <p class="muted">Spatial interfaces tell you what happened by showing you, which fails the moment you look away. Vision Pro sends semantic interaction events, an iPhone relays them, and the Apple Watch decides how each one should feel.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">XR</span>
+                <span class="tag">HCI</span>
+                <span class="tag">UX</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="case-studies/visionpro-wrist-haptics.html" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">Case Study ↗</a>
+                <a href="https://github.com/RabiatS/VisionProWristSpatialFeedback" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.8;">GitHub ↗</a>
+              </div>
             </div>
-            <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
-              <a href="case-studies/visionpro-wrist-haptics.html" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">Case Study ↗</a>
-              <a href="https://github.com/RabiatS/VisionProWristSpatialFeedback" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.8;">GitHub ↗</a>
+          </article>
+          <article class="card img-card" data-tags="XR Research HCI Perception"
+                   style="--img:url('/assets/img/projects/xr-pain/laser-peak.jpg')">
+            <div class="card-body">
+              <h3><a href="case-studies/case-study-pain-xr.html" style="color:inherit">XR Pain Perception</a></h3>
+              <p class="muted">The XR side of a CMU lab pain study: a body-tracked virtual arm, visual and sound cues timed to a medical thermode, and pain ratings inside the headset.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">XR</span>
+                <span class="tag">Research</span>
+                <span class="tag">HCI</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="case-studies/case-study-pain-xr.html" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">Case Study ↗</a>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="card img-card" data-font="ember" data-tags="HCI UX Research Product Industry"
-                 style="--img:url('/assets/img/projects/amazon-music-superfan.jpg')">
-          <div class="card-body">
-            <h3><a href="case-studies/case-study-amazon-music.html" style="color:inherit">Amazon Music Adaptive UI</a></h3>
-            <p class="muted">CMU MHCI capstone with Amazon Music: Adaptive UI that recognizes listening loyalty across three fan tiers, without asking fans to broadcast.</p>
-            <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
-              <span class="tag">HCI</span>
-              <span class="tag">UX</span>
-              <span class="tag">Research</span>
+          </article>
+          <article class="card img-card" data-tags="XR Hardware Unity Research"
+                   style="--img:url('/assets/img/mm.png')">
+            <div class="card-body">
+              <h3><a href="case-studies/case-study.html" style="color:inherit">Magic Mitts</a></h3>
+              <p class="muted">1st Place UTSA Tech Symposium • Affordable haptic VR glove with electromagnetic braking. 18% latency reduction, 24% comfort improvement.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">XR</span>
+                <span class="tag">Hardware</span>
+                <span class="tag">Unity</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="case-studies/case-study.html" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">Case Study ↗</a>
+                <a href="https://github.com/RabiatS/MagicMitts---Smart-VR-Gloves" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.8;">GitHub ↗</a>
+              </div>
             </div>
-            <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
-              <a href="case-studies/case-study-amazon-music.html" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">Case Study ↗</a>
-              <a href="files/amazon-music/amazon-music-case-study.pdf" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.8;">PDF ↗</a>
+          </article>
+          <article class="card img-card" data-tags="XR VR Research HCI Hackathon"
+                   style="--img:url('/assets/img/projects/gazeflow image.png')">
+            <div class="card-body">
+              <h3><a href="https://github.com/RabiatS/GazeFlow" target="_blank" rel="noopener" style="color:inherit">GazeFlow – Mosaic of Attention</a></h3>
+              <p class="muted">Tartan Hacks 2025: an XR eye-tracking experience that turns scattered glances into a living mosaic of light.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">XR</span>
+                <span class="tag">VR</span>
+                <span class="tag">Research</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="https://github.com/RabiatS/GazeFlow" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">GitHub ↗</a>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="card img-card" data-tags="Web Data AI 3D"
-                 style="--img:url('/assets/img/projects/perspective.png')">
-          <div class="card-body">
-            <h3><a href="https://github.com/RabiatS/PERSPECTIVE" target="_blank" rel="noopener" style="color:inherit">Perspective</a></h3>
-            <p class="muted">Drag in any dataset (CSV, JSON, GeoJSON, or audio) and an AI agent maps it to the right 3D view. Orbit, explore, and get anomaly pins dropped directly into the scene.</p>
-            <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
-              <span class="tag">3D / R3F</span>
-              <span class="tag">AI</span>
-              <span class="tag">Data Vis</span>
+          </article>
+        </div>
+      </div>
+      <div class="track-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" tabindex="0" hidden>
+        <p class="track-blurb muted">Models that run where they are used: on an iPhone, in a video pipeline, on health data. <a class="link" href="projects.html#ai">All 8 Applied AI projects →</a></p>
+        <div class="grid cards-3">
+          <article class="card img-card feature" data-tags="ML Audio iOS Personal"
+                   style="--img:url('/assets/img/projects/ai-music-identifier/hero.jpg')">
+            <div class="card-body">
+              <h3><a href="case-studies/ai-music-identifier.html" style="color:inherit">AI Music Identifier</a></h3>
+              <p class="muted">Is this song made by a person? A classifier for AI-generated music from ten seconds of audio, running in Core ML on an iPhone with no network. Test AUC 0.984, and 80% recall on a generator it never saw in training.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">ML</span>
+                <span class="tag">Audio</span>
+                <span class="tag">iOS</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="case-studies/ai-music-identifier.html" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">Case Study ↗</a>
+              </div>
             </div>
-            <div style="margin-top: 10px;">
-              <a href="https://github.com/RabiatS/PERSPECTIVE" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.8; font-weight: 600;">GitHub ↗</a>
+          </article>
+          <article class="card img-card" data-tags="ML Data Streaming CV Industry"
+                   style="--img:url('/assets/img/ps.PNG')">
+            <div class="card-body">
+              <h3><a href="case-studies/case-study-ps.html" style="color:inherit">Gameplay Video Score Extraction Pipeline</a></h3>
+              <p class="muted">Applied ML internship at PlayStation: a pipeline that pulls on-screen scores out of long gameplay streams and aligns them to timestamps.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">ML</span>
+                <span class="tag">Data</span>
+                <span class="tag">Streaming</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="case-studies/case-study-ps.html" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">Case Study ↗</a>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="card img-card" data-tags="XR Hardware Unity"
-                 style="--img:url('/assets/img/mm.png')">
-          <div class="card-body">
-            <h3><a href="case-studies/case-study.html" style="color:inherit">Magic Mitts</a></h3>
-            <p class="muted">1st Place UTSA Tech Symposium • Affordable haptic VR glove with electromagnetic braking. 18% latency reduction, 24% comfort improvement.</p>
-            <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
-              <span class="tag">XR</span>
-              <span class="tag">Hardware</span>
-              <span class="tag">Unity</span>
+          </article>
+          <article class="card img-card" data-font="apple" data-tags="ML iOS Health Research"
+                   style="--img:url('/assets/img/projects/assuage-logo.png')">
+            <div class="card-body">
+              <h3><a href="case-studies/case-study-assuage.html" style="color:inherit">Assuage · Health ML</a></h3>
+              <p class="muted">Distress prediction from HealthKit biometrics using logistic regression. 82% test accuracy with CoreML on-device inference.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">ML</span>
+                <span class="tag">iOS</span>
+                <span class="tag">Health</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="case-studies/case-study-assuage.html" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">Case Study ↗</a>
+                <a href="https://github.com/RabiatS/final-project-aimleaders" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.8;">GitHub ↗</a>
+              </div>
             </div>
-            <div style="margin-top: 10px;">
-              <a href="https://github.com/RabiatS/MagicMitts---Smart-VR-Gloves" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.8;">GitHub ↗</a>
+          </article>
+          <article class="card img-card" data-tags="CV HCI Software Personal"
+                   style="--img:url('/assets/img/projects/eyeswipe/hero.jpg')">
+            <div class="card-body">
+              <h3><a href="https://github.com/RabiatS/Eye_tracking_auto_Scroll_navigation" target="_blank" rel="noopener" style="color:inherit">EyeSwipe</a></h3>
+              <p class="muted">On-device gaze navigation for short-form video: a short gaze hold on a screen region triggers the next action, hands free.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">CV</span>
+                <span class="tag">HCI</span>
+                <span class="tag">Software</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="https://github.com/RabiatS/Eye_tracking_auto_Scroll_navigation" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">GitHub ↗</a>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="card img-card" data-font="apple" data-tags="ML iOS Health"
-                 style="--img:url('/assets/img/projects/assuage-logo.png')">
-          <div class="card-body">
-            <h3><a href="case-studies/case-study-assuage.html" style="color:inherit">Assuage · Health ML</a></h3>
-            <p class="muted">Distress prediction from HealthKit biometrics using logistic regression. 82% test accuracy with CoreML on-device inference.</p>
-            <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
-              <span class="tag">ML</span>
-              <span class="tag">iOS</span>
-              <span class="tag">Health</span>
+          </article>
+        </div>
+      </div>
+      <div class="track-panel" id="panel-design" role="tabpanel" aria-labelledby="tab-design" tabindex="0" hidden>
+        <p class="track-blurb muted">Research and interaction design, from the Amazon Music capstone to CMU studies on AI and trust. <a class="link" href="projects.html#design">All 7 Design &amp; Research projects →</a></p>
+        <div class="grid cards-3">
+          <article class="card img-card feature" data-font="ember" data-tags="HCI UX Research Product Industry"
+                   style="--img:url('/assets/img/projects/amazon-music-superfan.jpg')">
+            <div class="card-body">
+              <h3><a href="case-studies/case-study-amazon-music.html" style="color:inherit">Amazon Music Adaptive UI</a></h3>
+              <p class="muted">CMU MHCI capstone with Amazon Music: Adaptive UI that recognizes listening loyalty across three fan tiers, without asking fans to broadcast.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">HCI</span>
+                <span class="tag">UX</span>
+                <span class="tag">Research</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="case-studies/case-study-amazon-music.html" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">Case Study ↗</a>
+                <a href="files/amazon-music/amazon-music-case-study.pdf" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.8;">PDF ↗</a>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="card img-card" data-tags="XR Unity VR"
-                 style="--img:url('/assets/img/projects/VR Mussic Viz.webp')">
-          <div class="card-body">
-            <h3><a href="projects.html#vr-music-visualizer" style="color:inherit">VR Music Visualizer</a></h3>
-            <p class="muted">Audio-reactive 3D environments with gesture input. Quest 2 app built with Unity and Meta XR SDK.</p>
-            <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
-              <span class="tag">XR</span>
-              <span class="tag">Unity</span>
-              <span class="tag">VR</span>
+          </article>
+          <article class="card img-card" data-tags="HCI UX Software Research Personal"
+                   style="--img:url('/assets/img/projects/watch-swipe-surface/hero.jpg')">
+            <div class="card-body">
+              <h3><a href="case-studies/watch-swipe-surface.html" style="color:inherit">watchOS Swipe Surface</a></h3>
+              <p class="muted">The Apple Watch as a palm-sized touch surface, with a haptic engine and a radio link to every other Apple device you carry.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">HCI</span>
+                <span class="tag">UX</span>
+                <span class="tag">Software</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="case-studies/watch-swipe-surface.html" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">Case Study ↗</a>
+                <a href="https://github.com/RabiatS/watchos-swipe-surface" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.8;">GitHub ↗</a>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="card img-card" data-tags="XR Research Perception"
-                 style="--img:url('/assets/img/projects/vr-pain-augmentation-research.png')">
-          <div class="card-body">
-            <h3><a href="case-studies/case-study-pain-xr.html" style="color:inherit">XR Pain Perception</a></h3>
-            <p class="muted">CMU research: Multimodal XR prototypes studying how visual, auditory, and ambient cues influence pain perception.</p>
-            <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
-              <span class="tag">XR</span>
-              <span class="tag">Research</span>
-              <span class="tag">HCI</span>
+          </article>
+          <article class="card img-card" data-tags="HCI Research UX Web"
+                   style="--img:url('/assets/img/projects/spotify-vs-ai-research.png')">
+            <div class="card-body">
+              <h3><a href="case-studies/case-study-spotify.html" style="color:inherit">Spotify vs AI Research Study</a></h3>
+              <p class="muted">How Spotify listeners perceive AI-generated music, and how clearer labels and controls could build trust.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">HCI</span>
+                <span class="tag">Research</span>
+                <span class="tag">UX</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="case-studies/case-study-spotify.html" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">Case Study ↗</a>
+                <a href="https://spotify-vs-ai-research-study.vercel.app/" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.8;">Launch ↗</a>
+                <a href="https://github.com/RabiatS/spotify-vs-ai-research-study" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.8;">GitHub ↗</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+          <article class="card img-card" data-tags="HCI Research UX AI Data"
+                   style="--img:url('/assets/img/projects/ethics-of-meta/card.jpg')">
+            <div class="card-body">
+              <h3><a href="case-studies/ethics-of-meta.html" style="color:inherit">The Ethics of Meta: Everyday AI Auditing</a></h3>
+              <p class="muted">Can everyday people spot harmful behaviour in generative AI? Research on Meta AI, plus a heuristic evaluation and 10 usability sessions on CMU&#x27;s WeAudit tool.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">HCI</span>
+                <span class="tag">Research</span>
+                <span class="tag">UX</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="case-studies/ethics-of-meta.html" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">Case Study ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="track-panel" id="panel-products" role="tabpanel" aria-labelledby="tab-products" tabindex="0" hidden>
+        <p class="track-blurb muted">Built end to end: a co-founded interview platform, web apps and a refreshable braille display. <a class="link" href="projects.html#products">All 5 Products &amp; Hardware projects →</a></p>
+        <div class="grid cards-3">
+          <article class="card img-card feature" data-tags="Web Data AI 3D Personal"
+                   style="--img:url('/assets/img/projects/perspective.png')">
+            <div class="card-body">
+              <h3><a href="https://github.com/RabiatS/PERSPECTIVE" target="_blank" rel="noopener" style="color:inherit">Perspective</a></h3>
+              <p class="muted">Drag in any dataset (CSV, JSON, GeoJSON, or audio) and an AI agent maps it to the right 3D view. Orbit, explore, and get anomaly pins dropped directly into the scene.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">Web</span>
+                <span class="tag">Data</span>
+                <span class="tag">AI</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="https://github.com/RabiatS/PERSPECTIVE" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card img-card" data-tags="Web Software HCI Personal"
+                   style="--img:url('/assets/img/projects/truetohue.png')">
+            <div class="card-body">
+              <h3><a href="https://rabiats.github.io/True-to-hue/" target="_blank" rel="noopener" style="color:inherit">True to Hue</a></h3>
+              <p class="muted">Turns product context, color preferences and reference images into a brand color system, with live CSS variables, handoff exports and accessibility checks.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">Web</span>
+                <span class="tag">Software</span>
+                <span class="tag">HCI</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="https://rabiats.github.io/True-to-hue/" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">Launch ↗</a>
+                <a href="https://github.com/RabiatS/True-to-hue" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.8;">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="card img-card" data-tags="Web ML Product Industry"
+                   style="--img:url('/assets/img/projects/appliedSTEM_img.png')">
+            <div class="card-body">
+              <h3>Applied STEM Platform</h3>
+              <p class="muted">Co-founded an AI technical interview platform where candidates design circuits on a React/TypeScript canvas backed by a FastAPI simulator.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">Web</span>
+                <span class="tag">ML</span>
+                <span class="tag">Product</span>
+              </div>
+            </div>
+          </article>
+          <article class="card img-card" data-tags="Hardware ML Research Personal"
+                   style="--img:url('/assets/img/projects/text-to-braille/hero-text.jpg')">
+            <div class="card-body">
+              <h3><a href="https://github.com/RabiatS/text-to-physical-adaptive-braille" target="_blank" rel="noopener" style="color:inherit">Text to Braille</a></h3>
+              <p class="muted">An adaptive refreshable braille display. Translation is solved; the hard part is deciding what deserves 20 to 40 cells when speech outruns touch reading.</p>
+              <div class="badges" style="margin-top: 12px; justify-content: flex-start;">
+                <span class="tag">Hardware</span>
+                <span class="tag">ML</span>
+                <span class="tag">Research</span>
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="https://github.com/RabiatS/text-to-physical-adaptive-braille" target="_blank" rel="noopener" style="font-size: 13px; color: inherit; opacity: 0.9; font-weight: 600;">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
 
       <!-- Rotating spotlight: gives projects outside the featured six some airtime.

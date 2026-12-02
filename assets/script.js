@@ -1069,40 +1069,40 @@ document.addEventListener('DOMContentLoaded', () => {
   // GENERATED from assets/projects.json - do not hand-edit.
   // Offline/file:// fallback used when fetch() of the JSON is unavailable.
   const EMBEDDED_PROJECTS = [
-    {id:"watch-swipe-surface",title:"watchOS Swipe Surface",subtitle:"The Apple Watch as a touch surface for other Apple devices",category:"Research / HCI",tags:["HCI", "UX", "Software", "Research", "Personal"],description:"The Apple Watch is sold as a health tracker that happens to have a screen. This treats it as the opposite: a very small touch surface that happens to be worn. Take away the strap and the sensors and what remains is a palm-sized puck with a bright touchscreen, a haptic engine and a radio link to every other Apple device its owner carries.",github:"https://github.com/RabiatS/watchos-swipe-surface",demo:null,caseStudy:"case-studies/watch-swipe-surface.html",status:"in-progress",images:["assets/img/projects/watch-swipe-surface/hero.jpg"],year:"2026"},
-    {id:"lantern",title:"Lantern",subtitle:"A language model that lives on your phone",category:"iOS / Health / ML Deployment",tags:["ML", "Software", "HCI", "Personal"],description:"An iPhone app that runs a quantized LLM entirely on the phone with MLX Swift. No server, no API key, no account. After the weights download once it works in airplane mode, and the readout on screen shows what that costs while it writes: tokens per second, memory in use, and the thermal state.",github:"https://github.com/RabiatS/lantern",demo:null,caseStudy:"case-studies/lantern.html",status:"in-progress",images:["assets/img/projects/lantern/chat.jpg"],year:"2026"},
-    {id:"ember",title:"Ember",subtitle:"Photos for a small circle, gone in a week",category:"Mobile / Product",tags:["Software", "HCI", "Product", "Personal"],description:"A private photo app for a handful of friends. A drop lasts a week, loses resolution as it ages, then lifts away into drifting light and is gone. Every drop is sealed under its own key before it leaves the phone, and expiry destroys that key, so whatever bytes survive anywhere are noise.",github:"https://github.com/RabiatS/ember",demo:null,caseStudy:"case-studies/ember.html",status:"complete",images:["assets/img/projects/ember/wordmark-ember.jpg"],year:"2026"},
-    {id:"visionpro-wrist-haptics",title:"VisionPro Wrist Spatial Feedback",subtitle:"Apple Watch haptics for Vision Pro interactions",category:"XR / Unity / Immersive",tags:["XR", "HCI", "UX", "Spatial Intelligence", "Research", "Software"],description:"Spatial interfaces tell you what happened by showing you. That fails the moment you are looking somewhere else. This turns Vision Pro interaction events into brief, semantic Apple Watch haptics, so you can feel selection, progress, success and failure instead of having to watch for them.",github:"https://github.com/RabiatS/VisionProWristSpatialFeedback",demo:null,caseStudy:"case-studies/visionpro-wrist-haptics.html",status:"complete",images:["assets/img/projects/visionpro/hero-pinch.jpg"],year:"2026"},
-    {id:"ai-deployment-gap",title:"The AI Deployment Gap",subtitle:"Essay and study prototype on task-embedded affordances",category:"Research / HCI",tags:["Research", "HCI", "Software", "Personal"],description:"We ship new models faster than anyone learns what the last ones could already do. A long essay on why that gap is an interface problem rather than a capability one, plus a two-condition study prototype that tests a task-first alternative to the blank chat box.",github:null,demo:null,caseStudy:"case-studies/ai-deployment-gap.html",status:"in-progress",images:["assets/img/projects/ai-deployment-gap/hero.jpg"],year:"2026"},
-    {id:"text-to-braille",title:"Text to Braille",subtitle:"Adaptive refreshable braille display",category:"Hardware / Embedded",tags:["Hardware", "ML", "Research", "Personal"],description:"Text to braille translation is already solved. The unsolved problem is bandwidth: braille reads at about 125 wpm through a 20 to 40 character slit while speech arrives at about 150 wpm, so a deafblind reader in a live conversation falls behind and never catches up. Deciding what deserves the cells is the part worth building.",github:"https://github.com/RabiatS/text-to-physical-adaptive-braille",demo:null,caseStudy:null,status:"in-progress",images:["assets/img/projects/text-to-braille/hero-text.jpg"],year:"2026"},
-    {id:"eyeswipe",title:"EyeSwipe",subtitle:"On-device gaze navigation for short-form video",category:"iOS / Health / ML Deployment",tags:["CV", "HCI", "Software", "Personal"],description:"Auto-scroll is fine for passive watching, but that is not how people actually move through short-form content. Most of the time we skip, and skipping is still manual. EyeSwipe maps a short gaze hold on a screen region to the next action, so navigation is hands free.",github:"https://github.com/RabiatS/Eye_tracking_auto_Scroll_navigation",demo:null,caseStudy:null,status:"in-progress",images:["assets/img/projects/eyeswipe/hero.jpg"],year:"2026"},
-    {id:"local-multimodal-memory",title:"Local Multimodal Memory Explorer",subtitle:"Private on-device semantic photo search",category:"iOS / Health / ML Deployment",tags:["ML", "HCI", "Research", "Personal"],description:"Can a private, on-device multimodal index help people rediscover their own moments more naturally than albums and folders, while still letting them see and correct what the AI inferred? A native SwiftUI prototype that indexes photos and written reflections locally and shows why each result came back.",github:"https://github.com/RabiatS/LocalMultimodalMemoryExplorer",demo:null,caseStudy:null,status:"in-progress",images:["assets/img/projects/local-multimodal-memory/hero.jpg"],year:"2026"},
-    {id:"amazon-music-capstone",title:"Amazon Music Adaptive UI",subtitle:"CMU MHCI Capstone · Jan – Jul 2026",category:"Research / HCI",tags:["HCI", "UX", "Research", "Product", "Industry"],description:"Seven-month Amazon Music–sponsored MHCI capstone: Adaptive UI that reshapes the artist page by listening loyalty so fans feel recognized without being asked to broadcast.",github:null,demo:"files/amazon-music/amazon-music-case-study.pdf",caseStudy:"case-studies/case-study-amazon-music.html",status:"complete",images:["assets/img/projects/amazon-music.png"],year:"2026"},
-    {id:"cmu-mhci-sticky-counter",title:"CMU MHCI Sticky Note Counter",subtitle:"Interactive Physics Observatory",category:"Web / Full-Stack / Product",tags:["Web", "HCI", "Research", "Personal"],description:"A live-updating observatory estimating the total sticky notes used by every CMU MHCI cohort since 2012, complete with physics-based animations, year-by-year breakdowns, and a real-time counter.",github:null,demo:"sticky-counter.html",caseStudy:null,status:"complete",images:["assets/img/stickyobservatory.png"],year:"2026"},
-    {id:"perspective",title:"Perspective",subtitle:"A Spatial Canvas for Your Data",category:"Web / Full-Stack / Product",tags:["Web", "Data", "AI", "3D", "Personal"],description:"Most data visualization tools default to 2D because it's the safe, familiar option. But a lot of data (geographic distributions, network graphs, frequency analysis, surface topologies) actually lives in three dimensions, and flattening it means losing information. Drag in a file (CSV, JSON, GeoJSON, or audio), an AI agent classifies it and maps it to the right 3D chart type, and you're immediately in a navigable scene you can orbit, zoom, and explore.",github:"https://github.com/RabiatS/PERSPECTIVE",demo:null,caseStudy:null,status:"complete",images:["assets/img/projects/perspective.png"],year:"2026"},
-    {id:"true-to-hue",title:"True to Hue",subtitle:"AI-assisted color design system starter",category:"Web / Full-Stack / Product",tags:["Web", "Software", "HCI", "Personal"],description:"Web app that turns product context, color preferences, light/dark mode, and optional reference images into a structured brand color system, then refine in a studio with live CSS variables, handoff exports, and accessibility checks.",github:"https://github.com/RabiatS/True-to-hue",demo:"https://rabiats.github.io/True-to-hue/",caseStudy:null,status:"complete",images:["assets/img/projects/truetohue.png"],year:"2026"},
-    {id:"xr-pain-perception",title:"XR Pain Augmentation Research",subtitle:"CMU Augmented Perception Lab · Sep 2025 to Aug 2026",category:"XR / Unity / Immersive",tags:["XR", "Research", "HCI", "Perception"],description:"The XR side of a lab pain study: a body-tracked virtual arm, visual and sound cues timed to a medical thermode, and pain ratings inside the headset, from independent study to participant pilots.",github:null,demo:null,caseStudy:"case-studies/case-study-pain-xr.html",status:"complete",images:["assets/img/projects/xr-pain/laser-peak.jpg"],year:"2025-2026"},
-    {id:"spotify-research",title:"Spotify vs AI Research Study",subtitle:"UCRE · User-Centered Research and Evaluation · Fall 2025",category:"Web / Full-Stack / Product",tags:["HCI", "Research", "UX", "Web"],description:"A UX research and design project exploring how Spotify listeners perceive AI-generated music, and how clearer labeling and controls can build trust in the listening experience.",github:"https://github.com/RabiatS/spotify-vs-ai-research-study",demo:"https://spotify-vs-ai-research-study.vercel.app/",caseStudy:"case-studies/case-study-spotify.html",status:"complete",images:["assets/img/projects/spotify-vs-ai-research.png"],year:"2025"},
-    {id:"ethics-of-meta",title:"The Ethics of Meta: Everyday AI Auditing",subtitle:"UCRE · User-Centered Research and Evaluation · Fall 2025",category:"Research / HCI",tags:["HCI", "Research", "UX", "AI", "Data"],description:"Can everyday people spot and report harmful behaviour in generative AI? Hands-on research on Meta AI, an analysis of WeAudit's bias survey, and a heuristic evaluation and 10 usability sessions on CMU's WeAudit TAIGA auditing tool.",github:null,demo:null,caseStudy:"case-studies/ethics-of-meta.html",status:"complete",images:["assets/img/projects/ethics-of-meta/card.jpg"],year:"2025"},
-    {id:"ctrl-alt-elite",title:"Semi-Autonomous E-Scooter Control System",subtitle:"IXD · Interaction Design Fundamentals · Fall 2025",category:"Research / HCI",tags:["HCI", "UX", "Product", "Hardware", "Design"],description:"End-to-end interaction design for Hyundai’s Level 2 semi-autonomous electric scooter: research-driven physical controls, a child-facing rider dashboard, and a parent oversight app (geofencing, speed limits, walkie-talkie), plus CAD handlebar concepts and a functional prototype.",github:null,demo:"files/ctrl-alt-elite/ctrl-alt-elite-deliverables.pdf",ppt:"files/ctrl-alt-elite/ctrl-alt-elite-deliverables.pptx",caseStudy:null,status:"complete",images:["assets/img/projects/scooter-parental-control-ui.png", "assets/img/projects/scooter-prototype.png", "assets/img/projects/scooter-handlebar-cad-1.png", "assets/img/projects/scooter-handlebar-cad-2.png"],year:"2025"},
-    {id:"gazeflow",title:"GazeFlow – Mosaic of Attention",subtitle:"Tartan Hacks 2025 · XR Eye-Tracking Experience",category:"XR / Unity / Immersive",tags:["XR", "VR", "Research", "HCI", "Hackathon"],description:"XR eye-tracking experience that turns scattered glances into a living mosaic of light. Explores how fragmented visual moments can be measured and re-shaped into clearer pictures in virtual space.",github:"https://github.com/RabiatS/GazeFlow",demo:null,caseStudy:null,status:"complete",images:["assets/img/projects/gazeflow image.png"],year:"2025"},
-    {id:"playstation-internship",title:"Gameplay Video Score Extraction Pipeline",subtitle:"Applied ML Intern · PlayStation (SIE)",category:"Applied ML / CV / Video",tags:["ML", "Data", "Streaming", "CV", "Industry"],description:"Built an end-to-end pipeline to extract on-screen gameplay scores from long-form streaming videos and align scores to timestamps for validation and downstream analytics.",github:null,demo:null,caseStudy:"case-studies/case-study-ps.html",status:"complete",images:["assets/img/ps.PNG"],year:"2025"},
-    {id:"multimodal-pipeline",title:"Multimodal Unstructured Data Pipeline",subtitle:"Production-Ready Video/Audio/Sensor Processing",category:"Applied ML / CV / Video",tags:["ML", "Data", "CV", "Audio", "Personal"],description:"A modular pipeline that converts unstructured video, audio, and sensor/time-series data into structured, timestamped events with metadata.",github:"https://github.com/RabiatS",demo:null,caseStudy:null,status:"complete",images:["assets/img/projects/Multimodalstructred pipleiline.png"],year:"2024"},
-    {id:"yolov5-car-detection",title:"YOLOv5 Car Detection",subtitle:"Real-Time Vehicle Detection from Video",category:"Applied ML / CV / Video",tags:["ML", "CV", "Personal"],description:"Built vehicle detection from video using YOLOv5 with real-time inference using OpenCV.",github:"https://github.com/RabiatS/Pytorch_car_detection_model",demo:null,caseStudy:null,status:"complete",images:[],year:"2024"},
-    {id:"ai-music-identifier",title:"AI Music Identifier",subtitle:"Is this song made by a person? On-device, offline",category:"Applied ML / CV / Video",tags:["ML", "Audio", "iOS", "Personal"],description:"A binary classifier for AI-generated music from ten seconds of audio, exported to Core ML and run on an iPhone with no network. Test AUC 0.984, and 80% recall on a generator it was never trained on.",github:null,demo:null,caseStudy:"case-studies/ai-music-identifier.html",status:"complete",images:["assets/img/projects/ai-music-identifier/hero.jpg"],year:"2026"},
-    {id:"magic-mitts",title:"Magic Mitts",subtitle:"Affordable Haptic VR Gloves",category:"XR / Unity / Immersive",tags:["XR", "Hardware", "Unity", "Research"],description:"Led cross-functional team to build affordable haptic glove with flex sensors and electromagnetic braking; integrated real-time interaction in Unity/C#.",github:"https://github.com/RabiatS/MagicMitts---Smart-VR-Gloves",demo:null,caseStudy:"case-studies/case-study.html",status:"complete",images:["assets/img/mm.png"],year:"2024"},
-    {id:"vr-music-visualizer",title:"VR Music Visualizer",subtitle:"Audio-Reactive 3D Environments",category:"XR / Unity / Immersive",tags:["XR", "Unity", "VR", "Personal"],description:"Reactive 3D visuals that respond to audio (bass/treble/mid/vocals) with planned hand tracking interactions.",github:"https://github.com/RabiatS/VR-music-visualizer",demo:null,caseStudy:null,status:"complete",images:["assets/img/projects/VR Mussic Viz.webp"],year:"2024"},
-    {id:"weeping-angel-vr",title:"Weeping Angel VR",subtitle:"Don't Blink Experience",category:"XR / Unity / Immersive",tags:["XR", "Unity", "VR", "Personal"],description:"VR experience where objects/characters move closer when not directly observed, implementing the 'weeping angel' mechanic.",github:"https://github.com/RabiatS/Weeping_angel_VR",demo:null,caseStudy:null,status:"complete",images:[],year:"2024"},
-    {id:"ar-guided-journeys",title:"AR Guided Journeys",subtitle:"Quest 3 Mixed Reality Navigation",category:"XR / Unity / Immersive",tags:["XR", "AR", "Unity", "Personal"],description:"Quest 3 mixed reality indoor navigation and learning app where users follow AR paths and get informative content along the way.",github:"https://github.com/RabiatS/AR-Guided-Journeys-Interactive-Learning",demo:null,caseStudy:null,status:"complete",images:[],year:"2024"},
-    {id:"vr-data-visualization",title:"VR Interactive Data Visualization",subtitle:"3D Graph Exploration with AIML",category:"XR / Unity / Immersive",tags:["XR", "VR", "Data", "ML", "Personal"],description:"VR system for exploring graphs and datasets in 3D space, aiming for immersive and collaborative data analysis.",github:"https://github.com/RabiatS/VR-Interactive-Data-Visualization-with-AIML",demo:null,caseStudy:null,status:"complete",images:[],year:"2024"},
-    {id:"hand-controlled-visuals",title:"Hand-Controlled Visuals",subtitle:"OpenCV MediaPipe Visualizer",category:"XR / Unity / Immersive",tags:["CV", "XR", "Personal"],description:"Python hand-tracking visualizer with four effects (kaleidoscope particles, aurora, ripple rings, animated EKG) controlled by finger openness per hand.",github:"https://github.com/RabiatS/Hand-Controlled-Visuals-OpenCV-MediaPipe-",demo:null,caseStudy:null,status:"complete",images:[],year:"2024"},
-    {id:"assuage",title:"Assuage",subtitle:"ML Distress Prediction (iOS + HealthKit)",category:"iOS / Health / ML Deployment",tags:["ML", "iOS", "Health", "Research"],description:"Logistic regression to predict distress level from HealthKit biometrics; 82% test accuracy.",github:"https://github.com/RabiatS/final-project-aimleaders",demo:null,caseStudy:"case-studies/case-study-assuage.html",status:"complete",images:["assets/img/projects/assuage-logo.png"],year:"2024"},
-    {id:"talky-talky",title:"Talky Talky",subtitle:"Audio-Responsive Web App",category:"Web / Full-Stack / Product",tags:["Web", "Early", "Product"],description:"Audio-responsive web app for non-verbal kids; Google Text-to-Speech integration.",github:"https://github.com/RabiatS/software-product-sprint-2022",demo:null,caseStudy:null,status:"complete",images:[],year:"2022"},
-    {id:"applied-stem",title:"Applied STEM Platform",subtitle:"Co-founder / AI & Full-Stack Engineer",category:"Web / Full-Stack / Product",tags:["Web", "ML", "Product", "Industry"],description:"Built an AI-powered technical interview platform where users design circuits on an interactive React/TypeScript canvas with a FastAPI backend for simulation and analysis.",github:null,demo:null,caseStudy:null,status:"complete",images:["assets/img/projects/appliedSTEM_img.png"],year:"2024"},
-    {id:"task-manager",title:"Task Manager App",subtitle:"Android Journaling & Cloud Sync",category:"Web / Full-Stack / Product",tags:["Android", "Web", "Early"],description:"Android app in Java using Firebase and SQLite; journaling, authentication, cloud sync; team project with Jira/Confluence.",github:"https://github.com/RabiatS/TaskManager-CS3443",demo:null,caseStudy:null,status:"complete",images:[],year:"2023"},
-    {id:"vr-content-analysis",title:"VR Content Analysis",subtitle:"AI-Empowered Safety Research",category:"Research / HCI",tags:["Research", "HCI", "XR", "ML"],description:"Conducted research on AI-empowered VR content analysis to address harassment and safety issues across social VR platforms.",github:null,demo:null,caseStudy:null,status:"complete",images:[],year:"2023-2024"},
-    {id:"apple-nacme-projects",title:"Apple NACME AIML Intensive",subtitle:"35 Projects · 8-Week Bootcamp",category:"Early Work / Learning",tags:["ML", "Early", "Learning"],description:"Completed 35 projects during 8-week intensive covering Python fundamentals, data analysis, ML foundations, regression, classification, deep learning, and advanced ML topics.",github:"https://github.com/RabiatS",demo:null,caseStudy:null,status:"complete",images:["assets/img/projects/apple-nacme.png"],year:"2024"},
-    {id:"titanic-ml",title:"Titanic Survival Prediction",subtitle:"Classic ML Analysis",category:"Early Work / Learning",tags:["ML", "Early", "Learning"],description:"Machine learning analysis predicting Titanic passenger survival using logistic regression, decision trees, or ensemble methods.",github:"https://github.com/RabiatS/titanic_survivers_ml",demo:null,caseStudy:null,status:"complete",images:[],year:"2024"}
+    {id:"watch-swipe-surface",title:"watchOS Swipe Surface",subtitle:"The Apple Watch as a touch surface for other Apple devices",category:"Research / HCI",track:"design",tags:["HCI", "UX", "Software", "Research", "Personal"],description:"The Apple Watch is sold as a health tracker that happens to have a screen. This treats it as the opposite: a very small touch surface that happens to be worn. Take away the strap and the sensors and what remains is a palm-sized puck with a bright touchscreen, a haptic engine and a radio link to every other Apple device its owner carries.",github:"https://github.com/RabiatS/watchos-swipe-surface",demo:null,caseStudy:"case-studies/watch-swipe-surface.html",status:"in-progress",images:["assets/img/projects/watch-swipe-surface/hero.jpg"],year:"2026"},
+    {id:"lantern",title:"Lantern",subtitle:"A language model that lives on your phone",category:"iOS / Health / ML Deployment",track:"ai",tags:["ML", "Software", "HCI", "Personal"],description:"An iPhone app that runs a quantized LLM entirely on the phone with MLX Swift. No server, no API key, no account. After the weights download once it works in airplane mode, and the readout on screen shows what that costs while it writes: tokens per second, memory in use, and the thermal state.",github:"https://github.com/RabiatS/lantern",demo:null,caseStudy:"case-studies/lantern.html",status:"in-progress",images:["assets/img/projects/lantern/chat.jpg"],year:"2026"},
+    {id:"ember",title:"Ember",subtitle:"Photos for a small circle, gone in a week",category:"Mobile / Product",track:"products",tags:["Software", "HCI", "Product", "Personal"],description:"A private photo app for a handful of friends. A drop lasts a week, loses resolution as it ages, then lifts away into drifting light and is gone. Every drop is sealed under its own key before it leaves the phone, and expiry destroys that key, so whatever bytes survive anywhere are noise.",github:"https://github.com/RabiatS/ember",demo:null,caseStudy:"case-studies/ember.html",status:"complete",images:["assets/img/projects/ember/wordmark-ember.jpg"],year:"2026"},
+    {id:"visionpro-wrist-haptics",title:"VisionPro Wrist Spatial Feedback",subtitle:"Apple Watch haptics for Vision Pro interactions",category:"XR / Unity / Immersive",track:"xr",tags:["XR", "HCI", "UX", "Spatial Intelligence", "Research", "Software"],description:"Spatial interfaces tell you what happened by showing you. That fails the moment you are looking somewhere else. This turns Vision Pro interaction events into brief, semantic Apple Watch haptics, so you can feel selection, progress, success and failure instead of having to watch for them.",github:"https://github.com/RabiatS/VisionProWristSpatialFeedback",demo:null,caseStudy:"case-studies/visionpro-wrist-haptics.html",status:"complete",images:["assets/img/projects/visionpro/hero-pinch.jpg"],year:"2026"},
+    {id:"ai-deployment-gap",title:"The AI Deployment Gap",subtitle:"Essay and study prototype on task-embedded affordances",category:"Research / HCI",track:"design",tags:["Research", "HCI", "Software", "Personal"],description:"We ship new models faster than anyone learns what the last ones could already do. A long essay on why that gap is an interface problem rather than a capability one, plus a two-condition study prototype that tests a task-first alternative to the blank chat box.",github:null,demo:null,caseStudy:"case-studies/ai-deployment-gap.html",status:"in-progress",images:["assets/img/projects/ai-deployment-gap/hero.jpg"],year:"2026"},
+    {id:"text-to-braille",title:"Text to Braille",subtitle:"Adaptive refreshable braille display",category:"Hardware / Embedded",track:"products",tags:["Hardware", "ML", "Research", "Personal"],description:"Text to braille translation is already solved. The unsolved problem is bandwidth: braille reads at about 125 wpm through a 20 to 40 character slit while speech arrives at about 150 wpm, so a deafblind reader in a live conversation falls behind and never catches up. Deciding what deserves the cells is the part worth building.",github:"https://github.com/RabiatS/text-to-physical-adaptive-braille",demo:null,caseStudy:null,status:"in-progress",images:["assets/img/projects/text-to-braille/hero-text.jpg"],year:"2026"},
+    {id:"eyeswipe",title:"EyeSwipe",subtitle:"On-device gaze navigation for short-form video",category:"iOS / Health / ML Deployment",track:"ai",tags:["CV", "HCI", "Software", "Personal"],description:"Auto-scroll is fine for passive watching, but that is not how people actually move through short-form content. Most of the time we skip, and skipping is still manual. EyeSwipe maps a short gaze hold on a screen region to the next action, so navigation is hands free.",github:"https://github.com/RabiatS/Eye_tracking_auto_Scroll_navigation",demo:null,caseStudy:null,status:"in-progress",images:["assets/img/projects/eyeswipe/hero.jpg"],year:"2026"},
+    {id:"local-multimodal-memory",title:"Local Multimodal Memory Explorer",subtitle:"Private on-device semantic photo search",category:"iOS / Health / ML Deployment",track:"ai",tags:["ML", "HCI", "Research", "Personal"],description:"Can a private, on-device multimodal index help people rediscover their own moments more naturally than albums and folders, while still letting them see and correct what the AI inferred? A native SwiftUI prototype that indexes photos and written reflections locally and shows why each result came back.",github:"https://github.com/RabiatS/LocalMultimodalMemoryExplorer",demo:null,caseStudy:null,status:"in-progress",images:["assets/img/projects/local-multimodal-memory/hero.jpg"],year:"2026"},
+    {id:"amazon-music-capstone",title:"Amazon Music Adaptive UI",subtitle:"CMU MHCI Capstone · Jan – Jul 2026",category:"Research / HCI",track:"design",tags:["HCI", "UX", "Research", "Product", "Industry"],description:"Seven-month Amazon Music–sponsored MHCI capstone: Adaptive UI that reshapes the artist page by listening loyalty so fans feel recognized without being asked to broadcast.",github:null,demo:"files/amazon-music/amazon-music-case-study.pdf",caseStudy:"case-studies/case-study-amazon-music.html",status:"complete",images:["assets/img/projects/amazon-music.png"],year:"2026"},
+    {id:"cmu-mhci-sticky-counter",title:"CMU MHCI Sticky Note Counter",subtitle:"Interactive Physics Observatory",category:"Web / Full-Stack / Product",track:"design",tags:["Web", "HCI", "Research", "Personal"],description:"A live-updating observatory estimating the total sticky notes used by every CMU MHCI cohort since 2012, complete with physics-based animations, year-by-year breakdowns, and a real-time counter.",github:null,demo:"sticky-counter.html",caseStudy:null,status:"complete",images:["assets/img/stickyobservatory.png"],year:"2026"},
+    {id:"perspective",title:"Perspective",subtitle:"A Spatial Canvas for Your Data",category:"Web / Full-Stack / Product",track:"products",tags:["Web", "Data", "AI", "3D", "Personal"],description:"Most data visualization tools default to 2D because it's the safe, familiar option. But a lot of data (geographic distributions, network graphs, frequency analysis, surface topologies) actually lives in three dimensions, and flattening it means losing information. Drag in a file (CSV, JSON, GeoJSON, or audio), an AI agent classifies it and maps it to the right 3D chart type, and you're immediately in a navigable scene you can orbit, zoom, and explore.",github:"https://github.com/RabiatS/PERSPECTIVE",demo:null,caseStudy:null,status:"complete",images:["assets/img/projects/perspective.png"],year:"2026"},
+    {id:"true-to-hue",title:"True to Hue",subtitle:"AI-assisted color design system starter",category:"Web / Full-Stack / Product",track:"products",tags:["Web", "Software", "HCI", "Personal"],description:"Web app that turns product context, color preferences, light/dark mode, and optional reference images into a structured brand color system, then refine in a studio with live CSS variables, handoff exports, and accessibility checks.",github:"https://github.com/RabiatS/True-to-hue",demo:"https://rabiats.github.io/True-to-hue/",caseStudy:null,status:"complete",images:["assets/img/projects/truetohue.png"],year:"2026"},
+    {id:"xr-pain-perception",title:"XR Pain Augmentation Research",subtitle:"CMU Augmented Perception Lab · Sep 2025 to Aug 2026",category:"XR / Unity / Immersive",track:"xr",tags:["XR", "Research", "HCI", "Perception"],description:"The XR side of a lab pain study: a body-tracked virtual arm, visual and sound cues timed to a medical thermode, and pain ratings inside the headset, from independent study to participant pilots.",github:null,demo:null,caseStudy:"case-studies/case-study-pain-xr.html",status:"complete",images:["assets/img/projects/xr-pain/laser-peak.jpg"],year:"2025-2026"},
+    {id:"spotify-research",title:"Spotify vs AI Research Study",subtitle:"UCRE · User-Centered Research and Evaluation · Fall 2025",category:"Web / Full-Stack / Product",track:"design",tags:["HCI", "Research", "UX", "Web"],description:"A UX research and design project exploring how Spotify listeners perceive AI-generated music, and how clearer labeling and controls can build trust in the listening experience.",github:"https://github.com/RabiatS/spotify-vs-ai-research-study",demo:"https://spotify-vs-ai-research-study.vercel.app/",caseStudy:"case-studies/case-study-spotify.html",status:"complete",images:["assets/img/projects/spotify-vs-ai-research.png"],year:"2025"},
+    {id:"ethics-of-meta",title:"The Ethics of Meta: Everyday AI Auditing",subtitle:"UCRE · User-Centered Research and Evaluation · Fall 2025",category:"Research / HCI",track:"design",tags:["HCI", "Research", "UX", "AI", "Data"],description:"Can everyday people spot and report harmful behaviour in generative AI? Hands-on research on Meta AI, an analysis of WeAudit's bias survey, and a heuristic evaluation and 10 usability sessions on CMU's WeAudit TAIGA auditing tool.",github:null,demo:null,caseStudy:"case-studies/ethics-of-meta.html",status:"complete",images:["assets/img/projects/ethics-of-meta/card.jpg"],year:"2025"},
+    {id:"ctrl-alt-elite",title:"Semi-Autonomous E-Scooter Control System",subtitle:"IXD · Interaction Design Fundamentals · Fall 2025",category:"Research / HCI",track:"design",tags:["HCI", "UX", "Product", "Hardware", "Design"],description:"End-to-end interaction design for Hyundai’s Level 2 semi-autonomous electric scooter: research-driven physical controls, a child-facing rider dashboard, and a parent oversight app (geofencing, speed limits, walkie-talkie), plus CAD handlebar concepts and a functional prototype.",github:null,demo:"files/ctrl-alt-elite/ctrl-alt-elite-deliverables.pdf",ppt:"files/ctrl-alt-elite/ctrl-alt-elite-deliverables.pptx",caseStudy:null,status:"complete",images:["assets/img/projects/scooter-parental-control-ui.png", "assets/img/projects/scooter-prototype.png", "assets/img/projects/scooter-handlebar-cad-1.png", "assets/img/projects/scooter-handlebar-cad-2.png"],year:"2025"},
+    {id:"gazeflow",title:"GazeFlow – Mosaic of Attention",subtitle:"Tartan Hacks 2025 · XR Eye-Tracking Experience",category:"XR / Unity / Immersive",track:"xr",tags:["XR", "VR", "Research", "HCI", "Hackathon"],description:"XR eye-tracking experience that turns scattered glances into a living mosaic of light. Explores how fragmented visual moments can be measured and re-shaped into clearer pictures in virtual space.",github:"https://github.com/RabiatS/GazeFlow",demo:null,caseStudy:null,status:"complete",images:["assets/img/projects/gazeflow image.png"],year:"2025"},
+    {id:"playstation-internship",title:"Gameplay Video Score Extraction Pipeline",subtitle:"Applied ML Intern · PlayStation (SIE)",category:"Applied ML / CV / Video",track:"ai",tags:["ML", "Data", "Streaming", "CV", "Industry"],description:"Built an end-to-end pipeline to extract on-screen gameplay scores from long-form streaming videos and align scores to timestamps for validation and downstream analytics.",github:null,demo:null,caseStudy:"case-studies/case-study-ps.html",status:"complete",images:["assets/img/ps.PNG"],year:"2025"},
+    {id:"multimodal-pipeline",title:"Multimodal Unstructured Data Pipeline",subtitle:"Production-Ready Video/Audio/Sensor Processing",category:"Applied ML / CV / Video",track:"ai",tags:["ML", "Data", "CV", "Audio", "Personal"],description:"A modular pipeline that converts unstructured video, audio, and sensor/time-series data into structured, timestamped events with metadata.",github:"https://github.com/RabiatS",demo:null,caseStudy:null,status:"complete",images:["assets/img/projects/Multimodalstructred pipleiline.png"],year:"2024"},
+    {id:"yolov5-car-detection",title:"YOLOv5 Car Detection",subtitle:"Real-Time Vehicle Detection from Video",category:"Applied ML / CV / Video",track:"ai",tags:["ML", "CV", "Personal"],description:"Built vehicle detection from video using YOLOv5 with real-time inference using OpenCV.",github:"https://github.com/RabiatS/Pytorch_car_detection_model",demo:null,caseStudy:null,status:"complete",images:[],year:"2024"},
+    {id:"ai-music-identifier",title:"AI Music Identifier",subtitle:"Is this song made by a person? On-device, offline",category:"Applied ML / CV / Video",track:"ai",tags:["ML", "Audio", "iOS", "Personal"],description:"A binary classifier for AI-generated music from ten seconds of audio, exported to Core ML and run on an iPhone with no network. Test AUC 0.984, and 80% recall on a generator it was never trained on.",github:null,demo:null,caseStudy:"case-studies/ai-music-identifier.html",status:"complete",images:["assets/img/projects/ai-music-identifier/hero.jpg"],year:"2026"},
+    {id:"magic-mitts",title:"Magic Mitts",subtitle:"Affordable Haptic VR Gloves",category:"XR / Unity / Immersive",track:"xr",tags:["XR", "Hardware", "Unity", "Research"],description:"Led cross-functional team to build affordable haptic glove with flex sensors and electromagnetic braking; integrated real-time interaction in Unity/C#.",github:"https://github.com/RabiatS/MagicMitts---Smart-VR-Gloves",demo:null,caseStudy:"case-studies/case-study.html",status:"complete",images:["assets/img/mm.png"],year:"2024"},
+    {id:"vr-music-visualizer",title:"VR Music Visualizer",subtitle:"Audio-Reactive 3D Environments",category:"XR / Unity / Immersive",track:"xr",tags:["XR", "Unity", "VR", "Personal"],description:"Reactive 3D visuals that respond to audio (bass/treble/mid/vocals) with planned hand tracking interactions.",github:"https://github.com/RabiatS/VR-music-visualizer",demo:null,caseStudy:null,status:"complete",images:["assets/img/projects/VR Mussic Viz.webp"],year:"2024"},
+    {id:"weeping-angel-vr",title:"Weeping Angel VR",subtitle:"Don't Blink Experience",category:"XR / Unity / Immersive",track:"xr",tags:["XR", "Unity", "VR", "Personal"],description:"VR experience where objects/characters move closer when not directly observed, implementing the 'weeping angel' mechanic.",github:"https://github.com/RabiatS/Weeping_angel_VR",demo:null,caseStudy:null,status:"complete",images:[],year:"2024"},
+    {id:"ar-guided-journeys",title:"AR Guided Journeys",subtitle:"Quest 3 Mixed Reality Navigation",category:"XR / Unity / Immersive",track:"xr",tags:["XR", "AR", "Unity", "Personal"],description:"Quest 3 mixed reality indoor navigation and learning app where users follow AR paths and get informative content along the way.",github:"https://github.com/RabiatS/AR-Guided-Journeys-Interactive-Learning",demo:null,caseStudy:null,status:"complete",images:[],year:"2024"},
+    {id:"vr-data-visualization",title:"VR Interactive Data Visualization",subtitle:"3D Graph Exploration with AIML",category:"XR / Unity / Immersive",track:"xr",tags:["XR", "VR", "Data", "ML", "Personal"],description:"VR system for exploring graphs and datasets in 3D space, aiming for immersive and collaborative data analysis.",github:"https://github.com/RabiatS/VR-Interactive-Data-Visualization-with-AIML",demo:null,caseStudy:null,status:"complete",images:[],year:"2024"},
+    {id:"hand-controlled-visuals",title:"Hand-Controlled Visuals",subtitle:"OpenCV MediaPipe Visualizer",category:"XR / Unity / Immersive",track:"xr",tags:["CV", "XR", "Personal"],description:"Python hand-tracking visualizer with four effects (kaleidoscope particles, aurora, ripple rings, animated EKG) controlled by finger openness per hand.",github:"https://github.com/RabiatS/Hand-Controlled-Visuals-OpenCV-MediaPipe-",demo:null,caseStudy:null,status:"complete",images:[],year:"2024"},
+    {id:"assuage",title:"Assuage",subtitle:"ML Distress Prediction (iOS + HealthKit)",category:"iOS / Health / ML Deployment",track:"ai",tags:["ML", "iOS", "Health", "Research"],description:"Logistic regression to predict distress level from HealthKit biometrics; 82% test accuracy.",github:"https://github.com/RabiatS/final-project-aimleaders",demo:null,caseStudy:"case-studies/case-study-assuage.html",status:"complete",images:["assets/img/projects/assuage-logo.png"],year:"2024"},
+    {id:"talky-talky",title:"Talky Talky",subtitle:"Audio-Responsive Web App",category:"Web / Full-Stack / Product",track:"early",tags:["Web", "Early", "Product"],description:"Audio-responsive web app for non-verbal kids; Google Text-to-Speech integration.",github:"https://github.com/RabiatS/software-product-sprint-2022",demo:null,caseStudy:null,status:"complete",images:[],year:"2022"},
+    {id:"applied-stem",title:"Applied STEM Platform",subtitle:"Co-founder / AI & Full-Stack Engineer",category:"Web / Full-Stack / Product",track:"products",tags:["Web", "ML", "Product", "Industry"],description:"Built an AI-powered technical interview platform where users design circuits on an interactive React/TypeScript canvas with a FastAPI backend for simulation and analysis.",github:null,demo:null,caseStudy:null,status:"complete",images:["assets/img/projects/appliedSTEM_img.png"],year:"2024"},
+    {id:"task-manager",title:"Task Manager App",subtitle:"Android Journaling & Cloud Sync",category:"Web / Full-Stack / Product",track:"early",tags:["Android", "Web", "Early"],description:"Android app in Java using Firebase and SQLite; journaling, authentication, cloud sync; team project with Jira/Confluence.",github:"https://github.com/RabiatS/TaskManager-CS3443",demo:null,caseStudy:null,status:"complete",images:[],year:"2023"},
+    {id:"vr-content-analysis",title:"VR Content Analysis",subtitle:"AI-Empowered Safety Research",category:"Research / HCI",track:"xr",tags:["Research", "HCI", "XR", "ML"],description:"Conducted research on AI-empowered VR content analysis to address harassment and safety issues across social VR platforms.",github:null,demo:null,caseStudy:null,status:"complete",images:[],year:"2023-2024"},
+    {id:"apple-nacme-projects",title:"Apple NACME AIML Intensive",subtitle:"35 Projects · 8-Week Bootcamp",category:"Early Work / Learning",track:"early",tags:["ML", "Early", "Learning"],description:"Completed 35 projects during 8-week intensive covering Python fundamentals, data analysis, ML foundations, regression, classification, deep learning, and advanced ML topics.",github:"https://github.com/RabiatS",demo:null,caseStudy:null,status:"complete",images:["assets/img/projects/apple-nacme.png"],year:"2024"},
+    {id:"titanic-ml",title:"Titanic Survival Prediction",subtitle:"Classic ML Analysis",category:"Early Work / Learning",track:"early",tags:["ML", "Early", "Learning"],description:"Machine learning analysis predicting Titanic passenger survival using logistic regression, decision trees, or ensemble methods.",github:"https://github.com/RabiatS/titanic_survivers_ml",demo:null,caseStudy:null,status:"complete",images:[],year:"2024"}
   ];
 
   // Get DOM elements
@@ -1140,24 +1140,94 @@ document.addEventListener('DOMContentLoaded', () => {
     renderProjects();
     if (projectCountEl) projectCountEl.textContent = allProjects.length;
     if (loadingEl) loadingEl.style.display = 'none';
-    if (grid) grid.style.display = 'grid';
+    if (grid) grid.style.display = 'block';
+    syncCounts();
+    jumpToHash();
   }
 
-  // Render project cards
+  // Tracks the work is grouped into. Every project in projects.json has a `track`.
+  const TRACKS = [
+    { id: 'xr', name: 'XR & Spatial', blurb: 'Vision Pro, Quest and Unity: haptics, eye tracking and perception research.' },
+    { id: 'ai', name: 'Applied AI', blurb: 'Models that run where they are used: on an iPhone, in a video pipeline, on health data.' },
+    { id: 'design', name: 'Design & Research', blurb: 'Research and interaction design, from the Amazon Music capstone to CMU studies on AI and trust.' },
+    { id: 'products', name: 'Products & Hardware', blurb: 'Built end to end: a co-founded interview platform, web apps and a refreshable braille display.' },
+  ];
+  const EARLY = { id: 'early', name: 'Early work', blurb: 'Bootcamps, sprints and coursework from 2022 to 2024.' };
+  let activeTrack = 'all';
+
+  function trackHead(t, count, tag) {
+    const head = document.createElement('div');
+    head.className = 'track-head';
+    const h = document.createElement(tag || 'h2');
+    h.textContent = t.name + ' ';
+    const n = document.createElement('span');
+    n.className = 'track-count';
+    n.textContent = count;
+    h.appendChild(n);
+    const p = document.createElement('p');
+    p.className = 'muted';
+    p.textContent = t.blurb;
+    head.append(h, p);
+    return head;
+  }
+
+  // Render project cards, one section per track. "All" adds the early work, collapsed.
   function renderProjects(){
     if (!grid) return;
     grid.innerHTML = '';
-    
+
     if (filteredProjects.length === 0) {
       grid.style.display = 'none';
       if (noProjectsEl) noProjectsEl.style.display = 'block';
       return;
     }
-
     if (noProjectsEl) noProjectsEl.style.display = 'none';
-    grid.style.display = 'grid';
+    grid.style.display = 'block';
 
-    filteredProjects.forEach(project => {
+    const searching = !!(searchInput && searchInput.value.trim());
+    const groups = (activeTrack === 'all' ? TRACKS : TRACKS.filter((t) => t.id === activeTrack));
+    for (const t of groups) {
+      const items = filteredProjects.filter((p) => p.track === t.id);
+      if (!items.length) continue;
+      const sec = document.createElement('section');
+      sec.className = 'track-group';
+      sec.id = 'track-' + t.id;
+      sec.appendChild(trackHead(t, items.length));
+      const g = document.createElement('div');
+      g.className = 'grid cards-3';
+      items.forEach((p) => g.appendChild(buildCard(p)));
+      sec.appendChild(g);
+      grid.appendChild(sec);
+    }
+    if (activeTrack === 'all') {
+      const early = filteredProjects.filter((p) => p.track === EARLY.id);
+      if (early.length) {
+        const d = document.createElement('details');
+        d.className = 'track-group track-early';
+        d.id = 'track-early';
+        d.open = searching;
+        const sum = document.createElement('summary');
+        sum.appendChild(trackHead(EARLY, early.length, 'h2'));
+        d.appendChild(sum);
+        const g = document.createElement('div');
+        g.className = 'grid cards-3';
+        early.forEach((p) => g.appendChild(buildCard(p)));
+        d.appendChild(g);
+        grid.appendChild(d);
+      }
+    }
+    if (!grid.children.length) {
+      grid.style.display = 'none';
+      if (noProjectsEl) noProjectsEl.style.display = 'block';
+      return;
+    }
+
+    // Re-initialize tilt and shine effects
+    if (window.enableTilt) window.enableTilt();
+    initCardShine();
+  }
+
+  function buildCard(project){
       const card = document.createElement('article');
       card.className = 'card img-card';
       card.setAttribute('data-tags', project.tags.join(' '));
@@ -1249,7 +1319,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const badges = document.createElement('div');
       badges.className = 'badges';
       badges.style.cssText = 'margin-top:10px;justify-content:flex-start;flex-wrap:wrap;gap:6px;';
-      const tagsToShow = project.tags.slice(0, 3); // Only show first 3 tags
+      const tagsToShow = project.tags.filter((t) => t !== 'Personal' && t !== 'Early').slice(0, 3);
       tagsToShow.forEach(tag => {
         const badge = document.createElement('span');
         badge.className = 'tag';
@@ -1335,38 +1405,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Append cardBody to card
       card.appendChild(cardBody);
-      
-      grid.appendChild(card);
-    });
-
-    // Re-initialize tilt and shine effects
-    if (window.enableTilt) window.enableTilt();
-    initCardShine();
+      return card;
   }
 
-  // Filter projects
+  // Filter projects by the active track and the search box
   function filterProjects(){
-    const activeFilter = document.querySelector('.filters .pill.is-active')?.dataset.filter || 'all';
-    const searchTerm = searchInput?.value.toLowerCase() || '';
-
+    const searchTerm = searchInput?.value.toLowerCase().trim() || '';
     filteredProjects = allProjects.filter(project => {
-      // Tag filter
-      if (activeFilter !== 'all' && !project.tags.includes(activeFilter)) {
-        return false;
-      }
-      
-      // Search filter
+      if (activeTrack !== 'all' && project.track !== activeTrack) return false;
       if (searchTerm) {
         const searchable = `${project.title} ${project.subtitle || ''} ${project.description} ${project.tags.join(' ')} ${project.category}`.toLowerCase();
-        if (!searchable.includes(searchTerm)) {
-          return false;
-        }
+        if (!searchable.includes(searchTerm)) return false;
       }
-      
       return true;
     });
-
     renderProjects();
+  }
+
+  function syncCounts(){
+    document.querySelectorAll('[data-project-tracks] button').forEach((b) => {
+      const id = b.dataset.track;
+      const n = id === 'all' ? allProjects.length : allProjects.filter((p) => p.track === id).length;
+      let c = b.querySelector('.track-n');
+      if (!c) { c = document.createElement('span'); c.className = 'track-n'; b.appendChild(c); }
+      c.textContent = n;
+    });
+  }
+
+  function setTrack(id, push){
+    if (id !== 'all' && !TRACKS.some((t) => t.id === id)) id = 'all';
+    activeTrack = id;
+    document.querySelectorAll('[data-project-tracks] button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.track === id)));
+    if (push) history.replaceState(null, '', id === 'all' ? location.pathname + location.search : '#' + id);
+    filterProjects();
+  }
+
+  // projects.html#xr opens a track; projects.html#some-project scrolls to that card
+  function jumpToHash(){
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (!h) return;
+    if (TRACKS.some((t) => t.id === h)) { setTrack(h, false); return; }
+    // A project in another track: go back to All so its card exists
+    if (!document.getElementById(h) && allProjects.some((p) => p.id === h)) {
+      if (searchInput) searchInput.value = '';
+      setTrack('all', false);
+    }
+    const card = document.getElementById(h);
+    if (card) {
+      const early = card.closest('details');
+      if (early) early.open = true;
+      card.scrollIntoView({ block: 'center' });
+      card.classList.add('is-target');
+      setTimeout(() => card.classList.remove('is-target'), 2200);
+    }
   }
 
   // Initialize card shine effect
@@ -1385,13 +1476,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize event handlers
   function initHandlers(){
-    // Filter pill handlers
-    const pills = document.querySelectorAll('.filters .pill');
-    pills.forEach(p => p.addEventListener('click', () => {
-      pills.forEach(x => x.classList.remove('is-active'));
-      p.classList.add('is-active');
-      filterProjects();
-    }));
+    document.querySelectorAll('[data-project-tracks] button').forEach((b) => b.addEventListener('click', () => setTrack(b.dataset.track, true)));
+    addEventListener('hashchange', jumpToHash);
 
     // Search handler
     if (searchInput) {
@@ -1413,6 +1499,35 @@ document.addEventListener('DOMContentLoaded', () => {
     loadProjects();
     initHandlers();
   }
+})();
+
+// Featured work tabs on index.html: one panel per track, arrow keys move between tabs
+(function(){
+  const list = document.querySelector('[data-track-tabs]');
+  if (!list) return;
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  function select(tab, focus){
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+    if (window.enableTilt) window.enableTilt();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      let j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+    });
+  });
 })();
 
 // Featured section on index.html: absolute --img URLs + plain-mode #work used to hide ::before
