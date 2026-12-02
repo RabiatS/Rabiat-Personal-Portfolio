@@ -13,6 +13,7 @@
   const touch = matchMedia('(hover: none)').matches;
   const IDLE_MS = /[?&]nightshift\b/.test(location.search) ? 3000 : touch ? 60000 : 45000;
   const FEATHER = 36;
+  const SHIFT_S = 240; // after four minutes the crew clocks out and the blueprint stops animating
 
   const INK = '#e6f2ff', INK_SOFT = 'rgba(230,242,255,0.55)', INK_FAINT = 'rgba(230,242,255,0.22)';
   const CYAN = '#7ee7ff', ALARM = '#ffcf5a', HAT = 'rgba(126,231,255,0.35)';
@@ -312,6 +313,12 @@
     if (window.rkEgg) window.rkEgg('night-shift');
   }
 
+  // Nobody left to catch: just snap the scan back
+  function closeNow() {
+    mode = 'closing'; modeT = performance.now(); closeFrom = rv;
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+
   function activity(e) {
     if (e && e.type === 'pointermove') {
       cursor = { x: e.clientX, y: e.clientY };
@@ -319,6 +326,7 @@
     }
     lastActivity = performance.now();
     if (mode === 'opening' || mode === 'working') bust();
+    else if (mode === 'clockout' || mode === 'parked') closeNow();
   }
   ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach((t) => addEventListener(t, activity, { passive: true, capture: true }));
   addEventListener('resize', () => { activity(); if (mode !== 'awake') { resize(); measure(); } });
@@ -374,6 +382,8 @@
           const dir = a.x < W / 2 ? -1 : 1; a.face = dir; a.vx = dir * rnd(380, 540);
           if (a.job && a.delay <= 0) spawnDebris(a.job.type === 'carry' && !a.placed ? 'crate' : a.job.type, a.x + dir * 8, a.y - 20 * a.s, -dir, { s: a.s, c1: a.job.c1, c2: a.job.c2 });
         }
+      } else if (a.mode === 'leave') {
+        const step = a.speed * dt; a.x += a.face * step; a.ph += (step / a.s) * 0.2;
       } else if (a.mode === 'flee') {
         a.wt += dt; a.x += a.vx * dt; a.ph += dt * 24; a.hop = -Math.abs(Math.sin(a.ph * 0.5)) * 9;
       }
@@ -385,6 +395,13 @@
     for (const s of sparks) { s.vy += 600 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt; }
     sparks = sparks.filter((s) => s.life > 0);
 
+    if (mode === 'working' && tm > SHIFT_S) {
+      mode = 'clockout'; modeT = now;
+      commits.unshift('chore: clock out'); commits.length = Math.min(commits.length, 3);
+      agents.forEach((a) => { a.mode = 'leave'; a.face = a.x < W / 2 ? -1 : 1; a.speed = rnd(70, 95); a.say = null; });
+    } else if (mode === 'clockout' && agents.every((a) => a.x < -60 || a.x > W + 60)) {
+      mode = 'parked';
+    }
     if (mode === 'opening') {
       const p = clamp(tm / 1.8, 0, 1); rv = easeInOut(p);
       if (p >= 1) mode = 'working';
@@ -476,7 +493,7 @@
     const j = a.job, s = a.s;
     const working = (a.mode === 'work' || (a.mode === 'alert' && a.wt < 0)) && j;
     const sliding = working && ['measure', 'paint', 'sweep', 'color'].includes(j.type) && j.prog < 1;
-    const moving = a.mode === 'walk' || a.mode === 'flee' || sliding;
+    const moving = a.mode === 'walk' || a.mode === 'leave' || a.mode === 'flee' || sliding;
     const amp = a.mode === 'flee' ? 0.85 : moving ? 0.5 : 0;
     const sit = working && j.type === 'laptop';
     const crouch = working && j.type === 'egg';
@@ -603,7 +620,8 @@
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     update(dt, now);
     if (mode === 'awake') return;
-    raf = requestAnimationFrame(frame);
+    // Parked: draw this last frame and stop, so an open tab costs nothing
+    raf = mode === 'parked' ? 0 : requestAnimationFrame(frame);
 
     // The scan line sits at the bottom edge of what has turned into blueprint
     const scan = rv * (H + FEATHER);
