@@ -10,8 +10,8 @@
   --brand: var(--r-bloodline); --teal: var(--r-teal);
   --glass: rgba(20, 20, 20, .74);
   /* study states, separate from the brand red */
-  --ok: #4ade80; --ok-soft: rgba(74, 222, 128, .12);
-  --bad: #a78bfa; --bad-soft: rgba(167, 139, 250, .14);
+  --ok: #5BC68A; --ok-soft: rgba(91, 198, 138, .12);
+  --bad: #EF7B7B; --bad-soft: rgba(239, 123, 123, .12);
   /* data colours for diagrams: teal, amber, violet, rose, sky, lime */
   --c1: #5EEAD4; --c2: #FBBF24; --c3: #A78BFA; --c4: #FB7185; --c5: #60A5FA; --c6: #A3E635;
   --f-display: 'Rajdhani', 'Barlow Condensed', system-ui, sans-serif;
@@ -198,22 +198,32 @@ textarea.txt { font: 14px/1.5 var(--f-mono); resize: vertical; }
 .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .hint { font: italic 400 14px/1.5 var(--f-body); color: var(--muted); }
 
-/* Quiz */
+/* Quiz: reads like an answer sheet. Ruled rows with a radio mark; after answering, only the right answer
+   and a wrong pick keep any colour, each with a mark and a word so colour is never the only signal. */
 .k-quiz { border-top: 1px solid var(--border); padding-top: 16px; display: grid; gap: 12px; }
 .k-quiz .qh { display: flex; justify-content: space-between; align-items: baseline; }
-.k-quiz .qh b { font: 700 14px var(--f-display); letter-spacing: .02em; color: var(--c5); }
-.k-quiz .qb { display: grid; gap: 12px; }
-.prompt { font: 700 20px/1.15 var(--f-display); letter-spacing: .01em; margin: 0; text-wrap: balance; }
-.choices { display: grid; gap: 6px; }
-.choice { text-align: left; border: 1px solid var(--border-strong); background: transparent; border-radius: 6px; padding: 9px 12px; font: 500 14px/1.3 var(--f-body); color: var(--text); transition: border-color .12s, background .15s; }
-.choice:hover:not(:disabled) { border-color: var(--text-2); background: var(--surface); }
-.choice:disabled { cursor: default; }
-.choice.right { background: var(--ok-soft); border-color: var(--ok); }
-.choice.wrong { background: var(--bad-soft); border-color: var(--bad); }
-.fb { border-radius: 6px; padding: 9px 11px; font-size: 14px; color: var(--text); animation: rise .28s var(--spring); }
-.fb.ok { background: var(--ok-soft); }
-.fb.bad { background: var(--bad-soft); }
-.fb.neutral { background: var(--surface-2); }
+.k-quiz .qh b { font: 700 14px var(--f-display); letter-spacing: .02em; color: var(--text-2); }
+.k-quiz .qb { display: grid; gap: 14px; }
+.prompt { font: 700 20px/1.2 var(--f-display); letter-spacing: .01em; margin: 0; text-wrap: balance; color: var(--text); }
+.choices { display: grid; gap: 0; border-top: 1px solid var(--border); }
+.choice { position: relative; text-align: left; border: 0; border-bottom: 1px solid var(--border); background: transparent; border-radius: 0; padding: 11px 6px 11px 32px; font: 400 15px/1.4 var(--f-body); color: var(--text-2); transition: color .12s, background .12s; }
+.choice::before { content: ''; position: absolute; left: 6px; top: calc(11px + .7em - 8px); width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--subtle); background: center / 16px no-repeat; transition: border-color .12s; }
+.choice:hover:not(:disabled) { color: var(--text); background: rgba(255,255,255,.025); }
+.choice:hover:not(:disabled)::before { border-color: var(--text-2); }
+.choice:disabled { cursor: default; color: var(--muted); }
+.choice:disabled::before { border-color: var(--border-strong); }
+.choice.right, .choice.wrong { color: var(--text); }
+.choice.right::before { border: 0; background-color: var(--ok); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.3 4.7-4.9' fill='none' stroke='%230A0A0A' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.choice.wrong::before { border: 0; background-color: var(--bad); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.5 5.5l5 5m0-5l-5 5' fill='none' stroke='%230A0A0A' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.choice.right::after, .choice.wrong::after { display: block; margin-top: 3px; font: 600 13px/1.2 var(--f-display); letter-spacing: .02em; }
+.choice.right::after { content: 'Correct'; color: var(--ok); }
+.choice.wrong::after { content: 'Your answer'; color: var(--bad); }
+/* Feedback is a sentence under the question, not a coloured box */
+.fb { position: relative; padding: 0 0 0 32px; font-size: 15px; line-height: 1.55; color: var(--text-2); background: none; animation: fade .2s; }
+.fb b:first-child { color: var(--text); }
+.fb.ok b:first-child { color: var(--ok); }
+.fb.bad b:first-child { color: var(--bad); }
+.fb.neutral { padding-left: 0; }
 @keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
 /* Overview (chapter 0) */

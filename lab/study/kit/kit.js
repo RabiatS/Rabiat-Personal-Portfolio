@@ -277,12 +277,12 @@ export function createLab(cfg) {
         const qb = box.querySelector('.qb'); const ctr = box.querySelector('.eyebrow');
         const best = store.get(`quiz:${c.id}`, null);
         const render = () => {
-          ctr.textContent = `${Math.min(k + 1, questions.length)} of ${questions.length}${best != null ? ` · best ${best}/${questions.length}` : ''}`;
+          ctr.textContent = `Question ${Math.min(k + 1, questions.length)} of ${questions.length}${best != null ? ` · best ${best}/${questions.length}` : ''}`;
           if (k >= questions.length) {
             const pass = right >= Math.ceil(questions.length * 2 / 3);
             if (pass) markDone(c.id);
             const prev = store.get(`quiz:${c.id}`, 0); if (right > prev) store.set(`quiz:${c.id}`, right);
-            qb.innerHTML = `<div class="fb ${pass ? 'ok' : 'neutral'}">${right} of ${questions.length} right. ${pass ? 'Chapter done.' : 'Play with the demo a bit more and try again.'}</div><div class="row"><button class="btn ghost sm">Again</button></div>`;
+            qb.innerHTML = `<div class="fb ${pass ? 'ok' : 'neutral'}"><b>${right} of ${questions.length} right.</b> ${pass ? 'Chapter done.' : 'Play with the demo a bit more and try again.'}</div><div class="row"><button class="btn ghost sm">Again</button></div>`;
             qb.querySelector('button').onclick = () => { k = 0; right = 0; render(); };
             return;
           }
@@ -292,7 +292,7 @@ export function createLab(cfg) {
             const j = +b.dataset.j; const ok = j === q.answer; if (ok) right++;
             qb.querySelectorAll('.choice').forEach((x) => { x.disabled = true; if (+x.dataset.j === q.answer) x.classList.add('right'); });
             if (!ok) b.classList.add('wrong');
-            const fb = h(`<div class="fb ${ok ? 'ok' : 'bad'}">${ok ? 'Right. ' : 'Not quite. '}${q.why || ''}</div>`);
+            const fb = h(`<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Right.' : 'Not quite.'}</b> ${q.why || ''}</div>`);
             const nx = h(`<div class="row"><button class="btn sm">${k + 1 < questions.length ? 'Next question' : 'See score'}</button></div>`);
             qb.append(fb, nx);
             nx.querySelector('button').onclick = () => { k++; render(); };
