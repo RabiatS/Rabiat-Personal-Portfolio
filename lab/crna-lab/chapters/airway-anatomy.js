@@ -88,7 +88,7 @@ export default {
     );
     let view = 'sag';
     const viewSeg = ctx.seg([['sag', 'Sagittal view'], ['3d', 'Larynx in 3D']], 'sag', (v) => setView(v));
-    const info = ctx.h('<div class="card" style="min-height:96px"><span class="eyebrow">Selected</span><b style="font:700 19px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em">Tap a structure</b><p class="small"></p><p class="small muted an"></p></div>');
+    const info = ctx.h('<div class="card" style="min-height:96px"><span class="eyebrow">Selected</span><b style="font:700 19px/1.1 var(--f-display);letter-spacing:.01em">Tap a structure</b><p class="small"></p><p class="small muted an"></p></div>');
     const modeSeg = ctx.seg([['explore', 'Explore'], ['labels', 'All labels'], ['find', 'Find it']], 'explore', (m) => setMode(m));
     const bladeSeg = ctx.seg([['none', 'No blade'], ['mac', 'Macintosh'], ['miller', 'Miller']], 'none', (b) => setBlade(b));
     const findBox = ctx.h('<div class="card" hidden><span class="eyebrow">Find it</span><p class="prompt" style="font-size:20px"></p><p class="small fres"></p><div class="row"><button class="btn sm skip">Next</button><span class="hint score"></span></div></div>');

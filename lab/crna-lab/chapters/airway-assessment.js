@@ -140,7 +140,7 @@ export default {
     for (let i = 1; i <= 4; i++) { const b = ctx.h(`<button class="btn ghost sm">${i}</button>`); b.addEventListener('click', () => { target = i; gradeSl.value = i; }); snap.append(b); }
     const lblBtn = ctx.h('<label class="chip" style="cursor:pointer;justify-self:start"><input type="checkbox" checked> Labels</label>');
     let labels = true; lblBtn.querySelector('input').addEventListener('change', (e) => { labels = e.target.checked; drawn = -1; });
-    const desc = ctx.h('<div class="card" style="min-height:84px"><span class="eyebrow"></span><b style="font:700 20px/1.1 var(--f-display);text-transform:uppercase"></b><p class="small" style="margin:4px 0 0"></p></div>');
+    const desc = ctx.h('<div class="card" style="min-height:84px"><span class="eyebrow"></span><b style="font:700 20px/1.1 var(--f-display)"></b><p class="small" style="margin:4px 0 0"></p></div>');
     const ctl = ctx.h('<div style="display:grid;gap:10px"></div>');
     ctl.append(gradeSl, snap, lblBtn);
     // 3-3-2 controls

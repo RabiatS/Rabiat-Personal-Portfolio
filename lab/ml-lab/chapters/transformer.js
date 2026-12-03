@@ -160,7 +160,7 @@ export default {
     // Panel
     const P = ctx.panel;
     P.append(ctx.h('<h2 class="k-h">The transformer</h2>'), ctx.h('<p class="lede">Every modern LLM is the same block repeated many times. Here is a real, tiny one running in your browser. Click any box.</p>'));
-    const exp = ctx.h('<div class="card" style="border-color:#3A3A38"><b class="t" style="font:700 16px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.06em"></b><p class="small x"></p></div>');
+    const exp = ctx.h('<div class="card" style="border-color:#3A3A38"><b class="t" style="font:700 16px Rajdhani,sans-serif;letter-spacing:.01em"></b><p class="small x"></p></div>');
     const explain = () => { const p = PARTS.find((q) => q.id === sel); exp.querySelector('.t').textContent = p.name; exp.querySelector('.t').style.color = p.col === C.muted ? C.text : p.col; exp.querySelector('.x').textContent = p.text; };
     explain();
     const re = () => { out = forward(M, PROMPTS[prompt], N); stat.innerHTML = `<div><b>${N}</b><span>layers</span></div><div><b>${params(N).toLocaleString('en-US')}</b><span>parameters</span></div><div><b>${VOC[out.softmax.indexOf(Math.max(...out.softmax))]}</b><span>top guess</span></div>`; draw(); };

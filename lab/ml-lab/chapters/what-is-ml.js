@@ -128,7 +128,7 @@ export default {
     ctx.panel.append(ctx.h('<h3>The map of machine learning</h3>'));
     const mapList = ctx.h('<div style="display:grid;gap:6px"></div>');
     for (const [id, name, desc] of MAP) {
-      const b = ctx.h(`<button class="choice" style="display:grid;gap:2px"><b style="font:700 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase">${name} ›</b><span class="small muted">${desc}</span></button>`);
+      const b = ctx.h(`<button class="choice" style="display:grid;gap:2px"><b style="font:700 15px var(--f-display);letter-spacing:.01em">${name} ›</b><span class="small muted">${desc}</span></button>`);
       b.onclick = () => ctx.go(id);
       mapList.append(b);
     }

@@ -239,7 +239,7 @@ export default {
 
     // arithmetic
     const opts = words.map((x) => `<option>${x.w}</option>`).join('');
-    const ar = ctx.h(`<div class="card"><b style="font:700 15px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.08em">Vector arithmetic</b>
+    const ar = ctx.h(`<div class="card"><b style="font:700 15px Rajdhani,sans-serif;letter-spacing:.01em">Vector arithmetic</b>
       <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center;font:500 14px 'DM Mono',monospace">
         <select class="sel" data-k="a">${opts}</select><span>-</span><select class="sel" data-k="b">${opts}</select><span>+</span><select class="sel" data-k="c">${opts}</select>
       </div><div class="row pre"></div><div class="res" style="display:grid;gap:4px"></div></div>`);

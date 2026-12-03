@@ -80,7 +80,7 @@ export function createLab(cfg) {
     </header>
     <main class="k-main">
       <section class="k-stage" aria-label="Interactive"><div class="k-inner"></div></section>
-      <aside class="k-side glass"><div class="k-panel" aria-live="polite"></div></aside>
+      <aside class="k-side"><div class="k-panel" aria-live="polite"></div></aside>
       <div class="k-over" hidden></div>
     </main>
   </div>`;
@@ -183,13 +183,13 @@ export function createLab(cfg) {
     inner.innerHTML = '';
     ac = new AbortController();
     const ctx = makeCtx(c, ac.signal);
-    const head = h(`<div class="k-head"><p class="eyebrow">${esc(c.group || cfg.title)} · Chapter ${i + 1} of ${chapters.length}</p>${embed
+    const head = h(`<div class="k-head"><p class="eyebrow">${esc(c.group || cfg.title)}<span class="of">${i + 1} / ${chapters.length}</span></p>${embed
       ? `<a class="k-embed-btn" href="${esc(location.pathname)}#${esc(c.id)}" target="_blank" rel="noopener">Open full lab ↗</a>`
       : '<button class="k-embed-btn" type="button" aria-haspopup="dialog">Embed</button>'}</div>`);
     panelHost.append(head);
     if (!embed) head.querySelector('.k-embed-btn').addEventListener('click', () => openEmbed(c));
     const body = document.createElement('div');
-    body.style.cssText = 'display:flex;flex-direction:column;gap:14px';
+    body.style.cssText = 'display:flex;flex-direction:column;gap:16px';
     panelHost.append(body);
     ctx.panel = body;
     try {
@@ -201,7 +201,7 @@ export function createLab(cfg) {
       body.append(h('<p class="muted">Something went wrong drawing this chapter.</p>'));
     }
     // Next chapter footer
-    const nav = h(`<div class="k-nav">${i > 0 ? '<button class="btn ghost k-b">‹ Back</button>' : ''}${i < chapters.length - 1 ? `<button class="btn k-f">Next: ${esc(chapters[i + 1].title)} ›</button>` : '<button class="btn k-o">All chapters</button>'}</div>`);
+    const nav = h(`<div class="k-nav">${i > 0 ? '<button class="btn ghost k-b" aria-label="Previous chapter">← Back</button>' : ''}${i < chapters.length - 1 ? `<button class="btn k-f"><span><small>Next</small>${esc(chapters[i + 1].title)}</span><span aria-hidden="true">→</span></button>` : '<button class="btn k-o"><span>All chapters</span><span aria-hidden="true">→</span></button>'}</div>`);
     if (!embed) panelHost.append(nav);
     nav.querySelector('.k-b')?.addEventListener('click', () => show(i - 1));
     nav.querySelector('.k-f')?.addEventListener('click', () => { markDone(c.id); show(i + 1); });
@@ -252,8 +252,11 @@ export function createLab(cfg) {
         const f = fmt || ((v) => `${+(+v).toFixed(4)}${unit}`);
         const el = h(`<div class="slider"><label for="${id}">${esc(label)}</label><output>${esc(f(value))}</output><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></div>`);
         const inp = el.querySelector('input'); const out = el.querySelector('output');
-        inp.addEventListener('input', () => { out.textContent = f(+inp.value); onInput && onInput(+inp.value); });
-        Object.defineProperty(el, 'value', { get: () => +inp.value, set: (v) => { inp.value = v; out.textContent = f(+inp.value); } });
+        // --p drives the filled part of the track
+        const fill = () => inp.style.setProperty('--p', `${max > min ? ((+inp.value - min) / (max - min)) * 100 : 0}%`);
+        fill();
+        inp.addEventListener('input', () => { out.textContent = f(+inp.value); fill(); onInput && onInput(+inp.value); });
+        Object.defineProperty(el, 'value', { get: () => +inp.value, set: (v) => { inp.value = v; out.textContent = f(+inp.value); fill(); } });
         el.input = inp;
         return el;
       },

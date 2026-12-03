@@ -198,7 +198,7 @@ export default {
       ctx.h('<h2 class="k-h">Backpropagation</h2>'),
       ctx.h('<p class="lede">A network learns by asking every weight one question: if you changed a little, how much would the error change? Backprop answers it for all weights in one backward sweep.</p>'),
     );
-    const card = ctx.h('<div class="card" style="border-color:var(--border-strong)"><b class="t" style="font:700 16px var(--f-display);text-transform:uppercase;letter-spacing:.06em"></b><div class="b formula" style="font-size:12.5px"></div><div class="bar"><span></span></div></div>');
+    const card = ctx.h('<div class="card" style="border-color:var(--border-strong)"><b class="t" style="font:700 16px var(--f-display);letter-spacing:.01em"></b><div class="b formula" style="font-size:12.5px"></div><div class="bar"><span></span></div></div>');
     const prog = card.querySelector('.bar span');
     ctx.panel.append(card);
     const nav = ctx.h('<div class="row"><button class="btn ghost sm p-prev">‹ Back</button><button class="btn sm p-next">Next step ›</button><button class="btn ghost sm p-auto">Auto</button></div>');

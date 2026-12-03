@@ -337,13 +337,13 @@ export default {
     ctx.panel.append(predEl);
     const layerSeg = ctx.seg(ORDER.map((k) => [k, L[k].title]), selected, (v) => select(v));
     ctx.panel.append(ctx.h('<p class="hint">Tap a layer on the stage, or pick one:</p>'), layerSeg);
-    const info = ctx.h('<div class="card" style="border-color:var(--border-strong)"><b class="t" style="font:700 16px var(--f-display);text-transform:uppercase;letter-spacing:.06em"></b><p class="d small"></p><div class="viz" style="position:relative"></div></div>');
+    const info = ctx.h('<div class="card" style="border-color:var(--border-strong)"><b class="t" style="font:700 16px var(--f-display);letter-spacing:.01em"></b><p class="d small"></p><div class="viz" style="position:relative"></div></div>');
     ctx.panel.append(info);
 
     function updatePanel(best) {
       const status = epoch < EPOCHS ? `<p class="hint">${built < NTR + NTE ? `Making ${NTR} practice shapes: ${Math.round(built / (NTR + NTE) * 100)}%` : `Training the dense layers: epoch ${epoch} of ${EPOCHS}`}</p><div class="bar"><span style="width:${(built / (NTR + NTE) * 50 + epoch / EPOCHS * 50).toFixed(0)}%"></span></div>` : `<p class="hint">Dense layers trained on ${NTR} generated shapes. Accuracy on ${NTE} new ones: ${Math.round(testAcc * 100)}%.</p>`;
       let ink = 0; for (let i = 0; i < img.length; i++) ink += img[i];
-      predEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:700 15px var(--f-display);text-transform:uppercase;letter-spacing:.08em">Prediction</b><span class="mono small">${!trained ? 'warming up' : ink < 4 ? 'draw something' : `${CLASSES[best]} ${(prob[best] * 100).toFixed(0)}%`}</span></div>` +
+      predEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:700 15px var(--f-display);letter-spacing:.01em">Prediction</b><span class="mono small">${!trained ? 'warming up' : ink < 4 ? 'draw something' : `${CLASSES[best]} ${(prob[best] * 100).toFixed(0)}%`}</span></div>` +
         CLASSES.map((c, i) => `<div style="display:grid;grid-template-columns:70px 1fr 40px;gap:8px;align-items:center"><span class="mono small">${c}</span><div style="height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden"><div style="height:100%;width:${(prob[i] * 100).toFixed(1)}%;background:${trained && i === best ? 'var(--c2)' : 'var(--muted)'};transition:width .2s"></div></div><span class="mono small" style="text-align:right">${(prob[i] * 100).toFixed(0)}%</span></div>`).join('') + status;
       if (selected) renderInfo();
     }

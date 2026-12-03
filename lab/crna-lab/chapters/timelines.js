@@ -28,7 +28,7 @@ export default {
     const scaleSeg = ctx.seg([['log', 'Log time'], ['lin', 'Linear time']], scale, (v) => { scale = v; ctx.store.set('tl:scale', v); anim = 0; });
     const sketchChk = ctx.h('<label class="check"><input type="checkbox" checked> Show a schematic effect curve</label>');
     sketchChk.querySelector('input').addEventListener('change', (e) => { sketch = e.target.checked; }, { signal: ctx.signal });
-    const info = ctx.h('<div class="card" style="min-height:70px"><span class="eyebrow">Selected</span><b style="font:700 18px/1.1 var(--f-display);text-transform:uppercase">Tap a bar</b><p class="small muted">Tap or hover any bar or marker to read the label sentence it comes from.</p></div>');
+    const info = ctx.h('<div class="card" style="min-height:70px"><span class="eyebrow">Selected</span><b style="font:700 18px/1.1 var(--f-display)">Tap a bar</b><p class="small muted">Tap or hover any bar or marker to read the label sentence it comes from.</p></div>');
     ctx.panel.append(ctx.h('<span class="eyebrow">Presets</span>'), presetSeg, ctx.h('<span class="eyebrow">Compare up to 4</span>'), pickRow, addSel, ctx.h('<div class="row"></div>'), scaleSeg, sketchChk, info);
     ctx.panel.append(
       ctx.h('<div class="legend"><span><i style="background:#F5F5F0;opacity:.85"></i>onset</span><span><i style="background:#F5F5F0;border-radius:2px;transform:rotate(45deg)"></i>peak</span><span><i style="background:#5A5A55"></i>duration</span><span><i style="border:1.5px dashed #A0A09A;background:transparent"></i>offset after stopping</span></div>'),

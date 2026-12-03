@@ -63,7 +63,7 @@ export default {
     let otype = ctx.store.get('pp:otype', 'fixed');
     const scSeg = ctx.seg(ORDER.map((k) => [k, SC[k].name.replace('Bronchospasm and asthma', 'Bronchospasm').replace('Upper airway obstruction', 'Obstruction').replace('Obstructive sleep apnea', 'OSA')]), sc, (v) => { sc = v; ctx.store.set('pp:sc', v); sev = ctx.store.get(`pp:sev:${sc}`, 0.6); render(); });
     scSeg.style.flexWrap = 'wrap';
-    const head = ctx.h('<div class="card"><span class="eyebrow">Condition</span><b style="font:700 21px/1.1 var(--f-display);text-transform:uppercase"></b><p class="small" style="margin:4px 0 0"></p></div>');
+    const head = ctx.h('<div class="card"><span class="eyebrow">Condition</span><b style="font:700 21px/1.1 var(--f-display)"></b><p class="small" style="margin:4px 0 0"></p></div>');
     const sevHost = ctx.h('<div></div>');
     const typeSeg = ctx.seg([['fixed', 'Fixed'], ['extra', 'Variable, outside chest'], ['intra', 'Variable, inside chest']], otype, (v) => { otype = v; ctx.store.set('pp:otype', v); draw(); });
     typeSeg.style.flexWrap = 'wrap';

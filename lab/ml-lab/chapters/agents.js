@@ -183,7 +183,7 @@ export default {
         <li>In <b>Cheapest flight</b>, notice the agent stops to ask before spending money.</li>
         <li>In <b>Prompt injection</b>, see how text inside a web page lands in the same context as your request.</li>
       </ol></div>`),
-      ctx.h(`<div class="card"><b style="font:700 15px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.08em">Chatbot, workflow, agent</b>
+      ctx.h(`<div class="card"><b style="font:700 15px Rajdhani,sans-serif;letter-spacing:.01em">Chatbot, workflow, agent</b>
         <p class="small"><b>Chatbot:</b> one model call per message. Question in, answer out.</p>
         <p class="small"><b>Workflow:</b> a developer fixes the steps in code (for example: retrieve, then summarise, then translate). Models fill in each step. Predictable.</p>
         <p class="small"><b>Agent:</b> the model decides the next step itself, including which tool to call and when it is done. Flexible, but harder to predict and test.</p></div>`),
