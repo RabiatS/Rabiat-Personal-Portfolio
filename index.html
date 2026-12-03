@@ -19,6 +19,9 @@
   <meta name="twitter:image" content="https://www.rabiatsadiq.com/assets/img/og-card.jpg" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
+  <!-- Landing glitch: hide the first paint so the page can boot in through the glitch -->
+  <style>html.gl-boot{background:#000}html.gl-boot body{opacity:0}</style>
+  <script>(function(){try{var q=/[?&]glitch\b/.test(location.search);if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!q)return;if(!q&&sessionStorage.getItem('glSeen'))return;sessionStorage.setItem('glSeen','1');var r=document.documentElement;r.classList.add('gl-boot');setTimeout(function(){r.classList.remove('gl-boot')},3000)}catch(e){}})();</script>
   <!-- Prevent theme flash & minimalist Rabiat -->
   <script>
     (function(){
@@ -57,6 +60,7 @@
   <link rel="stylesheet" href="assets/discovery.css" />
   <script src="assets/script.js" defer></script>
   <script src="assets/music.js" defer></script>
+  <script src="assets/glitch-intro.js" defer></script>
   <!-- Privacy friendly visit counts (no cookies): https://rabiatsadiq.goatcounter.com -->
   <script data-goatcounter="https://rabiatsadiq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
