@@ -5,6 +5,7 @@
       "title": "watchOS Swipe Surface",
       "subtitle": "The Apple Watch as a touch surface for other Apple devices",
       "category": "Research / HCI",
+      "track": "design",
       "tags": [
         "HCI",
         "UX",
@@ -38,6 +39,7 @@
       "title": "Lantern",
       "subtitle": "A language model that lives on your phone",
       "category": "iOS / Health / ML Deployment",
+      "track": "ai",
       "tags": [
         "ML",
         "Software",
@@ -73,6 +75,7 @@
       "title": "Ember",
       "subtitle": "Photos for a small circle, gone in a week",
       "category": "Mobile / Product",
+      "track": "products",
       "tags": [
         "Software",
         "HCI",
@@ -107,6 +110,7 @@
       "title": "VisionPro Wrist Spatial Feedback",
       "subtitle": "Apple Watch haptics for Vision Pro interactions",
       "category": "XR / Unity / Immersive",
+      "track": "xr",
       "tags": [
         "XR",
         "HCI",
@@ -140,6 +144,7 @@
       "title": "The AI Deployment Gap",
       "subtitle": "Essay and study prototype on task-embedded affordances",
       "category": "Research / HCI",
+      "track": "design",
       "tags": [
         "Research",
         "HCI",
@@ -172,6 +177,7 @@
       "title": "Text to Braille",
       "subtitle": "Adaptive refreshable braille display",
       "category": "Hardware / Embedded",
+      "track": "products",
       "tags": [
         "Hardware",
         "ML",
@@ -203,6 +209,7 @@
       "title": "EyeSwipe",
       "subtitle": "On-device gaze navigation for short-form video",
       "category": "iOS / Health / ML Deployment",
+      "track": "ai",
       "tags": [
         "CV",
         "HCI",
@@ -234,6 +241,7 @@
       "title": "Local Multimodal Memory Explorer",
       "subtitle": "Private on-device semantic photo search",
       "category": "iOS / Health / ML Deployment",
+      "track": "ai",
       "tags": [
         "ML",
         "HCI",
@@ -266,6 +274,7 @@
       "title": "Amazon Music Adaptive UI",
       "subtitle": "CMU MHCI Capstone · Jan – Jul 2026",
       "category": "Research / HCI",
+      "track": "design",
       "tags": [
         "HCI",
         "UX",
@@ -301,6 +310,7 @@
       "title": "CMU MHCI Sticky Note Counter",
       "subtitle": "Interactive Physics Observatory",
       "category": "Web / Full-Stack / Product",
+      "track": "design",
       "tags": [
         "Web",
         "HCI",
@@ -332,6 +342,7 @@
       "title": "Perspective",
       "subtitle": "A Spatial Canvas for Your Data",
       "category": "Web / Full-Stack / Product",
+      "track": "products",
       "tags": [
         "Web",
         "Data",
@@ -368,6 +379,7 @@
       "title": "True to Hue",
       "subtitle": "AI-assisted color design system starter",
       "category": "Web / Full-Stack / Product",
+      "track": "products",
       "tags": [
         "Web",
         "Software",
@@ -400,6 +412,7 @@
       "title": "XR Pain Augmentation Research",
       "subtitle": "CMU Augmented Perception Lab · Sep 2025 to Aug 2026",
       "category": "XR / Unity / Immersive",
+      "track": "xr",
       "tags": [
         "XR",
         "Research",
@@ -431,6 +444,7 @@
       "title": "Spotify vs AI Research Study",
       "subtitle": "UCRE · User-Centered Research and Evaluation · Fall 2025",
       "category": "Web / Full-Stack / Product",
+      "track": "design",
       "tags": [
         "HCI",
         "Research",
@@ -461,6 +475,7 @@
       "title": "The Ethics of Meta: Everyday AI Auditing",
       "subtitle": "UCRE · User-Centered Research and Evaluation · Fall 2025",
       "category": "Research / HCI",
+      "track": "design",
       "tags": [
         "HCI",
         "Research",
@@ -493,6 +508,7 @@
       "title": "Semi-Autonomous E-Scooter Control System",
       "subtitle": "IXD · Interaction Design Fundamentals · Fall 2025",
       "category": "Research / HCI",
+      "track": "design",
       "tags": [
         "HCI",
         "UX",
@@ -530,6 +546,7 @@
       "title": "GazeFlow – Mosaic of Attention",
       "subtitle": "Tartan Hacks 2025 · XR Eye-Tracking Experience",
       "category": "XR / Unity / Immersive",
+      "track": "xr",
       "tags": [
         "XR",
         "VR",
@@ -562,6 +579,7 @@
       "title": "Gameplay Video Score Extraction Pipeline",
       "subtitle": "Applied ML Intern · PlayStation (SIE)",
       "category": "Applied ML / CV / Video",
+      "track": "ai",
       "tags": [
         "ML",
         "Data",
@@ -601,6 +619,7 @@
       "title": "Multimodal Unstructured Data Pipeline",
       "subtitle": "Production-Ready Video/Audio/Sensor Processing",
       "category": "Applied ML / CV / Video",
+      "track": "ai",
       "tags": [
         "ML",
         "Data",
@@ -636,6 +655,7 @@
       "title": "YOLOv5 Car Detection",
       "subtitle": "Real-Time Vehicle Detection from Video",
       "category": "Applied ML / CV / Video",
+      "track": "ai",
       "tags": [
         "ML",
         "CV",
@@ -663,6 +683,7 @@
       "title": "AI Music Identifier",
       "subtitle": "Is this song made by a person? On-device, offline",
       "category": "Applied ML / CV / Video",
+      "track": "ai",
       "tags": [
         "ML",
         "Audio",
@@ -696,6 +717,7 @@
       "title": "Pulse Predictors",
       "subtitle": "Heart Disease Prediction",
       "category": "Applied ML / CV / Video",
+      "track": "ai",
       "tags": [
         "ML",
         "Health",
@@ -723,6 +745,7 @@
       "title": "RAG Project",
       "subtitle": "Retrieval-Augmented Generation Learning",
       "category": "Applied ML / CV / Video",
+      "track": "ai",
       "tags": [
         "LLM",
         "NLP",
@@ -749,6 +772,7 @@
       "title": "Magic Mitts",
       "subtitle": "Affordable Haptic VR Gloves",
       "category": "XR / Unity / Immersive",
+      "track": "xr",
       "tags": [
         "XR",
         "Hardware",
@@ -784,6 +808,7 @@
       "title": "VR Music Visualizer",
       "subtitle": "Audio-Reactive 3D Environments",
       "category": "XR / Unity / Immersive",
+      "track": "xr",
       "tags": [
         "XR",
         "Unity",
@@ -814,6 +839,7 @@
       "title": "Weeping Angel VR",
       "subtitle": "Don't Blink Experience",
       "category": "XR / Unity / Immersive",
+      "track": "xr",
       "tags": [
         "XR",
         "Unity",
@@ -841,6 +867,7 @@
       "title": "AR Guided Journeys",
       "subtitle": "Quest 3 Mixed Reality Navigation",
       "category": "XR / Unity / Immersive",
+      "track": "xr",
       "tags": [
         "XR",
         "AR",
@@ -869,6 +896,7 @@
       "title": "VR Interactive Data Visualization",
       "subtitle": "3D Graph Exploration with AIML",
       "category": "XR / Unity / Immersive",
+      "track": "xr",
       "tags": [
         "XR",
         "VR",
@@ -898,6 +926,7 @@
       "title": "Hand-Controlled Visuals",
       "subtitle": "OpenCV MediaPipe Visualizer",
       "category": "XR / Unity / Immersive",
+      "track": "xr",
       "tags": [
         "CV",
         "XR",
@@ -924,6 +953,7 @@
       "title": "Assuage",
       "subtitle": "ML Distress Prediction (iOS + HealthKit)",
       "category": "iOS / Health / ML Deployment",
+      "track": "ai",
       "tags": [
         "ML",
         "iOS",
@@ -956,6 +986,7 @@
       "title": "Talky Talky",
       "subtitle": "Audio-Responsive Web App",
       "category": "Web / Full-Stack / Product",
+      "track": "early",
       "tags": [
         "Web",
         "Early",
@@ -983,6 +1014,7 @@
       "title": "Applied STEM Platform",
       "subtitle": "Co-founder / AI & Full-Stack Engineer",
       "category": "Web / Full-Stack / Product",
+      "track": "products",
       "tags": [
         "Web",
         "ML",
@@ -1015,6 +1047,7 @@
       "title": "Task Manager App",
       "subtitle": "Android Journaling & Cloud Sync",
       "category": "Web / Full-Stack / Product",
+      "track": "early",
       "tags": [
         "Android",
         "Web",
@@ -1042,6 +1075,7 @@
       "title": "Nurse Varsity",
       "subtitle": "AI-Supported NCLEX Prep Platform",
       "category": "Web / Full-Stack / Product",
+      "track": "products",
       "tags": [
         "Web",
         "ML",
@@ -1069,6 +1103,7 @@
       "title": "VR Content Analysis",
       "subtitle": "AI-Empowered Safety Research",
       "category": "Research / HCI",
+      "track": "xr",
       "tags": [
         "Research",
         "HCI",
@@ -1098,6 +1133,7 @@
       "title": "Apple NACME AIML Intensive",
       "subtitle": "35 Projects · 8-Week Bootcamp",
       "category": "Early Work / Learning",
+      "track": "early",
       "tags": [
         "ML",
         "Early",
@@ -1129,6 +1165,7 @@
       "title": "Titanic Survival Prediction",
       "subtitle": "Classic ML Analysis",
       "category": "Early Work / Learning",
+      "track": "early",
       "tags": [
         "ML",
         "Early",

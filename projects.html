@@ -102,7 +102,7 @@
         <div>
           <h1>Projects</h1>
           <p class="lead" style="margin-top: 16px;">
-            <strong id="projectCount" style="color: var(--primary-readable);"><span class="skeleton sk-num" aria-hidden="true"></span></strong> projects across multiple disciplines
+            <strong id="projectCount" style="color: var(--primary-readable);"><span class="skeleton sk-num" aria-hidden="true"></span></strong> projects in four tracks
           </p>
         </div>
       </div>
@@ -132,12 +132,12 @@
           <div class="sk-card"><div class="sk-img skeleton"></div><div class="sk-line skeleton"></div><div class="sk-line skeleton short"></div></div>
           <div class="sk-card"><div class="sk-img skeleton"></div><div class="sk-line skeleton"></div><div class="sk-line skeleton short"></div></div>
         </div>
-        <section class="grid cards-3" id="projectsGrid" style="display:none">
-          <!-- Projects loaded dynamically -->
-        </section>
+        <div id="projectsGrid" style="display:none">
+          <!-- Track groups rendered from assets/projects.json -->
+        </div>
         <div id="noProjects" style="display:none;text-align:center;padding:60px 20px;color:var(--text-muted)">
           <p style="font-size:18px;margin-bottom:8px">No projects found</p>
-          <p style="font-size:14px;color:var(--text-light)">Try adjusting your filters or search terms</p>
+          <p style="font-size:14px;color:var(--text-light)">Try another filter or search term</p>
         </div>
       </div>
     </section>
