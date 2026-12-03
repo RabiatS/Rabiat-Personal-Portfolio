@@ -2184,8 +2184,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ============================================
 // EASTER EGG TRACKER
-// Each egg calls window.rkEgg(id) the first time it is found. A toast says so, and the
-// Settings popover shows "Easter eggs" with a dot per egg and hints for the ones left.
+// Each egg calls window.rkEgg(id) the first time it is found. Nothing pops up: a small dot
+// appears on the Settings button until the panel is opened, and the panel shows a dot per egg
+// with hints for the ones left.
 // Pages without this script (404, planner) write the same storage key directly.
 // ============================================
 (function () {
@@ -2202,19 +2203,24 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'dont-click', name: 'Do not click', hint: 'Do the one thing you are told not to.' },
     { id: 'night-shift', name: 'Night shift', hint: 'Leave the page alone for a while.' },
   ];
-  const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
-  const write = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private window */ } };
+  const SEEN = 'eggs:seen';
+  const readKey = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+  const writeKey = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window */ } };
+  const read = () => readKey(KEY);
+  const write = (v) => writeKey(KEY, v);
+  // Eggs found before this existed count as already seen
+  try { if (localStorage.getItem(SEEN) === null) writeKey(SEEN, read()); } catch (e) { /* private window */ }
+  const unseen = () => { const seen = readKey(SEEN); return read().filter((id) => !seen.includes(id) && EGGS.some((e) => e.id === id)); };
 
   const css = document.createElement('style');
   css.textContent = `
-    .egg-toast { position: fixed; z-index: 10000; left: 50%; bottom: max(22px, env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 16px); opacity: 0;
-      display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; color: #fff; font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
-      background: rgba(20, 16, 30, .7); border: 1px solid rgba(255,255,255,.2); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
-      box-shadow: 0 12px 34px rgba(0,0,0,.35); transition: opacity .35s ease, transform .5s cubic-bezier(.2,1.4,.4,1); pointer-events: none; }
-    .egg-toast.in { opacity: 1; transform: translate(-50%, 0); }
-    .egg-toast small { font-weight: 500; opacity: .7; }
-    .egg-toast i, .egg-dots i { width: 9px; height: 12px; border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%; display: inline-block; background: rgba(255,255,255,.22); }
-    .egg-toast i { width: 12px; height: 16px; background: linear-gradient(160deg, #fff, var(--accent, #ec4899)); }
+    .settings-btn { position: relative; }
+    .settings-btn.egg-new::after { content: ''; position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent, #ec4899); box-shadow: 0 0 0 2px var(--bg, #000); animation: egg-ping 1.6s ease-out 1; }
+    @keyframes egg-ping { 0% { transform: scale(0); } 40% { transform: scale(1.8); } 100% { transform: scale(1); } }
+    .egg-dots i { width: 9px; height: 12px; border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%; display: inline-block; background: rgba(255,255,255,.22); }
+    .egg-dots i.fresh { animation: egg-glow 1.2s ease-in-out 2; }
+    @keyframes egg-glow { 50% { box-shadow: 0 0 10px var(--accent, #ec4899); transform: scale(1.25); } }
     .egg-dots { display: flex; gap: 5px; align-items: center; margin-top: 6px; }
     .egg-dots i.on { background: linear-gradient(160deg, #fff, var(--accent, #ec4899)); }
     .egg-list { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 12.5px; }
@@ -2222,40 +2228,34 @@ document.addEventListener('DOMContentLoaded', () => {
     .egg-list li.off { opacity: .65; font-style: italic; }
     .egg-open { all: unset; cursor: pointer; display: block; width: 100%; }
     .egg-open:focus-visible { outline: 2px solid var(--accent, #ec4899); outline-offset: 3px; border-radius: 6px; }
-    @media (prefers-reduced-motion: reduce) { .egg-toast { transition: opacity .2s; transform: translate(-50%, 0); } }
+    @media (prefers-reduced-motion: reduce) { .settings-btn.egg-new::after, .egg-dots i.fresh { animation: none; } }
   `;
   document.head.appendChild(css);
 
-  let toastTimer = 0;
-  function toast(egg, count) {
-    let t = document.querySelector('.egg-toast');
-    if (!t) { t = document.createElement('div'); t.className = 'egg-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
-    t.innerHTML = '';
-    const i = document.createElement('i'); i.setAttribute('aria-hidden', 'true');
-    const b = document.createElement('span'); b.textContent = `Easter egg found: ${egg.name}`;
-    const s = document.createElement('small'); s.textContent = `${count} of ${EGGS.length}`;
-    t.append(i, b, s);
-    // While the earthquake is running the page is locked; pop in without a fade so it always shows
-    t.style.transition = document.documentElement.style.overflow === 'hidden' ? 'none' : '';
-    void t.offsetWidth;
-    t.classList.add('in');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('in'), 3600);
+  // A quiet dot on the Settings button while there are eggs the visitor has not looked at yet
+  function badge() {
+    const btn = document.getElementById('settingsBtn'); if (!btn) return false;
+    btn.classList.toggle('egg-new', unseen().length > 0); return true;
+  }
+  function markSeen() {
+    const fresh = unseen(); if (!fresh.length) return;
+    writeKey(SEEN, read()); paintPanel(fresh); badge();
   }
 
   window.rkEgg = function (id) {
     const egg = EGGS.find((e) => e.id === id); if (!egg) return;
     const found = read(); if (found.includes(id)) return;
-    found.push(id); write(found); toast(egg, found.filter((x) => EGGS.some((e) => e.id === x)).length); paintPanel();
+    found.push(id); write(found); badge(); paintPanel();
   };
 
   // "Do not click" on the contact page
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.contact-joke')) window.rkEgg('dont-click'); }, true);
-  // Visiting the 404 page or finding planner codes is recorded there; show the toast here next time
-  function paintPanel() {
+  // Visiting the 404 page or finding planner codes is recorded there; the dot shows here next time
+  function paintPanel(fresh = []) {
     const box = document.getElementById('eggGroup'); if (!box) return;
     const found = read(); const n = EGGS.filter((e) => found.includes(e.id)).length;
     box.querySelector('.egg-count').textContent = `${n} of ${EGGS.length}`;
-    box.querySelector('.egg-dots').innerHTML = EGGS.map((e) => `<i class="${found.includes(e.id) ? 'on' : ''}"></i>`).join('');
+    box.querySelector('.egg-dots').innerHTML = EGGS.map((e) => `<i class="${found.includes(e.id) ? 'on' : ''}${fresh.includes(e.id) ? ' fresh' : ''}"></i>`).join('');
     box.querySelector('.egg-list').innerHTML = EGGS.map((e) => found.includes(e.id)
       ? `<li><span aria-hidden="true">●</span><span>${e.name}</span></li>`
       : `<li class="off"><span aria-hidden="true">○</span><span>${e.hint}</span></li>`).join('');
@@ -2267,7 +2267,10 @@ document.addEventListener('DOMContentLoaded', () => {
     panel.appendChild(g);
     const btn = g.querySelector('.egg-open'); const list = g.querySelector('.egg-list');
     btn.addEventListener('click', () => { list.hidden = !list.hidden; btn.setAttribute('aria-expanded', String(!list.hidden)); });
-    paintPanel(); return true;
+    paintPanel(); badge();
+    // Opening Settings is how the visitor finds out, so that clears the dot
+    document.getElementById('settingsBtn')?.addEventListener('click', () => setTimeout(markSeen, 0));
+    return true;
   }
   if (!mountPanel()) { let tries = 0; const iv = setInterval(() => { if (mountPanel() || ++tries > 20) clearInterval(iv); }, 250); }
 })();
