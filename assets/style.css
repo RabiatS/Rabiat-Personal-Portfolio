@@ -77,13 +77,13 @@ html:not(.plain-mode) {
   --fill-to: var(--js-fill-to, var(--accent));
 }
 
-/* Dark mode: warm neutral charcoal, not blue-purple */
+/* Dark mode: true black, so OLED and XDR screens switch the pixels off; cards lift off it slightly */
 .dark {
-  --flow-base: #111011;
-  --flow-mid: #171618;
+  --flow-base: #000000;
+  --flow-mid: #060607;
   --bg: var(--flow-base);
-  --bg-elevated: #1c1b1e;
-  --surface: #232225;
+  --bg-elevated: #0e0e10;
+  --surface: #18181b;
   --text: #f3f2f4;
   --text-muted: #a8a6ad;
   --text-light: #6f6d74;
@@ -1107,9 +1107,9 @@ html.dark {
      redefines these tokens for the whole page. Every large surface is Void:
      anything lighter showed up as grey bands down the sides while scrolling, so
      cards are separated by their border. */
-  --rabiat-void: #0A0A0A;
-  --rabiat-elevated: #0A0A0A;
-  --rabiat-panel: #141414;
+  --rabiat-void: #000000;
+  --rabiat-elevated: #000000;
+  --rabiat-panel: #0E0E0F;
   --rabiat-shadow: #1E1E1E;
   --rabiat-bloodline: #D62828;
   --rabiat-teal: #5EEAD4;
@@ -1604,7 +1604,7 @@ body.page-home::before {
   background:
     radial-gradient(ellipse 85% 50% at 15% -5%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 50%),
     radial-gradient(ellipse 65% 42% at 92% 22%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 46%),
-    linear-gradient(180deg, #151416 0%, var(--flow-base) 32%, var(--flow-base) 100%);
+    linear-gradient(180deg, #0b0b0d 0%, var(--flow-base) 32%, var(--flow-base) 100%);
 }
 
 body.page-home main > section {
@@ -2425,6 +2425,7 @@ h3 {
 }
 
 .dark .hero--fullscreen {
+  --hero-base: #000000;
   --hero-wash: color-mix(in srgb, var(--primary) 14%, var(--hero-base));
   --hero-wash-2: color-mix(in srgb, var(--accent) 12%, var(--hero-base));
 }
