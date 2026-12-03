@@ -1,7 +1,7 @@
 /* Study kit: the shared frame for every Study Lab subject (ML, Audio, Circuits, VR, Design, ...).
    Same look as Elements Lab and Muscle Lab: full-bleed stage, glass header, study panel on the right, stacks on phones. */
 :root {
-  --r-void: #0A0A0A; --r-obsidian: #141414; --r-shadow: #1E1E1E; --r-midnight: #2A2A2A; --r-graphite: #3A3A38;
+  --r-void: #000000; --r-obsidian: #0E0E0F; --r-shadow: #1E1E1E; --r-midnight: #2A2A2A; --r-graphite: #3A3A38;
   --r-bone: #F5F5F0; --r-pearl: #E8E8E3; --r-ash: #A0A09A; --r-slate: #5A5A55;
   --r-bloodline: #D62828; --r-teal: #5EEAD4;
   --bg: var(--r-void); --surface: var(--r-obsidian); --surface-2: var(--r-shadow);
@@ -19,7 +19,7 @@
   --f-mono: 'DM Mono', ui-monospace, Menlo, monospace;
   --radius: 10px;
   --side-w: 420px;
-  --panel: #0f0f0f;
+  --panel: #000000;
   --spring: cubic-bezier(.22, 1.2, .36, 1);
   color-scheme: dark;
 }
@@ -83,7 +83,7 @@ a.brand:hover .b2 { color: #fff; }
 
 /* Stage and panel */
 .k-main { position: absolute; inset: 0; }
-.k-stage { position: absolute; top: 0; left: 0; bottom: 0; right: var(--side-w); background: radial-gradient(1100px 620px at 42% 0%, #161616, var(--r-void) 70%); overflow: hidden; }
+.k-stage { position: absolute; top: 0; left: 0; bottom: 0; right: var(--side-w); background: radial-gradient(1100px 620px at 42% 0%, #0E0E10, var(--r-void) 70%); overflow: hidden; }
 .k-stage.full { right: 0; }
 .k-stage .k-inner { position: absolute; inset: 92px 18px 18px max(18px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; min-height: 0; }
 .k-stage canvas { display: block; }

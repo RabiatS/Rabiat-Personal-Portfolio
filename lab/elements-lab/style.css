@@ -1,6 +1,6 @@
 /* Elements Lab. Same frame as Muscle Lab: full-bleed specimen, glass docks, study panel on the right. */
 :root {
-  --r-void: #0A0A0A; --r-obsidian: #141414; --r-shadow: #1E1E1E; --r-midnight: #2A2A2A; --r-graphite: #3A3A38;
+  --r-void: #000000; --r-obsidian: #0E0E0F; --r-shadow: #1E1E1E; --r-midnight: #2A2A2A; --r-graphite: #3A3A38;
   --r-bone: #F5F5F0; --r-pearl: #E8E8E3; --r-ash: #A0A09A; --r-slate: #5A5A55;
   --r-bloodline: #D62828; --r-teal: #5EEAD4;
   --bg: var(--r-void); --surface: var(--r-obsidian); --surface-2: var(--r-shadow);
@@ -28,7 +28,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .glass { background: var(--glass); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); border: 1px solid var(--border-strong); box-shadow: 0 12px 40px rgba(0,0,0,.45); }
 .app { position: relative; height: 100%; }
 main { position: absolute; inset: 0; }
-#stage { position: absolute; inset: 0; background: radial-gradient(1100px 620px at 42% 0%, #161616, var(--r-void) 70%); overflow: hidden; }
+#stage { position: absolute; inset: 0; background: radial-gradient(1100px 620px at 42% 0%, #0E0E10, var(--r-void) 70%); overflow: hidden; }
 
 /* Header */
 header.top { position: absolute; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: max(18px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) 14px max(24px, env(safe-area-inset-left, 0px)); pointer-events: none; }
