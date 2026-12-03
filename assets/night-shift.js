@@ -9,6 +9,8 @@
 // ============================================
 (function () {
   if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Embedded pages (the brick breaker plays on the homepage in an iframe) never see the player's input
+  if (window.self !== window.top) return;
 
   const touch = matchMedia('(hover: none)').matches;
   const IDLE_MS = /[?&]nightshift\b/.test(location.search) ? 3000 : touch ? 60000 : 45000;
