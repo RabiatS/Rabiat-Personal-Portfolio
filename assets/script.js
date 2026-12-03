@@ -358,7 +358,7 @@ window.applyGlassLevel = function (value) {
     root.style.setProperty('--js-fill-from', fill.stops[0]);
     root.style.setProperty('--js-fill-to', fill.stops[1]);
     const dark = root.classList.contains('dark');
-    const pageBg = dark ? '#111011' : '#fefefe';
+    const pageBg = dark ? '#000000' : '#fefefe';
     root.style.setProperty('--primary-readable', readableOn(primaryHex, pageBg));
     root.style.setProperty('--accent-readable', readableOn(accentHex, pageBg));
     root.style.setProperty('--on-primary', fill.fg);
