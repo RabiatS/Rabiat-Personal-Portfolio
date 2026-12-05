@@ -113,27 +113,35 @@ function init() {
     shellMat.sheenColor.copy(p).lerp(a, 0.3);
     shellMat.color.copy(theme.dark ? tmp.set(0x241a38).lerp(p, 0.12) : tmp.set(0xe9e4f2).lerp(p, 0.1));
     strapMat.color.copy(theme.dark ? tmp.set(0x3a2a55).lerp(p, 0.15) : tmp.set(0xcfc6e0).lerp(p, 0.1));
-    eyeColors.iris = `#${a.getHexString()}`; eyeColors.glow = `#${p.clone().lerp(a, 0.5).getHexString()}`;
+    // Glow hue at fixed saturation, so pale or grey palettes still tint the eyes cleanly
+    const hsl = p.getHSL({}); eyeColors.hue = hsl.s < 0.08 ? 270 : Math.round(hsl.h * 360);
     const k = `${p.getHexString()}${a.getHexString()}${theme.dark}`;
     if (k !== themeKey && !theme.rainbow) { themeKey = k; paintEnv(p, a); }
     if (!envRT) paintEnv(p, a);
   }
-  const eyeColors = { iris: '#ec4899', glow: '#a855f7' };
+  const eyeColors = { hue: 270 };
 
   // ---------- Eyes ----------
+  // White LED capsules with a theme-tinted halo: the white stays crisp on every palette
   const look = { x: 0, y: 0 }; let lid = 0; let happy = 0;
+  const tint = (l, a) => `hsla(${eyeColors.hue}, 75%, ${l}%, ${a})`;
   function drawEyes() {
     eg.clearRect(0, 0, 512, 256);
     for (const cx of [168, 344]) {
       const px = cx + look.x * 30; const py = 128 + look.y * 22;
-      const rg = eg.createRadialGradient(px, py, 0, px, py, 92);
-      rg.addColorStop(0, '#ffffff'); rg.addColorStop(0.18, eyeColors.iris); rg.addColorStop(0.55, `${eyeColors.glow}88`); rg.addColorStop(1, 'rgba(0,0,0,0)');
-      eg.fillStyle = rg; eg.beginPath(); eg.arc(px, py, 92, 0, Math.PI * 2); eg.fill();
-      eg.fillStyle = 'rgba(4,2,10,.96)'; eg.beginPath(); eg.arc(px + look.x * 8, py + look.y * 6, 27, 0, Math.PI * 2); eg.fill();
-      eg.fillStyle = 'rgba(255,255,255,.95)'; eg.beginPath(); eg.arc(px + look.x * 8 + 10, py + look.y * 6 - 10, 7, 0, Math.PI * 2); eg.fill();
-      eg.fillStyle = '#000';
-      if (lid > 0) eg.fillRect(px - 100, py - 96, 200, 192 * lid);
-      if (happy > 0.01) { eg.beginPath(); eg.ellipse(px, py + 96, 110, 96 * happy, 0, Math.PI, 0, true); eg.lineTo(px + 110, 256); eg.lineTo(px - 110, 256); eg.fill(); }
+      const halo = eg.createRadialGradient(px, py, 0, px, py, 80);
+      halo.addColorStop(0, tint(60, 0.35)); halo.addColorStop(1, 'rgba(0,0,0,0)');
+      eg.fillStyle = halo; eg.beginPath(); eg.arc(px, py, 80, 0, Math.PI * 2); eg.fill();
+      eg.shadowColor = tint(70, 0.9); eg.shadowBlur = 24;
+      if (happy > 0.2) {
+        // Happy: upturned ^ ^ arcs
+        eg.strokeStyle = '#f2f8ff'; eg.lineWidth = 20; eg.lineCap = 'round';
+        eg.beginPath(); eg.arc(px, py + 24, 42, Math.PI * 1.15, Math.PI * 1.85); eg.stroke();
+      } else {
+        const h = Math.max(10, 108 * (1 - lid) * (1 - happy * 0.5));
+        eg.fillStyle = '#f2f8ff'; eg.beginPath(); eg.roundRect(px - 27, py - h / 2, 54, h, 27); eg.fill();
+      }
+      eg.shadowBlur = 0;
     }
     eyeTex.needsUpdate = true;
   }
