@@ -1758,6 +1758,14 @@ document.addEventListener('DOMContentLoaded', () => {
     <button type="button" class="toggle settings-btn" id="settingsBtn"
             aria-expanded="false" aria-haspopup="dialog" title="Settings" aria-label="Settings"><span class="ico" data-icon="settings" aria-hidden="true"></span></button>
     <div class="settings-panel" role="dialog" aria-label="Display settings">
+      <div class="settings-group" data-style-group hidden>
+        <span class="settings-label" id="styleLabel">Style</span>
+        <div class="settings-seg settings-seg--two" role="group" aria-labelledby="styleLabel" data-seg="style">
+          <button type="button" data-value="classic">Classic</button>
+          <button type="button" data-value="luminous">Luminous</button>
+        </div>
+        <p class="settings-hint">Luminous is light glass and soft glow. It keeps your palette and dark mode.</p>
+      </div>
       <div class="settings-group">
         <span class="settings-label" id="tiltLabel">Card tilt</span>
         <div class="settings-seg" role="group" aria-labelledby="tiltLabel" data-seg="tilt">
@@ -1849,13 +1857,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Style: Classic or Luminous Glass (assets/luminous.js). Hidden on pages
+  // that do not load the Luminous files.
+  if (typeof window.setSiteStyle === 'function') {
+    wrap.querySelector('[data-style-group]').hidden = false;
+    paint('style', window.getSiteStyle());
+    wrap.querySelectorAll('[data-seg="style"] button').forEach((b) => {
+      b.addEventListener('click', () => {
+        window.setSiteStyle(b.dataset.value);
+        paint('style', window.getSiteStyle());
+      });
+    });
+  }
+
   // Ambient sound lives in assets/music.js. If that file is not on the page,
   // hide the control rather than showing one that does nothing.
   const soundGroup = wrap.querySelector('[data-seg="sound"]').closest('.settings-group');
   if (!window.AmbientSound) {
     soundGroup.hidden = true;
     // Minimalist mode has no tilt or glass, so the panel would open empty.
-    if (document.documentElement.classList.contains('plain-mode')) wrap.style.display = 'none';
+    if (document.documentElement.classList.contains('plain-mode') && typeof window.setSiteStyle !== 'function') wrap.style.display = 'none';
   } else {
     paint('sound', window.AmbientSound.enabled() ? 'on' : 'off');
     wrap.querySelectorAll('[data-seg="sound"] button').forEach((b) => {

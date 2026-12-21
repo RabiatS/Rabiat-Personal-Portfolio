@@ -1,0 +1,717 @@
+/* ============================================================================
+   LUMINOUS GLASS
+   An optional look, switched on in Settings (Style: Luminous). Everything here is
+   scoped to html.luminous, so the classic site is untouched when it is off, and plain
+   (minimalist) mode always wins over it.
+
+   It follows the palette button and dark mode: every colour below is derived
+   from --primary / --accent, and every neutral (ground, ink, quiet text,
+   shadows) takes the hue of --primary so the page reads as one family.
+   Browsers without relative colour syntax get the fixed lilac values first.
+   ========================================================================== */
+
+html.luminous:not(.plain-mode) {
+  /* Ground and ink (light) */
+  --lum-ground: #eceaf0;
+  --lum-ground: oklch(from var(--primary) 0.938 0.010 h);
+  --lum-ink: #1c1b22;
+  --lum-ink: oklch(from var(--primary) 0.215 0.014 h);
+  --lum-ink-2: #4c4a57;
+  --lum-ink-2: oklch(from var(--primary) 0.400 0.020 h);
+  --lum-shadow-ink: #2a2433;
+  --lum-shadow-ink: oklch(from var(--primary) 0.260 0.035 h);
+
+  /* Glass */
+  --lum-glass: rgba(255, 255, 255, 0.42);
+  --lum-glass-strong: rgba(255, 255, 255, 0.68);
+  --lum-edge: rgba(255, 255, 255, 0.75);
+  --lum-blur: blur(20px) saturate(1.4);
+  --lum-float: 0 24px 60px color-mix(in oklab, var(--lum-shadow-ink) 12%, transparent);
+  --lum-lift: 0 10px 30px color-mix(in oklab, var(--lum-shadow-ink) 8%, transparent);
+  /* Solid stand-in for glass where a flat colour is needed (image card bodies,
+     the fade that blends a photo into its card). */
+  --lum-panel: color-mix(in oklab, var(--lum-ground) 45%, #ffffff);
+  --lum-field-opacity: 0.30;
+  --lum-focus: var(--lum-ink);
+
+  /* Motion */
+  --lum-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --lum-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Hand the site's own tokens the new values so every page follows. */
+  --bg: var(--lum-ground);
+  --flow-base: var(--lum-ground);
+  --flow-mid: var(--lum-ground);
+  --bg-elevated: var(--lum-panel);
+  --surface: var(--lum-glass);
+  --text: var(--lum-ink);
+  --text-muted: var(--lum-ink-2);
+  --text-light: var(--lum-ink-2);
+  --border: var(--lum-edge);
+  --border-strong: var(--lum-edge);
+  --glass-bg: var(--lum-glass);
+  --glass-border: var(--lum-edge);
+  --glass-shine: rgba(255, 255, 255, 0.6);
+  --glass-shadow: color-mix(in oklab, var(--lum-shadow-ink) 12%, transparent);
+  --shadow-sm: var(--lum-lift);
+  --shadow-md: var(--lum-lift);
+  --shadow-lg: var(--lum-float);
+  --shadow-xl: var(--lum-float);
+  --radius: 20px;
+  --radius-lg: 28px;
+  background: var(--lum-ground);
+}
+
+html.luminous.dark:not(.plain-mode) {
+  --lum-ground: #0b0f1a;
+  --lum-ground: oklch(from var(--primary) 0.165 0.022 h);
+  --lum-ink: #f2f3f7;
+  --lum-ink: oklch(from var(--primary) 0.965 0.006 h);
+  --lum-ink-2: #b4b8c6;
+  --lum-ink-2: oklch(from var(--primary) 0.790 0.018 h);
+  --lum-shadow-ink: #000;
+  --lum-shadow-ink: oklch(from var(--primary) 0.080 0.020 h);
+  --lum-glass: rgba(255, 255, 255, 0.06);
+  --lum-glass-strong: rgba(255, 255, 255, 0.13);
+  --lum-edge: rgba(255, 255, 255, 0.12);
+  --lum-float: 0 24px 60px color-mix(in oklab, var(--lum-shadow-ink) 55%, transparent);
+  --lum-lift: 0 10px 30px color-mix(in oklab, var(--lum-shadow-ink) 40%, transparent);
+  --lum-panel: color-mix(in oklab, var(--lum-ground) 88%, #ffffff);
+  --glass-shine: rgba(255, 255, 255, 0.10);
+  --lum-field-opacity: 0.22;
+}
+
+/* ---------- Type ---------------------------------------------------------- */
+html.luminous:not(.plain-mode) body {
+  font-family: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  color: var(--lum-ink);
+  background: var(--lum-ground);
+  hanging-punctuation: first last;
+  overflow-x: clip;
+}
+html.luminous:not(.plain-mode) :is(h1, h2) {
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--lum-ink);
+}
+html.luminous:not(.plain-mode) h2 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; }
+html.luminous:not(.plain-mode) h3 { font-weight: 500; letter-spacing: -0.01em; }
+html.luminous:not(.plain-mode) .muted { color: var(--lum-ink-2); font-size: 16px; }
+html.luminous:not(.plain-mode) :is(code, kbd, samp, pre) {
+  font-variant-numeric: slashed-zero;
+  font-feature-settings: 'zero' 1;
+}
+html.luminous:not(.plain-mode) blockquote { text-indent: -0.42em; }
+html.luminous:not(.plain-mode) :focus-visible {
+  outline: 2px solid var(--lum-focus);
+  outline-offset: 3px;
+}
+
+/* ---------- One soft colour field behind everything ---------------------- */
+html.luminous:not(.plain-mode) body::before,
+html.luminous:not(.plain-mode) body.page-home::before,
+html.luminous.dark:not(.plain-mode) body.page-home::before {
+  content: '';
+  position: fixed;
+  left: 50%;
+  bottom: -38svh;
+  width: min(1100px, 140vw);
+  height: 80svh;
+  inset-inline-start: 50%;
+  top: auto;
+  right: auto;
+  translate: -50% 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  /* Eased radial fade (no visible ring): stops follow 0.5 - 0.5cos(pi t). */
+  background: radial-gradient(closest-side,
+    color-mix(in oklab, var(--primary) 100%, transparent) 0%,
+    color-mix(in oklab, var(--primary) 97.6%, transparent) 11%,
+    color-mix(in oklab, var(--primary) 90.5%, transparent) 22%,
+    color-mix(in oklab, var(--primary) 79.4%, transparent) 33%,
+    color-mix(in oklab, var(--primary) 65.5%, transparent) 44%,
+    color-mix(in oklab, var(--primary) 50%, transparent) 55%,
+    color-mix(in oklab, var(--primary) 34.5%, transparent) 66%,
+    color-mix(in oklab, var(--primary) 20.6%, transparent) 77%,
+    color-mix(in oklab, var(--primary) 9.5%, transparent) 88%,
+    transparent 100%);
+  opacity: var(--lum-field-opacity);
+  filter: blur(60px);
+  animation: lumFieldDrift 26s ease-in-out infinite alternate;
+}
+@keyframes lumFieldDrift {
+  from { transform: translate(-6%, 0) scale(1); }
+  to   { transform: translate(6%, -4%) scale(1.06); }
+}
+
+/* ---------- Header: no bar, three floating glass pieces ------------------ */
+html.luminous:not(.plain-mode) .header,
+html.luminous:not(.plain-mode) .on-hero .header,
+html.luminous.dark:not(.plain-mode) body.on-hero .header,
+html.luminous:not(.plain-mode) body:not(.on-hero) .header {
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  --glass-bg: var(--lum-glass);
+  --glass-border: var(--lum-edge);
+}
+html.luminous:not(.plain-mode) :is(.brand, .nav, .header-controls .toggle, .header-controls .settings-btn, .header-controls .nav-toggle) {
+  background: var(--lum-glass);
+  border: 1px solid var(--lum-edge);
+  backdrop-filter: var(--lum-blur);
+  -webkit-backdrop-filter: var(--lum-blur);
+  box-shadow: var(--lum-lift);
+  color: var(--lum-ink) !important;
+}
+html.luminous:not(.plain-mode) .brand {
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+html.luminous:not(.plain-mode) .header .nav-pill,
+html.luminous:not(.plain-mode) .on-hero .nav-pill {
+  color: var(--lum-ink-2) !important;
+  font-weight: 500;
+  white-space: nowrap;
+}
+html.luminous:not(.plain-mode) .header .nav-pill:hover,
+html.luminous:not(.plain-mode) .header .nav-pill.is-under-glider,
+html.luminous:not(.plain-mode) .header .nav-pill[aria-current="page"],
+html.luminous:not(.plain-mode) .header .nav-pill.active {
+  color: var(--lum-ink) !important;
+  background: transparent;
+}
+/* The chosen state is stronger glass, not a gradient. */
+html.luminous:not(.plain-mode) .nav-glider {
+  background: var(--lum-glass-strong);
+  border: 1px solid var(--lum-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), var(--lum-lift);
+  transition:
+    transform 0.4s var(--lum-spring),
+    width 0.4s var(--lum-spring),
+    height 0.4s var(--lum-spring),
+    opacity 0.15s ease;
+}
+
+/* ---------- Buttons ------------------------------------------------------- */
+html.luminous:not(.plain-mode) .btn {
+  border-radius: 999px;
+  padding: 14px 26px;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+  text-shadow: none;
+  transition: transform 0.4s var(--lum-spring), background-color 0.15s ease, box-shadow 0.4s var(--lum-spring);
+}
+html.luminous:not(.plain-mode) .btn:not(.secondary) {
+  background: var(--lum-ink);
+  color: var(--lum-ground);
+  box-shadow: var(--lum-float);
+}
+html.luminous:not(.plain-mode) .btn.secondary,
+html.luminous:not(.plain-mode) main .btn.secondary {
+  background: var(--lum-glass);
+  color: var(--lum-ink);
+  border: 1px solid var(--lum-edge);
+  backdrop-filter: var(--lum-blur);
+  -webkit-backdrop-filter: var(--lum-blur);
+  box-shadow: var(--lum-lift);
+}
+html.luminous:not(.plain-mode) .btn:hover { transform: translateY(-2px); }
+/* The liquid glass layer (style.css, desktop) paints buttons and the scroll cue
+   with higher specificity; these keep its lit rim but use Luminous colours. */
+html.luminous:not(.plain-mode) body .btn:not(.secondary) {
+  background-color: var(--lum-ink) !important;
+  background-image: var(--lg-rim, none) !important;
+  color: var(--lum-ground) !important;
+  border: 0;
+}
+html.luminous:not(.plain-mode) body :is(.btn.secondary, .scroll-cue),
+html.luminous:not(.plain-mode) body .hero :is(.btn.secondary, .scroll-cue) {
+  --glass-bg: var(--lum-glass);
+  --glass-edge: var(--lum-edge);
+  background-color: var(--lum-glass) !important;
+  color: var(--lum-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--lum-edge), var(--lum-lift) !important;
+}
+html.luminous:not(.plain-mode) body :is(.btn.secondary, .scroll-cue):hover {
+  background-color: var(--lum-glass-strong) !important;
+}
+
+html.luminous:not(.plain-mode) .btn.secondary:hover { background: var(--lum-glass-strong); }
+html.luminous:not(.plain-mode) :is(.btn, .toggle, .track-tabs button, .scroll-cue, .nav-pill):active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+
+/* ---------- Hero: light, one big thing, the headset as the object -------- */
+html.luminous:not(.plain-mode) :is(.hero-ambient, #nebula) { display: none !important; }
+html.luminous:not(.plain-mode) .page-home .hero--fullscreen,
+html.luminous:not(.plain-mode) .hero--fullscreen {
+  background: transparent;
+  animation: none;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+html.luminous:not(.plain-mode) .hero--fullscreen::after { display: none; }
+html.luminous:not(.plain-mode) .hero--fullscreen :is(h1, .lead, .eyebrow) {
+  color: var(--lum-ink);
+  text-shadow: none;
+}
+html.luminous:not(.plain-mode) .hero--fullscreen h1 {
+  font-size: clamp(44px, 7.4vw, 104px);
+  line-height: 1.02;
+  font-weight: 250;
+  letter-spacing: -0.045em;
+}
+html.luminous:not(.plain-mode) .hero--fullscreen .grad {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--lum-ink-2);
+  display: inline;
+  font-weight: 200;
+}
+html.luminous:not(.plain-mode) .hero--fullscreen .eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--lum-ink-2);
+}
+html.luminous:not(.plain-mode) .hero--fullscreen .lead {
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.6;
+  max-width: 60ch;
+  color: var(--lum-ink);
+}
+html.luminous:not(.plain-mode) .hero--fullscreen .cta-row { gap: 12px; flex-wrap: wrap; justify-content: center; }
+html.luminous:not(.plain-mode) .scroll-cue {
+  background: var(--lum-glass);
+  border: 1px solid var(--lum-edge);
+  backdrop-filter: var(--lum-blur);
+  -webkit-backdrop-filter: var(--lum-blur);
+  color: var(--lum-ink);
+  box-shadow: var(--lum-lift);
+}
+
+/* The headset is the hero object: bigger, with a soft halo in the palette. */
+html.luminous:not(.plain-mode) .vr-eye { margin-bottom: 28px; isolation: isolate; }
+html.luminous:not(.plain-mode) .vr-eye--3d .vr-headset-3d { width: 320px; height: 178px; }
+html.luminous:not(.plain-mode) .vr-eye::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 520px;
+  height: 340px;
+  translate: -50% -46%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,
+    color-mix(in oklab, var(--accent) 55%, transparent) 0%,
+    color-mix(in oklab, var(--accent) 50%, transparent) 15%,
+    color-mix(in oklab, var(--primary) 34%, transparent) 40%,
+    color-mix(in oklab, var(--primary) 14%, transparent) 70%,
+    transparent 100%);
+  filter: blur(28px);
+  opacity: 0.75;
+  animation: lumHalo 4s ease-in-out infinite alternate;
+}
+html.luminous.dark:not(.plain-mode) .vr-eye::before { opacity: 0.55; }
+@keyframes lumHalo {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+@media (max-width: 768px) {
+  html.luminous:not(.plain-mode) .vr-eye--3d .vr-headset-3d { width: 230px; height: 128px; }
+  html.luminous:not(.plain-mode) .vr-eye::before { width: 360px; height: 240px; }
+}
+
+/* ---------- Sections ------------------------------------------------------ */
+html.luminous:not(.plain-mode) .section-head .link,
+html.luminous:not(.plain-mode) .track-blurb .link {
+  color: var(--lum-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* Highlights sit a little outside the words they mark. */
+html.luminous:not(.plain-mode) :is(.section-head .link, .track-blurb .link, .footer-links a) {
+  padding: 4px 10px;
+  margin: -4px -10px;
+  border-radius: 999px;
+  transition: background-color 0.15s ease;
+}
+html.luminous:not(.plain-mode) :is(.section-head .link, .track-blurb .link, .footer-links a):hover {
+  background: var(--lum-glass-strong);
+}
+
+/* Track tabs become a glass segmented control. */
+html.luminous:not(.plain-mode) .track-tabs {
+  border-bottom: 0;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+html.luminous:not(.plain-mode) .track-tabs button {
+  border: 1px solid var(--lum-edge);
+  border-radius: 999px;
+  background: var(--lum-glass);
+  backdrop-filter: var(--lum-blur);
+  -webkit-backdrop-filter: var(--lum-blur);
+  color: var(--lum-ink-2);
+  padding: 10px 18px;
+  margin: 0;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.4s var(--lum-spring);
+}
+html.luminous:not(.plain-mode) .track-tabs button[aria-selected="true"] {
+  background: var(--lum-glass-strong);
+  color: var(--lum-ink);
+  border-color: var(--lum-edge);
+  box-shadow: var(--lum-lift);
+}
+html.luminous:not(.plain-mode) .track-tabs button:focus-visible { outline: 2px solid var(--lum-focus); border-radius: 999px; }
+
+/* Glass panels. */
+html.luminous:not(.plain-mode) :is(.card, .t-card, .spotlight) {
+  background: var(--lum-glass);
+  border: 1px solid var(--lum-edge);
+  backdrop-filter: var(--lum-blur);
+  -webkit-backdrop-filter: var(--lum-blur);
+  box-shadow: var(--lum-lift);
+  border-radius: 20px;
+}
+html.luminous:not(.plain-mode) .card:not(.img-card)::before { display: none; }
+html.luminous:not(.plain-mode) :is(.card:not(.img-card), .t-card):hover {
+  transform: translateY(-4px);
+  border-color: var(--lum-edge);
+  box-shadow: var(--lum-float);
+}
+html.luminous:not(.plain-mode) :is(.card, .t-card, .spotlight) {
+  transition: transform 0.4s var(--lum-spring), box-shadow 0.4s var(--lum-spring), background-color 0.15s ease;
+}
+
+/* Project cards: photo on top, glass-white body with dark words. */
+html.luminous:not(.plain-mode) .img-card {
+  --card-bridge: var(--lum-panel);
+  background: var(--lum-panel);
+  border: 1px solid var(--lum-edge) !important;
+  border-radius: 28px;
+  box-shadow: var(--lum-lift);
+}
+html.luminous:not(.plain-mode) .img-card:hover {
+  border-radius: 28px;
+  box-shadow: var(--lum-float);
+}
+html.luminous:not(.plain-mode) .img-card .card-body {
+  background: var(--lum-panel) !important;
+  color: var(--lum-ink) !important;
+}
+html.luminous:not(.plain-mode) .img-card .card-body :is(h3, h3 a) { color: var(--lum-ink) !important; }
+html.luminous:not(.plain-mode) .img-card .card-body .muted { color: var(--lum-ink-2) !important; }
+html.luminous:not(.plain-mode) .img-card .card-body .tag,
+html.luminous:not(.plain-mode) .tag {
+  background: var(--lum-glass-strong) !important;
+  border: 1px solid var(--lum-edge) !important;
+  color: var(--lum-ink) !important;
+  font-weight: 500;
+  white-space: nowrap;
+}
+html.luminous.dark:not(.plain-mode) .img-card .card-body .tag,
+html.luminous.dark:not(.plain-mode) .tag { background: rgba(255, 255, 255, 0.08) !important; }
+
+/* Timeline */
+html.luminous:not(.plain-mode) .timeline::before { background: var(--lum-edge); }
+html.luminous.dark:not(.plain-mode) .timeline::before { background: rgba(255, 255, 255, 0.12); }
+html.luminous:not(.plain-mode) .t-dot {
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--lum-ground), 0 0 18px color-mix(in oklab, var(--primary) 55%, transparent);
+  border: 0;
+}
+
+/* ---------- Glow cards: the only colour on the page ---------------------- */
+/* Awards are the three glow cards. Colours come from the palette, so each palette
+   gets its own set: primary, accent, and the blend between them. Bases stay pale
+   in dark mode too, so the dark words always read. */
+html.luminous:not(.plain-mode) #awards .card {
+  --c: var(--primary);
+  --base: color-mix(in oklab, var(--c) 20%, #ffffff);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  border-radius: 36px;
+  background: var(--base);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: var(--lum-card-ink, #1c1b22);
+  --lum-card-ink: oklch(from var(--primary) 0.215 0.014 h);
+  box-shadow: 0 24px 60px color-mix(in oklab, color-mix(in oklab, var(--c) 60%, #000) 24%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html.luminous:not(.plain-mode) #awards .card:nth-child(2) { --c: var(--accent); }
+html.luminous:not(.plain-mode) #awards .card:nth-child(3) { --c: color-mix(in oklch, var(--primary) 50%, var(--accent)); }
+html.luminous:not(.plain-mode) #awards .card::before,
+html.luminous:not(.plain-mode) #awards .card::after {
+  content: '';
+  display: block;
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  --b: var(--c);
+  background: radial-gradient(closest-side, var(--b) 0%, color-mix(in oklab, var(--b) 97.6%, transparent) 11%, color-mix(in oklab, var(--b) 90.5%, transparent) 22%, color-mix(in oklab, var(--b) 79.4%, transparent) 33%, color-mix(in oklab, var(--b) 65.5%, transparent) 44%, color-mix(in oklab, var(--b) 50%, transparent) 55%, color-mix(in oklab, var(--b) 34.5%, transparent) 66%, color-mix(in oklab, var(--b) 20.6%, transparent) 77%, color-mix(in oklab, var(--b) 9.5%, transparent) 88%, transparent 100%);
+  transform: none;
+  height: auto;
+  pointer-events: none;
+}
+html.luminous:not(.plain-mode) #awards .card::before {
+  width: 100%; aspect-ratio: 1; left: -26%; top: -52%; right: auto;
+  opacity: 0.55;
+  animation: lumBlob 14s ease-in-out infinite alternate;
+}
+html.luminous:not(.plain-mode) #awards .card::after {
+  width: 80%; aspect-ratio: 1; right: -24%; top: -40%; left: auto;
+  opacity: 0.42;
+  animation: lumBlob 17s ease-in-out infinite alternate-reverse;
+}
+/* White wash where the words sit, eased so it has no edge. */
+html.luminous:not(.plain-mode) #awards .card > :last-child { position: relative; }
+html.luminous:not(.plain-mode) #awards .card {
+  background:
+    linear-gradient(to top,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.70) 12%,
+      rgba(255, 255, 255, 0.62) 24%,
+      rgba(255, 255, 255, 0.50) 36%,
+      rgba(255, 255, 255, 0.36) 48%,
+      rgba(255, 255, 255, 0.22) 60%,
+      rgba(255, 255, 255, 0.10) 72%,
+      rgba(255, 255, 255, 0.03) 84%,
+      rgba(255, 255, 255, 0) 100%),
+    var(--base);
+}
+html.luminous:not(.plain-mode) #awards .card :is(h3, p, .muted) { color: var(--lum-card-ink) !important; }
+html.luminous:not(.plain-mode) #awards .card h3 { font-size: 24px; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0; }
+html.luminous:not(.plain-mode) #awards .card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.75); }
+@keyframes lumBlob {
+  from { translate: 0 0; }
+  to   { translate: 8% 6%; }
+}
+
+/* ---------- Footer -------------------------------------------------------- */
+html.luminous:not(.plain-mode) .footer { color: var(--lum-ink-2); border-top: 0; font-weight: 500; }
+html.luminous:not(.plain-mode) .footer-links a { color: var(--lum-ink); }
+/* Room for the links' hanging highlight, so the last one stays on screen. */
+html.luminous:not(.plain-mode) .footer-links { padding-inline: 10px; }
+
+/* ---------- Motion: entrance, scroll depth, reveals ---------------------- */
+/* Hero arrives in order: the headset first, then the words, 90ms apart. */
+html.luminous:not(.plain-mode) .hero--fullscreen :is(.vr-eye, .eyebrow, h1, .lead, .cta-row, .scroll-cue) {
+  animation: lumRise 1s var(--lum-spring) backwards;
+}
+html.luminous:not(.plain-mode) .hero--fullscreen .vr-eye   { animation-name: lumArrive; animation-duration: 1.3s; }
+html.luminous:not(.plain-mode) .hero--fullscreen .eyebrow  { animation-delay: 0.18s; }
+html.luminous:not(.plain-mode) .hero--fullscreen h1        { animation-delay: 0.27s; }
+html.luminous:not(.plain-mode) .hero--fullscreen .lead     { animation-delay: 0.36s; }
+html.luminous:not(.plain-mode) .hero--fullscreen .cta-row  { animation-delay: 0.45s; }
+html.luminous:not(.plain-mode) .hero--fullscreen .scroll-cue { animation-delay: 0.6s; }
+@keyframes lumRise {
+  from { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes lumArrive {
+  from { opacity: 0; transform: translateY(18px) scale(0.86); filter: blur(14px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* Scroll depth: as you leave the hero the words lift and fade while the headset
+   drifts toward you. --lum-hs (0 to 1) is set by luminous.js. These use the
+   individual translate / scale properties so they stack with the entrance. */
+html.luminous:not(.plain-mode) .hero--fullscreen :is(.eyebrow, h1, .lead, .cta-row) {
+  translate: 0 calc(var(--lum-hs, 0) * -64px);
+  opacity: calc(1 - var(--lum-hs, 0) * 0.85);
+}
+html.luminous:not(.plain-mode) .hero--fullscreen .vr-eye {
+  translate: 0 calc(var(--lum-hs, 0) * 40px);
+  scale: calc(1 + var(--lum-hs, 0) * 0.18);
+}
+
+/* Reveals as sections come into view (classes added by luminous.js only). */
+html.luminous:not(.plain-mode) .lum-r {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.7s var(--lum-ease) var(--lum-d, 0ms),
+    translate 0.9s var(--lum-spring) var(--lum-d, 0ms);
+}
+html.luminous:not(.plain-mode) .lum-r.lum-v { opacity: 1; translate: 0 0; }
+/* Section titles also come into focus. */
+html.luminous:not(.plain-mode) .section-head.lum-r h2 { filter: blur(10px); transition: filter 0.9s var(--lum-spring) var(--lum-d, 0ms); }
+html.luminous:not(.plain-mode) .section-head.lum-r.lum-v h2 { filter: blur(0); }
+
+/* Slow devices: luminous.js adds .lum-calm under 24fps and the ambient loops stop. */
+html.luminous.lum-calm:not(.plain-mode) body::before,
+html.luminous.lum-calm:not(.plain-mode) .vr-eye::before,
+html.luminous.lum-calm:not(.plain-mode) #awards .card::before,
+html.luminous.lum-calm:not(.plain-mode) #awards .card::after { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.luminous:not(.plain-mode) body::before,
+  html.luminous:not(.plain-mode) .vr-eye::before,
+  html.luminous:not(.plain-mode) #awards .card::before,
+  html.luminous:not(.plain-mode) #awards .card::after { animation: none; }
+  html.luminous:not(.plain-mode) .hero--fullscreen :is(.vr-eye, .eyebrow, h1, .lead, .cta-row, .scroll-cue) {
+    animation-name: lumFade;
+    animation-duration: 0.4s;
+  }
+  html.luminous:not(.plain-mode) .hero--fullscreen :is(.vr-eye, .eyebrow, h1, .lead, .cta-row) { translate: none; scale: none; }
+  html.luminous:not(.plain-mode) .lum-r { translate: none; transition: opacity 0.4s ease var(--lum-d, 0ms); }
+  html.luminous:not(.plain-mode) .section-head.lum-r h2 { filter: none; }
+  html.luminous:not(.plain-mode) :is(.btn, .card, .t-card):hover { transform: none; }
+}
+@keyframes lumFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Settings popover ---------------------------------------------- */
+html.luminous:not(.plain-mode) .settings-panel {
+  background: var(--lum-glass-strong);
+  border: 1px solid var(--lum-edge);
+  border-radius: 20px;
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: var(--lum-float);
+  color: var(--lum-ink);
+}
+html.luminous.dark:not(.plain-mode) .settings-panel {
+  background: color-mix(in oklab, var(--lum-ground) 82%, transparent);
+}
+html.luminous:not(.plain-mode) .settings-group + .settings-group { border-top-color: color-mix(in oklab, var(--lum-ink) 10%, transparent); }
+html.luminous:not(.plain-mode) :is(.settings-label, .settings-scale) {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lum-ink);
+}
+html.luminous:not(.plain-mode) .settings-scale { font-weight: 500; color: var(--lum-ink-2); }
+html.luminous:not(.plain-mode) .settings-hint { color: var(--lum-ink-2); font-size: 13px; font-weight: 500; }
+html.luminous:not(.plain-mode) .settings-seg {
+  background: color-mix(in oklab, var(--lum-ink) 6%, transparent);
+  border: 1px solid var(--lum-edge);
+  border-radius: 999px;
+}
+html.luminous:not(.plain-mode) .settings-seg button {
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lum-ink-2);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+html.luminous:not(.plain-mode) .settings-seg button:hover { background: var(--lum-glass); color: var(--lum-ink); }
+html.luminous:not(.plain-mode) .settings-seg button[aria-pressed='true'] {
+  background: var(--lum-ink);
+  color: var(--lum-ground);
+  font-weight: 600;
+}
+html.luminous:not(.plain-mode) .settings-seg button:focus-visible,
+html.luminous:not(.plain-mode) .glass-slider:focus-visible { outline-color: var(--lum-focus); }
+html.luminous:not(.plain-mode) .glass-slider::-webkit-slider-runnable-track { background: color-mix(in oklab, var(--lum-ink) 14%, transparent); }
+html.luminous:not(.plain-mode) .glass-slider::-moz-range-track { background: color-mix(in oklab, var(--lum-ink) 14%, transparent); }
+html.luminous:not(.plain-mode) .glass-slider::-webkit-slider-thumb { background: var(--lum-ground); border-color: var(--lum-ink); }
+html.luminous:not(.plain-mode) .glass-slider::-moz-range-thumb { background: var(--lum-ground); border-color: var(--lum-ink); }
+html.luminous:not(.plain-mode) .egg-dots i { background: color-mix(in oklab, var(--lum-ink) 18%, transparent); }
+html.luminous:not(.plain-mode) .egg-dots i.on { background: var(--primary); }
+
+/* ---------- Case study headers: one wide glow card, not a gradient block --- */
+html.luminous:not(.plain-mode) .cs-hero {
+  --c: var(--primary);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: var(--lum-card-ink);
+  --lum-card-ink: #1c1b22;
+  --lum-card-ink: oklch(from var(--primary) 0.215 0.014 h);
+  --lum-card-ink-2: #4c4a57;
+  --lum-card-ink-2: oklch(from var(--primary) 0.400 0.020 h);
+  background:
+    linear-gradient(to top,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(255, 255, 255, 0.76) 12%,
+      rgba(255, 255, 255, 0.68) 24%,
+      rgba(255, 255, 255, 0.56) 36%,
+      rgba(255, 255, 255, 0.42) 48%,
+      rgba(255, 255, 255, 0.28) 60%,
+      rgba(255, 255, 255, 0.14) 72%,
+      rgba(255, 255, 255, 0.04) 84%,
+      rgba(255, 255, 255, 0) 100%),
+    color-mix(in oklab, var(--c) 18%, #ffffff);
+  box-shadow: 0 24px 60px color-mix(in oklab, color-mix(in oklab, var(--c) 60%, #000) 22%, transparent);
+}
+html.luminous:not(.plain-mode) .cs-hero::before,
+html.luminous:not(.plain-mode) .cs-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--b) 0%, color-mix(in oklab, var(--b) 97.6%, transparent) 11%, color-mix(in oklab, var(--b) 90.5%, transparent) 22%, color-mix(in oklab, var(--b) 79.4%, transparent) 33%, color-mix(in oklab, var(--b) 65.5%, transparent) 44%, color-mix(in oklab, var(--b) 50%, transparent) 55%, color-mix(in oklab, var(--b) 34.5%, transparent) 66%, color-mix(in oklab, var(--b) 20.6%, transparent) 77%, color-mix(in oklab, var(--b) 9.5%, transparent) 88%, transparent 100%);
+  pointer-events: none;
+  aspect-ratio: 1;
+}
+html.luminous:not(.plain-mode) .cs-hero::before {
+  width: 70%; left: -20%; top: -70%;
+  --b: var(--primary); opacity: 0.5;
+  animation: lumBlob 16s ease-in-out infinite alternate;
+}
+html.luminous:not(.plain-mode) .cs-hero::after {
+  width: 60%; right: -18%; top: -62%;
+  --b: var(--accent); opacity: 0.45;
+  animation: lumBlob 19s ease-in-out infinite alternate-reverse;
+}
+html.luminous:not(.plain-mode) .cs-hero :is(h1, h2, h3, p, strong, a, .lead) { color: var(--lum-card-ink) !important; }
+html.luminous:not(.plain-mode) .cs-hero :is(.muted, .eyebrow, .byline) { color: var(--lum-card-ink-2) !important; }
+html.luminous:not(.plain-mode) .cs-hero .eyebrow { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; }
+html.luminous:not(.plain-mode) .cs-hero h1 { font-weight: 300; letter-spacing: -0.035em; }
+html.luminous:not(.plain-mode) .cs-hero .byline { border-top-color: color-mix(in oklab, var(--lum-card-ink) 14%, transparent); }
+html.luminous:not(.plain-mode) .cs-hero .metric {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: none;
+}
+html.luminous:not(.plain-mode) .cs-hero .metric :is(h3, p) { color: var(--lum-card-ink) !important; }
+html.luminous:not(.plain-mode) .cs-hero .tag {
+  background: rgba(255, 255, 255, 0.6) !important;
+  color: var(--lum-card-ink) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.luminous:not(.plain-mode) .cs-hero::before,
+  html.luminous:not(.plain-mode) .cs-hero::after { animation: none; }
+}
+
+/* ---------- Projects page: filters and the count ------------------------- */
+html.luminous:not(.plain-mode) body .filters .pill {
+  color: var(--lum-ink) !important;
+  font-weight: 500;
+  white-space: nowrap;
+}
+html.luminous:not(.plain-mode) body .filters .pill.is-active {
+  background-color: var(--lum-ink) !important;
+  background-image: var(--lg-rim, none) !important;
+  color: var(--lum-ground) !important;
+}
+html.luminous:not(.plain-mode) #projectCount { color: var(--lum-ink) !important; font-weight: 600; }
