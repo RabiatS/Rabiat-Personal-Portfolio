@@ -152,7 +152,8 @@ function init() {
   addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
     target.x = clamp((e.clientX - (r.left + r.width / 2)) / (innerWidth / 2));
-    target.y = clamp((e.clientY - (r.top + r.height / 2)) / (innerHeight / 2));
+    const cy = r.top + r.height * (canvas.hasAttribute('data-stage') ? 0.3 : 0.5);
+    target.y = clamp((e.clientY - cy) / (innerHeight / 2));
   }, { passive: true });
   addEventListener('deviceorientation', (e) => {
     if (e.gamma == null || e.beta == null) return;
@@ -172,6 +173,24 @@ function init() {
     if (zoom || reduce) { location.href = 'vr.html'; return; }
     zoom = 0.0001;
   }, true);
+
+  // ---------- Stage mode ----------
+  // A full-viewport canvas marked data-stage (the new landing page) is driven by
+  // window.vrRig.p, 0 to 1: at 0 the headset sits small above the hero words, at 1
+  // the camera has moved right up to the visor, as if you just put it on.
+  const stage = canvas.hasAttribute('data-stage');
+  function placeStage() {
+    const p = Math.min(1, Math.max(0, (window.vrRig && window.vrRig.p) || 0));
+    const e = p;
+    const frac = camera.aspect < 0.8 ? 0.6 : camera.aspect < 1.3 ? 0.4 : 0.27;
+    const k = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const zFar = 3.4 / (frac * k * camera.aspect);
+    camera.position.z = zFar + (0.55 - zFar) * e;
+    const visibleH = k * zFar;
+    head.position.y += visibleH * (window.vrRig && window.vrRig.lift != null ? window.vrRig.lift : 0.2) * (1 - e);
+    head.rotation.x *= 1 - e; head.rotation.y *= 1 - e; head.rotation.z *= 1 - e;
+    return e;
+  }
 
   // ---------- Size and visibility ----------
   function resize() {
@@ -196,7 +215,8 @@ function init() {
     for (const k of ['x', 'y']) cur[k] += (target[k] - cur[k]) * ease;
     head.rotation.set(cur.y * 0.45, cur.x * 0.6, -cur.x * 0.06);
     head.position.y = reduce ? 0 : Math.sin(t * 1.1) * 0.025;
-    look.x = cur.x; look.y = cur.y;
+    if (stage) { const e = placeStage(); look.x = cur.x * (1 - e); look.y = cur.y * (1 - e); }
+    else { look.x = cur.x; look.y = cur.y; }
     if (t > nextBlink && blinkT < 0) blinkT = 0;
     if (blinkT >= 0) { blinkT += dt; lid = blinkT < 0.07 ? blinkT / 0.07 : Math.max(0, 1 - (blinkT - 0.07) / 0.08); if (blinkT > 0.15) { blinkT = -1; lid = 0; nextBlink = t + 2 + Math.random() * 3; } }
     happy += (happyT * 0.45 - happy) * Math.min(1, dt * 12);
