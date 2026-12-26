@@ -63,17 +63,19 @@
   function apply(on) {
     root.classList.toggle('luminous', on);
     if (on && active()) { loadFont(); startReveals(); heroDepth(); sampleFps(1500); }
-    else { stopReveals(); root.style.removeProperty('--lum-hs'); root.classList.remove('lum-calm'); }
+    else { stopReveals(); root.style.removeProperty('--lum-hs'); root.classList.remove('lum-calm', 'lum-mix'); }
   }
 
   // Called from the Settings popover.
+  // 'mix' is Luminous plus the original site's colour (html.lum-mix).
   window.setSiteStyle = function (style) {
-    const on = style === 'luminous';
-    try { localStorage.setItem(KEY, on ? 'luminous' : 'classic'); } catch (e) {}
+    const on = style === 'luminous' || style === 'mix';
+    root.classList.toggle('lum-mix', style === 'mix');
+    try { localStorage.setItem(KEY, on ? style : 'classic'); } catch (e) {}
     if (on && root.classList.contains('plain-mode') && window.setMinimalMode) { window.setMinimalMode(null); return; }
     apply(on);
   };
-  window.getSiteStyle = () => (root.classList.contains('luminous') ? 'luminous' : 'classic');
+  window.getSiteStyle = () => (!root.classList.contains('luminous') ? 'classic' : root.classList.contains('lum-mix') ? 'mix' : 'luminous');
 
   if (active()) apply(true);
 })();

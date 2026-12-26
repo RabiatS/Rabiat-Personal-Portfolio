@@ -1760,11 +1760,12 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="settings-panel" role="dialog" aria-label="Display settings">
       <div class="settings-group" data-style-group hidden>
         <span class="settings-label" id="styleLabel">Style</span>
-        <div class="settings-seg settings-seg--two" role="group" aria-labelledby="styleLabel" data-seg="style">
+        <div class="settings-seg" role="group" aria-labelledby="styleLabel" data-seg="style">
           <button type="button" data-value="classic">Classic</button>
           <button type="button" data-value="luminous">Luminous</button>
+          <button type="button" data-value="mix">Mix</button>
         </div>
-        <p class="settings-hint">Luminous is light glass and soft glow. It keeps your palette and dark mode.</p>
+        <p class="settings-hint">Luminous is light glass and soft glow. Mix adds back the original colour. Both keep your palette and dark mode.</p>
       </div>
       <div class="settings-group">
         <span class="settings-label" id="tiltLabel">Card tilt</span>

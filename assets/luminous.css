@@ -715,3 +715,55 @@ html.luminous:not(.plain-mode) body .filters .pill.is-active {
   color: var(--lum-ground) !important;
 }
 html.luminous:not(.plain-mode) #projectCount { color: var(--lum-ink) !important; font-weight: 600; }
+
+/* ============================================================================
+   MIX (Settings, Style: Mix): Luminous glass and type, with the original site's
+   colour back: the nebula behind the headset, the palette gradient on the second
+   line of the name, gradient primary buttons and accent rules on section titles.
+   Gradient stops are pinned to a lightness that keeps large text above 4.5:1.
+   ========================================================================== */
+html.luminous.lum-mix:not(.plain-mode) {
+  --mix-a: oklch(from var(--primary) 0.5 max(c, 0.14) h);
+  --mix-b: oklch(from var(--accent) 0.52 max(c, 0.16) h);
+}
+html.luminous.lum-mix.dark:not(.plain-mode) {
+  --mix-a: oklch(from var(--primary) 0.8 max(c, 0.12) h);
+  --mix-b: oklch(from var(--accent) 0.82 max(c, 0.12) h);
+}
+html.luminous.lum-mix:not(.plain-mode) #nebula {
+  display: block !important;
+  opacity: 0.8;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / .94) 30%, rgb(0 0 0 / .76) 52%, rgb(0 0 0 / .44) 72%, rgb(0 0 0 / .14) 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / .94) 30%, rgb(0 0 0 / .76) 52%, rgb(0 0 0 / .44) 72%, rgb(0 0 0 / .14) 88%, transparent 100%);
+}
+html.luminous.lum-mix.dark:not(.plain-mode) #nebula { opacity: 0.85; }
+html.luminous.lum-mix:not(.plain-mode) .hero--fullscreen .grad {
+  background: linear-gradient(100deg, var(--mix-a) 0%, color-mix(in oklch, var(--mix-a) 75%, var(--mix-b)) 30%, color-mix(in oklch, var(--mix-a) 35%, var(--mix-b)) 65%, var(--mix-b) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--mix-a);
+  font-weight: 300;
+  display: inline-block;
+  padding-bottom: 0.06em;
+}
+html.luminous.lum-mix:not(.plain-mode) .hero--fullscreen .eyebrow { color: var(--mix-a); }
+html.luminous.lum-mix:not(.plain-mode) body .btn:not(.secondary) {
+  background: linear-gradient(120deg, oklch(from var(--primary) 0.45 max(c, 0.14) h), oklch(from var(--accent) 0.47 max(c, 0.16) h)) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 14px 34px color-mix(in oklab, var(--primary) 30%, transparent) !important;
+}
+html.luminous.lum-mix:not(.plain-mode) .vr-eye::before { opacity: 0.95; }
+html.luminous.lum-mix:not(.plain-mode) main > section:not(.hero) .section-head h2::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--mix-a), var(--mix-b));
+}
+html.luminous.lum-mix:not(.plain-mode) .track-tabs button[aria-selected="true"] {
+  background: linear-gradient(120deg, color-mix(in oklab, var(--primary) 16%, var(--lum-glass-strong)), color-mix(in oklab, var(--accent) 16%, var(--lum-glass-strong)));
+}
