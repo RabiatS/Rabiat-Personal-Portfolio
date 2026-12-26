@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabiat Sadiq</title>
+<meta name="description" content="I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn&#x27;t.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Rabiat Sadiq">
+<meta property="og:description" content="I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn&#x27;t.">
+<meta property="og:image" content="https://www.rabiatsadiq.com/assets/img/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:ital,wght@0,400..800;1,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --ink:#1e1913; --ink2:#463b30; --ink3:#5f5245;
+  --paper:#fcfaf6; --line:rgba(84,60,38,.14); --line2:rgba(84,60,38,.24);
+  --moss:#2f5546; --focus:#1747c4;
+  --sh:92,64,40;
+  --sans:'Hanken Grotesk',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'DM Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.75,.15,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100svh;font:400 16px/1.55 var(--sans);color:var(--ink);background:#dccbb6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+
+/* ---------- the room ---------- */
+.room{position:fixed;inset:-3%;z-index:0;overflow:hidden;background:linear-gradient(180deg,rgb(236,226,212) 0.0%, rgb(235,225,210) 8.3%, rgb(233,221,206) 16.7%, rgb(230,216,200) 25.0%, rgb(226,212,193) 33.3%, rgb(224,208,189) 41.7%, rgb(223,207,187) 50.0%, rgb(222,206,186) 52.2%, rgb(220,204,183) 54.3%, rgb(218,200,179) 56.5%, rgb(216,197,175) 58.7%, rgb(214,195,172) 60.8%, rgb(213,194,171) 63.0%, rgb(211,192,169) 64.8%, rgb(208,187,163) 66.7%, rgb(202,180,156) 68.5%, rgb(197,174,149) 70.3%, rgb(194,169,143) 72.2%, rgb(192,167,141) 74.0%, rgb(190,165,139) 78.3%, rgb(186,160,135) 82.7%, rgb(180,154,128) 87.0%, rgb(174,148,122) 91.3%, rgb(170,143,118) 95.7%, rgb(168,141,116) 100.0%);pointer-events:none}
+.room>*{position:absolute}
+.r-win{left:61%;top:3%;width:23%;height:42%;border-radius:10px;filter:blur(22px);opacity:.95;
+  background:linear-gradient(90deg,transparent 48%,rgba(214,196,174,.9) 48% 52%,transparent 52%),linear-gradient(180deg,transparent 47%,rgba(214,196,174,.9) 47% 53%,transparent 53%),#fffaf1}
+.r-glow{left:40%;top:-22%;width:66%;height:100%;background:radial-gradient(closest-side,rgba(255,246,230,0.950) 0.0%, rgba(255,246,230,0.880) 16.7%, rgba(255,246,230,0.704) 33.3%, rgba(255,246,230,0.475) 50.0%, rgba(255,246,230,0.246) 66.7%, rgba(255,246,230,0.070) 83.3%, rgba(255,246,230,0.000) 100.0%)}
+.r-spill{left:44%;top:70%;width:34%;height:24%;transform:skewX(-34deg);filter:blur(26px);opacity:.8;
+  background:linear-gradient(90deg,transparent 48%,rgba(255,243,223,.2) 48% 52%,transparent 52%),radial-gradient(closest-side,#fff4e2,rgba(255,244,226,0))}
+.r-lamp{left:-4%;top:14%;width:34vw;height:34vw;max-width:520px;max-height:520px;background:radial-gradient(closest-side,rgba(255,215,163,0.700) 0.0%, rgba(255,215,163,0.648) 16.7%, rgba(255,215,163,0.519) 33.3%, rgba(255,215,163,0.350) 50.0%, rgba(255,215,163,0.181) 66.7%, rgba(255,215,163,0.052) 83.3%, rgba(255,215,163,0.000) 100.0%)}
+.r-sofa{right:2%;top:66%;width:34%;height:20%;border-radius:40% 40% 18% 18%;background:#8a6d54;opacity:.3;filter:blur(40px)}
+.r-plant{left:2%;top:50%;width:12%;height:36%;border-radius:50% 50% 30% 30%;background:#56664a;opacity:.3;filter:blur(40px)}
+.r-base{left:0;right:0;top:71.5%;height:12px;background:rgba(118,88,62,.16);filter:blur(7px)}
+.r-shade{inset:0;background:linear-gradient(90deg,rgba(90,62,40,0.100) 0.0%, rgba(90,62,40,0.090) 9.0%, rgba(90,62,40,0.065) 18.0%, rgba(90,62,40,0.035) 27.0%, rgba(90,62,40,0.010) 36.0%, rgba(90,62,40,0.000) 45.0%, rgba(90,62,40,0.007) 56.0%, rgba(90,62,40,0.025) 67.0%, rgba(90,62,40,0.045) 78.0%, rgba(90,62,40,0.063) 89.0%, rgba(90,62,40,0.070) 100.0%)}
+.r-vig{inset:0;background:radial-gradient(ellipse 80% 75% at 50% 42%,rgba(90,62,40,0.000) 0.0%, rgba(90,62,40,0.022) 16.7%, rgba(90,62,40,0.078) 33.3%, rgba(90,62,40,0.150) 50.0%, rgba(90,62,40,0.222) 66.7%, rgba(90,62,40,0.278) 83.3%, rgba(90,62,40,0.300) 100.0%)}
+.r-grain{inset:0;opacity:.09;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- top bar ---------- */
+.bar{position:relative;z-index:30;display:flex;align-items:center;gap:20px;padding:14px clamp(16px,3vw,30px);font-size:14px}
+.mark{font-weight:700;letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mark i{width:10px;height:10px;border-radius:50%;background:var(--moss);box-shadow:0 0 0 3px rgba(47,85,70,.18)}
+.hint{display:none;color:var(--ink2);font-size:13.5px}
+.hint kbd{font:500 12px/1 var(--mono);font-variant-numeric:slashed-zero;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,.55);border:1px solid var(--line2)}
+.bar nav{margin-left:auto;display:flex;gap:2px}
+.bar nav a{text-decoration:none;font-weight:500;padding:7px 10px;border-radius:10px;white-space:nowrap}
+.bar nav a:hover{background:rgba(255,255,255,.5)}
+
+/* ---------- windows (base = stacked) ---------- */
+.space{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:4px 14px 130px}
+.scene{display:flex;flex-direction:column;gap:16px}
+.win{position:relative;border-radius:24px;color:var(--ink);
+  background:linear-gradient(180deg,#fffefb,#f9f5ef);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(var(--sh),.07),0 14px 30px -14px rgba(var(--sh),.38),0 44px 90px -40px rgba(var(--sh),.34);
+  scroll-margin-top:12px}
+.win[hidden]{display:none}
+.tb{display:flex;align-items:center;gap:8px;height:48px;padding:0 9px 0 8px;border-bottom:1px solid var(--line);user-select:none;-webkit-user-select:none}
+.tb-t{font:600 14px/1 var(--sans);letter-spacing:.01em;white-space:nowrap}
+.tb-t:focus-visible{outline-offset:4px}
+.lamp{width:7px;height:7px;border-radius:50%;background:#bfae9b;margin-left:4px;transition:background .4s,box-shadow .4s}
+.is-focus .lamp{background:var(--moss);box-shadow:0 0 0 3px rgba(47,85,70,.16)}
+.grip{display:none;width:32px;height:32px;border:0;border-radius:10px;background:transparent;cursor:grab;place-items:center;flex:none}
+.grip span{display:block;width:10px;height:16px;background:radial-gradient(circle,var(--ink3) 1.4px,transparent 1.8px) 0 0/5px 5.33px}
+.grip:hover{background:rgba(var(--sh),.07)}
+.depth{display:none;margin-left:auto;font:500 12px/1 var(--mono);font-variant-numeric:slashed-zero tabular-nums;color:var(--ink3);white-space:nowrap}
+.x{margin-left:auto;width:32px;height:32px;flex:none;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.7);cursor:pointer;display:grid;place-items:center;color:var(--ink2)}
+.x span{display:block;position:relative;width:12px;height:12px}
+.x span::before,.x span::after{content:'';position:absolute;left:50%;top:50%;width:13px;height:1.6px;background:currentColor;border-radius:2px;transform:translate(-50%,-50%) rotate(45deg)}
+.x span::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.x:hover{background:#fff;color:var(--ink)}
+.wb{padding:20px 22px 22px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 18px;border-radius:999px;font:600 14.5px/1 var(--sans);text-decoration:none;white-space:nowrap;color:var(--ink);background:rgba(255,255,255,.6);border:1px solid var(--line2);transition:background .25s,transform .25s var(--ease)}
+.btn:hover{background:#fff;transform:translateY(-1px)}
+.btn.pri{background:var(--ink);color:#fbf7f0;border-color:var(--ink)}
+.btn.pri:hover{background:#3a3027}
+.btn.sm{height:36px;padding:0 14px;font-size:13.5px}
+.links,.cta{display:flex;flex-wrap:wrap;gap:8px}
+
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,172px) minmax(0,1fr);gap:22px;align-items:start}
+.pt{border-radius:18px;overflow:hidden;aspect-ratio:2/3;background:#2a1a4a;box-shadow:0 10px 24px -12px rgba(var(--sh),.5)}
+.pt img{width:100%;height:100%;object-fit:cover}
+.eyebrow{font-size:15px;color:var(--ink2);margin-bottom:8px}
+h1{font:700 clamp(30px,4.2vw,38px)/1.02 var(--sans);letter-spacing:-.025em;margin-bottom:14px}
+h1 .h1a{display:block}
+h1 .h1b{display:block;font:italic 500 clamp(26px,3.6vw,31px)/1.1 var(--serif);letter-spacing:-.01em;color:var(--moss);margin-top:4px}
+.lead{font-size:16.5px;line-height:1.55;color:var(--ink);margin-bottom:18px;text-wrap:pretty}
+.edu-line{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;color:var(--ink2)}
+.edu-line span:first-child{font-weight:600;color:var(--ink)}
+
+/* projects */
+.trk+.trk{margin-top:22px}
+.trk-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.trk-h h3{font:600 15px/1.2 var(--sans)}
+.more{font-size:13px;color:var(--ink2);text-underline-offset:3px;white-space:nowrap}
+.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px}
+.ico{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;border-radius:16px;padding:2px 0 4px;min-width:0}
+.ico-i{width:72px;height:72px;border-radius:20px;overflow:hidden;background:#1d1a17;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 8px 16px -8px rgba(var(--sh),.55),0 2px 4px rgba(var(--sh),.18);transition:transform .35s var(--ease)}
+.ico-i img{width:100%;height:100%;object-fit:cover}
+.ico:hover .ico-i{transform:translateY(-3px) scale(1.04)}
+.ico-l{font-size:12.5px;font-weight:500;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+.pd{padding-top:4px}
+.pd+.pd{margin-top:32px}
+.js .pd+.pd{margin-top:0}
+.pd-nav{display:none}
+.js .pd-nav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back,.pn button{height:34px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.7);font:600 13.5px/1 var(--sans);color:var(--ink);padding:0 13px;cursor:pointer;white-space:nowrap}
+.pn{margin-left:auto;display:flex;gap:6px}
+.pn button{width:34px;padding:0}
+.count{font:500 12px/1 var(--mono);font-variant-numeric:slashed-zero tabular-nums;color:var(--ink3)}
+.pd-img{border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#1b1916;box-shadow:inset 0 0 0 1px rgba(var(--sh),.12)}
+.pd-img img{width:100%;height:100%;object-fit:cover}
+.pd-img.contain{background:#5cbccc}
+.pd-img.contain img{object-fit:contain}
+.pd-track{margin-top:16px;font:500 12px/1 var(--mono);font-variant-numeric:slashed-zero;letter-spacing:.02em;color:var(--ink3);text-transform:uppercase}
+.pd h3{font:600 21px/1.2 var(--sans);letter-spacing:-.01em;margin:8px 0 8px}
+.pd-desc{font-size:15.5px;color:var(--ink);text-wrap:pretty}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tags li{font:500 12.5px/1 var(--sans);padding:6px 10px;border-radius:999px;background:rgba(var(--sh),.07);color:var(--ink2);white-space:nowrap}
+.js .pd{display:none}
+.js .pd.on{display:block;animation:pdIn .45s var(--ease)}
+.js .pj.detail .pj-grid{display:none}
+@keyframes pdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* experience */
+.xp li{position:relative;padding:0 0 18px 18px;border-left:1px solid var(--line2);margin-left:4px}
+.xp li:last-child{padding-bottom:2px}
+.xp li::before{content:'';position:absolute;left:-4.5px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink3)}
+.xp li:first-child::before{background:var(--moss);border-color:var(--moss)}
+.xp h3{font:600 15px/1.35 var(--sans)}
+.xp h3 a{text-underline-offset:3px}
+.when{font:500 12.5px/1.4 var(--mono);font-variant-numeric:slashed-zero;color:var(--ink3);margin:3px 0 5px}
+.xp .d{font-size:14px;line-height:1.5;color:var(--ink2)}
+
+/* writing */
+.intro{font:italic 400 19px/1.35 var(--serif);color:var(--ink);margin-bottom:16px}
+.wr li{padding:14px 0;border-top:1px solid var(--line)}
+.meta{font:500 12px/1.4 var(--mono);font-variant-numeric:slashed-zero;color:var(--ink3)}
+.wr h3{font:500 19px/1.25 var(--serif);margin:4px 0 5px}
+.wr h3 a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
+.wr h3 a:hover{background-size:100% 1px}
+.sum{font-size:14px;line-height:1.5;color:var(--ink2)}
+.aside{margin:6px 0 14px;padding-top:14px;border-top:1px solid var(--line);font:italic 400 15px/1.45 var(--serif);color:var(--ink2)}
+
+/* profile */
+.w-profile .wb h3{font:600 13px/1 var(--mono);font-variant-numeric:slashed-zero;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
+.w-profile .wb h3:not(:first-child){margin-top:22px}
+.edu li{display:flex;flex-direction:column;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.edu li span{color:var(--ink2);font-size:14px}
+.sk{margin-bottom:12px}
+.sk h4{font:600 14px/1.3 var(--sans);margin-bottom:6px}
+.sk .tags{margin:0}
+
+/* contact */
+.cl{font:400 20px/1.4 var(--serif);margin-bottom:16px;text-wrap:pretty}
+.ct .tag{margin-top:16px;font-size:13.5px;color:var(--ink2)}
+
+/* ---------- dock ---------- */
+.dockbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;padding:0 8px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+.dock{pointer-events:auto;display:flex;align-items:flex-end;gap:2px;padding:7px;border-radius:26px;max-width:100%;
+  background:rgba(250,246,239,.86);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);
+  border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 34px -14px rgba(var(--sh),.45),0 0 0 1px rgba(var(--sh),.08)}
+.dock ul{display:flex;gap:2px}
+.dk{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:5px 6px 6px;border:0;border-radius:16px;background:transparent;cursor:pointer;font:600 11.5px/1 var(--sans);color:var(--ink2);white-space:nowrap}
+.dk .g{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(180deg,#fffdf9,#efe7dc);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 1px 2px rgba(var(--sh),.2),0 6px 12px -6px rgba(var(--sh),.45);transition:transform .35s var(--ease)}
+.dk:hover .g{transform:translateY(-3px)}
+.dk::after{content:'';position:absolute;bottom:0;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:transparent;transition:background .3s}
+.dk.on::after{background:var(--ink)}
+.dk.on.cur::after{background:var(--moss);width:14px;margin-left:-7px;border-radius:4px}
+.g img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.g i{display:block;position:relative}
+.g-projects i{width:20px;height:20px;background:radial-gradient(circle at 3px 3px,var(--ink) 2.6px,transparent 3px) 0 0/7px 7px}
+.g-experience i{width:20px;height:16px;background:linear-gradient(var(--ink),var(--ink)) 0 0/20px 2.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 6.5px/14px 2.5px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 13px/17px 2.5px no-repeat}
+.g-writing i::before{content:'Aa';font:italic 500 19px/1 var(--serif);color:var(--ink)}
+.g-profile i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--ink)}
+.g-profile i::after{content:'';position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--moss)}
+.g-contact i::before{content:'@';font:600 20px/1 var(--sans);color:var(--ink)}
+.g-arrange i{width:20px;height:20px;background:linear-gradient(var(--ink),var(--ink)) 0 0/9px 9px no-repeat,linear-gradient(var(--ink),var(--ink)) 11px 0/9px 9px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 11px/9px 9px no-repeat,linear-gradient(var(--moss),var(--moss)) 11px 11px/9px 9px no-repeat;border-radius:2px}
+.dock .sep{width:1px;align-self:stretch;margin:6px 4px 14px;background:var(--line2)}
+.dk-arrange{display:none}
+@media (max-width:379px){.dk .dl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .dk{padding:4px} .dk .g{width:40px;height:40px}}
+@media (max-width:560px){
+  .bar{flex-wrap:wrap;row-gap:6px}
+  .bar nav{margin-left:-10px;width:100%}
+  .ab{grid-template-columns:minmax(0,1fr)}
+  .pt{aspect-ratio:16/11}
+  .pt img{object-position:50% 24%}
+  .wb{padding:18px 16px 20px}
+  .icons{gap:14px 6px}
+  .ico-i{width:64px;height:64px;border-radius:18px}
+}
+
+/* ---------- spatial mode ---------- */
+html.spatial body{height:100svh;overflow:hidden}
+html.spatial .bar{position:fixed;left:0;right:0;top:0}
+html.spatial .hint{display:block}
+html.spatial .space{position:fixed;inset:0;max-width:none;margin:0;padding:0;perspective:1600px;perspective-origin:50% var(--po,46%)}
+html.spatial .scene{display:block;position:absolute;left:50%;top:var(--cy,50%);width:0;height:0;transform-style:preserve-3d;transform-origin:0 0 -260px}
+html.spatial .win{position:absolute;left:0;top:0;width:var(--w);margin-left:calc(var(--w) / -2);
+  transition:transform .95s var(--ease),opacity .55s ease,box-shadow .5s;backface-visibility:hidden}
+html.spatial .win.is-focus{box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(var(--sh),.09),0 24px 44px -16px rgba(var(--sh),.45),0 70px 130px -40px rgba(var(--sh),.42)}
+html.spatial .win.dragging{transition:opacity .55s ease,box-shadow .5s}
+html.spatial .win.pre,html.spatial .win.shut{opacity:0;pointer-events:none}
+html.spatial .tb{cursor:grab}
+html.spatial .dragging .tb,html.spatial .dragging .grip{cursor:grabbing}
+html.spatial .grip{display:grid}
+html.spatial .depth{display:block}
+html.spatial .depth+.x{margin-left:6px}
+html.spatial .scroll{overflow:auto;overscroll-behavior:contain;max-height:var(--mh,none);scrollbar-width:thin;scrollbar-color:rgba(var(--sh),.3) transparent}
+html.spatial .w-projects .scroll{height:var(--mh)}
+html.spatial .pd-img{aspect-ratio:2/1}
+html.spatial .scroll{padding-bottom:40px}
+html.spatial .win:has(.scroll)::after{content:'';position:absolute;left:1px;right:1px;bottom:1px;height:44px;border-radius:0 0 23px 23px;pointer-events:none;background:linear-gradient(180deg,rgba(249,245,239,0.000) 0.0%, rgba(249,245,239,0.104) 20.0%, rgba(249,245,239,0.352) 40.0%, rgba(249,245,239,0.648) 60.0%, rgba(249,245,239,0.896) 80.0%, rgb(249,245,239) 100.0%)}
+html.spatial .dk-arrange{display:list-item}
+html.spatial .dock .sep{display:block}
+.dock .sep{display:none}
+html.spatial .dock{padding:8px}
+html.spatial .dk .g{width:46px;height:46px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important}
+  html.spatial .win{transition:opacity .4s ease}
+  .btn,.ico-i,.dk .g{transition:none}
+  .btn:hover,.ico:hover .ico-i,.dk:hover .g{transform:none}
+  .js .pd.on{animation:fade .3s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#h1">Skip to introduction</a>
+<div class="room" aria-hidden="true"><div class="r-glow"></div><div class="r-win"></div><div class="r-spill"></div><div class="r-lamp"></div><div class="r-plant"></div><div class="r-sofa"></div><div class="r-base"></div><div class="r-shade"></div><div class="r-vig"></div><div class="r-grain"></div></div>
+<header class="bar">
+  <a class="mark" href="../index.html"><i aria-hidden="true"></i>Rabiat Sadiq</a>
+  <p class="hint">Drag a title bar to move a window. <kbd>Esc</kbd> closes it, the dock brings it back.</p>
+  <nav aria-label="Site"><a href="../projects.html">Projects</a><a href="../writing.html">Writing</a><a href="../lab/">Lab</a><a href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a></nav>
+</header>
+<main class="space" id="main">
+  <div class="scene">
+  <section class="win w-about" id="win-about" data-win="about" aria-labelledby="h1">
+    <div class="tb">
+      <button class="grip" type="button" aria-label="Move the About window with the arrow keys"><span></span></button>
+      <span class="lamp" aria-hidden="true"></span><span class="tb-t" id="t-about">About</span>
+      <span class="depth" aria-hidden="true"></span>
+      <button class="x" type="button" aria-label="Close the About window"><span aria-hidden="true"></span></button>
+    </div>
+    <div class="wb ab">
+      <figure class="pt"><img src="../assets/img/me%20portrait%20retro.png" width="1024" height="1536" alt="Illustrated synthwave-style portrait of Rabiat smiling, sunglasses pushed up on her head, in front of a striped setting sun"></figure>
+      <div class="ab-t">
+        <p class="eyebrow">Hey there! 👋🏾</p>
+        <h1 id="h1" tabindex="-1"><span class="h1a">I&#x27;m Rabiat.</span> <span class="h1b">Professional mad scientist.</span></h1>
+        <p class="lead">I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn&#x27;t.</p>
+        <p class="cta"><a class="btn pri" href="../projects.html">Explore Projects</a><a class="btn" href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a></p>
+        <p class="edu-line"><span>Carnegie Mellon University</span><span>Master of Human-Computer Interaction</span></p>
+      </div>
+    </div>
+  </section>
+  <section class="win w-projects" id="win-projects" data-win="projects" aria-labelledby="t-projects">
+    <div class="tb">
+      <button class="grip" type="button" aria-label="Move the Projects window with the arrow keys"><span></span></button>
+      <span class="lamp" aria-hidden="true"></span><h2 class="tb-t" id="t-projects" tabindex="-1">Projects</h2>
+      <span class="depth" aria-hidden="true"></span>
+      <button class="x" type="button" aria-label="Close the Projects window"><span aria-hidden="true"></span></button>
+    </div>
+    <div class="wb pj scroll" aria-label="Projects">
+      <div class="pj-grid"><div class="trk">
+          <div class="trk-h"><h3>XR &amp; Spatial</h3><a class="more" href="../projects.html#xr">All 10 XR &amp; Spatial projects →</a></div>
+          <ul class="icons"><li><a class="ico" href="#p-visionpro-wrist-spatial-feedback" data-i="0" title="VisionPro Wrist Spatial Feedback"><span class="ico-i"><img src="../assets/img/projects/visionpro/hero-pinch.jpg" alt="" loading="lazy"></span><span class="ico-l">VisionPro Wrist Spatial Feedback</span></a></li><li><a class="ico" href="#p-xr-pain-perception" data-i="1" title="XR Pain Perception"><span class="ico-i"><img src="../assets/img/projects/xr-pain/laser-peak.jpg" alt="" loading="lazy"></span><span class="ico-l">XR Pain Perception</span></a></li><li><a class="ico" href="#p-magic-mitts" data-i="2" title="Magic Mitts"><span class="ico-i"><img src="../assets/img/mm.png" alt="" loading="lazy"></span><span class="ico-l">Magic Mitts</span></a></li><li><a class="ico" href="#p-gazeflow-mosaic-of-attention" data-i="3" title="GazeFlow – Mosaic of Attention"><span class="ico-i"><img src="../assets/img/projects/gazeflow%20image.png" alt="" loading="lazy"></span><span class="ico-l">GazeFlow – Mosaic of Attention</span></a></li></ul>
+        </div><div class="trk">
+          <div class="trk-h"><h3>Applied AI</h3><a class="more" href="../projects.html#ai">All 8 Applied AI projects →</a></div>
+          <ul class="icons"><li><a class="ico" href="#p-ai-music-identifier" data-i="4" title="AI Music Identifier"><span class="ico-i"><img src="../assets/img/projects/ai-music-identifier/hero.jpg" alt="" loading="lazy"></span><span class="ico-l">AI Music Identifier</span></a></li><li><a class="ico" href="#p-gameplay-video-score-extraction-pipeline" data-i="5" title="Gameplay Video Score Extraction Pipeline"><span class="ico-i"><img src="../assets/img/ps.PNG" alt="" loading="lazy"></span><span class="ico-l">Gameplay Video Score Extraction Pipeline</span></a></li><li><a class="ico" href="#p-assuage-health-ml" data-i="6" title="Assuage · Health ML"><span class="ico-i"><img src="../assets/img/projects/assuage-logo.png" alt="" loading="lazy"></span><span class="ico-l">Assuage · Health ML</span></a></li><li><a class="ico" href="#p-eyeswipe" data-i="7" title="EyeSwipe"><span class="ico-i"><img src="../assets/img/projects/eyeswipe/hero.jpg" alt="" loading="lazy"></span><span class="ico-l">EyeSwipe</span></a></li></ul>
+        </div><div class="trk">
+          <div class="trk-h"><h3>Design &amp; Research</h3><a class="more" href="../projects.html#design">All 7 Design &amp; Research projects →</a></div>
+          <ul class="icons"><li><a class="ico" href="#p-amazon-music-adaptive-ui" data-i="8" title="Amazon Music Adaptive UI"><span class="ico-i"><img src="../assets/img/projects/amazon-music-superfan.jpg" alt="" loading="lazy"></span><span class="ico-l">Amazon Music Adaptive UI</span></a></li><li><a class="ico" href="#p-watchos-swipe-surface" data-i="9" title="watchOS Swipe Surface"><span class="ico-i"><img src="../assets/img/projects/watch-swipe-surface/hero.jpg" alt="" loading="lazy"></span><span class="ico-l">watchOS Swipe Surface</span></a></li><li><a class="ico" href="#p-spotify-vs-ai-research-study" data-i="10" title="Spotify vs AI Research Study"><span class="ico-i"><img src="../assets/img/projects/spotify-vs-ai-research.png" alt="" loading="lazy"></span><span class="ico-l">Spotify vs AI Research Study</span></a></li><li><a class="ico" href="#p-the-ethics-of-meta-everyday-ai-auditing" data-i="11" title="The Ethics of Meta: Everyday AI Auditing"><span class="ico-i"><img src="../assets/img/projects/ethics-of-meta/card.jpg" alt="" loading="lazy"></span><span class="ico-l">The Ethics of Meta: Everyday AI Auditing</span></a></li></ul>
+        </div><div class="trk">
+          <div class="trk-h"><h3>Products &amp; Hardware</h3><a class="more" href="../projects.html#products">All 5 Products &amp; Hardware projects →</a></div>
+          <ul class="icons"><li><a class="ico" href="#p-perspective" data-i="12" title="Perspective"><span class="ico-i"><img src="../assets/img/projects/perspective.png" alt="" loading="lazy"></span><span class="ico-l">Perspective</span></a></li><li><a class="ico" href="#p-true-to-hue" data-i="13" title="True to Hue"><span class="ico-i"><img src="../assets/img/projects/truetohue.png" alt="" loading="lazy"></span><span class="ico-l">True to Hue</span></a></li><li><a class="ico" href="#p-applied-stem-platform" data-i="14" title="Applied STEM Platform"><span class="ico-i"><img src="../assets/img/projects/appliedSTEM_img.png" alt="" loading="lazy"></span><span class="ico-l">Applied STEM Platform</span></a></li><li><a class="ico" href="#p-text-to-braille" data-i="15" title="Text to Braille"><span class="ico-i"><img src="../assets/img/projects/text-to-braille/hero-text.jpg" alt="" loading="lazy"></span><span class="ico-l">Text to Braille</span></a></li></ul>
+        </div></div>
+      <div class="pj-details"><article class="pd" id="p-visionpro-wrist-spatial-feedback" data-i="0" aria-labelledby="pd-0">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">01 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/visionpro/hero-pinch.jpg" alt="Hand mid-pinch in a headset passthrough view of a living room, an Apple Watch on the wrist" loading="lazy"></div>
+          <p class="pd-track">XR &amp; Spatial</p>
+          <h3 id="pd-0" tabindex="-1">VisionPro Wrist Spatial Feedback</h3>
+          <p class="pd-desc">Spatial interfaces tell you what happened by showing you, which fails the moment you look away. Vision Pro sends semantic interaction events, an iPhone relays them, and the Apple Watch decides how each one should feel.</p>
+          <ul class="tags" aria-label="Tags"><li>XR</li><li>HCI</li><li>UX</li></ul>
+          <p class="links"><a class="btn sm pri" href="../case-studies/visionpro-wrist-haptics.html">Case Study ↗</a><a class="btn sm" href="https://github.com/RabiatS/VisionProWristSpatialFeedback" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article><article class="pd" id="p-xr-pain-perception" data-i="1" aria-labelledby="pd-1">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">02 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/xr-pain/laser-peak.jpg" alt="A virtual forearm in a headset with a red laser cue landing on a glowing point" loading="lazy"></div>
+          <p class="pd-track">XR &amp; Spatial</p>
+          <h3 id="pd-1" tabindex="-1">XR Pain Perception</h3>
+          <p class="pd-desc">The XR side of a CMU lab pain study: a body-tracked virtual arm, visual and sound cues timed to a medical thermode, and pain ratings inside the headset.</p>
+          <ul class="tags" aria-label="Tags"><li>XR</li><li>Research</li><li>HCI</li></ul>
+          <p class="links"><a class="btn sm pri" href="../case-studies/case-study-pain-xr.html">Case Study ↗</a></p>
+        </article><article class="pd" id="p-magic-mitts" data-i="2" aria-labelledby="pd-2">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">03 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img contain"><img src="../assets/img/mm.png" alt="Four photos of a black haptic glove grasping a red apple against a teal background" loading="lazy"></div>
+          <p class="pd-track">XR &amp; Spatial</p>
+          <h3 id="pd-2" tabindex="-1">Magic Mitts</h3>
+          <p class="pd-desc">1st Place UTSA Tech Symposium • Affordable haptic VR glove with electromagnetic braking. 18% latency reduction, 24% comfort improvement.</p>
+          <ul class="tags" aria-label="Tags"><li>XR</li><li>Hardware</li><li>Unity</li></ul>
+          <p class="links"><a class="btn sm pri" href="../case-studies/case-study.html">Case Study ↗</a><a class="btn sm" href="https://github.com/RabiatS/MagicMitts---Smart-VR-Gloves" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article><article class="pd" id="p-gazeflow-mosaic-of-attention" data-i="3" aria-labelledby="pd-3">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">04 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/gazeflow%20image.png" alt="A VR headset casting a beam of light onto a mosaic of glowing tiles" loading="lazy"></div>
+          <p class="pd-track">XR &amp; Spatial</p>
+          <h3 id="pd-3" tabindex="-1">GazeFlow – Mosaic of Attention</h3>
+          <p class="pd-desc">Tartan Hacks 2025: an XR eye-tracking experience that turns scattered glances into a living mosaic of light.</p>
+          <ul class="tags" aria-label="Tags"><li>XR</li><li>VR</li><li>Research</li></ul>
+          <p class="links"><a class="btn sm pri" href="https://github.com/RabiatS/GazeFlow" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article><article class="pd" id="p-ai-music-identifier" data-i="4" aria-labelledby="pd-4">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">05 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/ai-music-identifier/hero.jpg" alt="Three overlapping distribution curves on a dark background with a dashed threshold line" loading="lazy"></div>
+          <p class="pd-track">Applied AI</p>
+          <h3 id="pd-4" tabindex="-1">AI Music Identifier</h3>
+          <p class="pd-desc">Is this song made by a person? A classifier for AI-generated music from ten seconds of audio, running in Core ML on an iPhone with no network. Test AUC 0.984, and 80% recall on a generator it never saw in training.</p>
+          <ul class="tags" aria-label="Tags"><li>ML</li><li>Audio</li><li>iOS</li></ul>
+          <p class="links"><a class="btn sm pri" href="../case-studies/ai-music-identifier.html">Case Study ↗</a></p>
+        </article><article class="pd" id="p-gameplay-video-score-extraction-pipeline" data-i="5" aria-labelledby="pd-5">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">06 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/ps.PNG" alt="Ink-wash landscape with cherry blossoms framing the PlayStation button shapes and logo" loading="lazy"></div>
+          <p class="pd-track">Applied AI</p>
+          <h3 id="pd-5" tabindex="-1">Gameplay Video Score Extraction Pipeline</h3>
+          <p class="pd-desc">Applied ML internship at PlayStation: a pipeline that pulls on-screen scores out of long gameplay streams and aligns them to timestamps.</p>
+          <ul class="tags" aria-label="Tags"><li>ML</li><li>Data</li><li>Streaming</li></ul>
+          <p class="links"><a class="btn sm pri" href="../case-studies/case-study-ps.html">Case Study ↗</a></p>
+        </article><article class="pd" id="p-assuage-health-ml" data-i="6" aria-labelledby="pd-6">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">07 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/assuage-logo.png" alt="An iridescent Apple logo glowing on black" loading="lazy"></div>
+          <p class="pd-track">Applied AI</p>
+          <h3 id="pd-6" tabindex="-1">Assuage · Health ML</h3>
+          <p class="pd-desc">Distress prediction from HealthKit biometrics using logistic regression. 82% test accuracy with CoreML on-device inference.</p>
+          <ul class="tags" aria-label="Tags"><li>ML</li><li>iOS</li><li>Health</li></ul>
+          <p class="links"><a class="btn sm pri" href="../case-studies/case-study-assuage.html">Case Study ↗</a><a class="btn sm" href="https://github.com/RabiatS/final-project-aimleaders" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article><article class="pd" id="p-eyeswipe" data-i="7" aria-labelledby="pd-7">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">08 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/eyeswipe/hero.jpg" alt="A phone outline on black with a gaze trail ending in a circular target on screen" loading="lazy"></div>
+          <p class="pd-track">Applied AI</p>
+          <h3 id="pd-7" tabindex="-1">EyeSwipe</h3>
+          <p class="pd-desc">On-device gaze navigation for short-form video: a short gaze hold on a screen region triggers the next action, hands free.</p>
+          <ul class="tags" aria-label="Tags"><li>CV</li><li>HCI</li><li>Software</li></ul>
+          <p class="links"><a class="btn sm pri" href="https://github.com/RabiatS/Eye_tracking_auto_Scroll_navigation" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article><article class="pd" id="p-amazon-music-adaptive-ui" data-i="8" aria-labelledby="pd-8">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">09 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/amazon-music-superfan.jpg" alt="A phone showing a music app beside the words All new Superfan Card" loading="lazy"></div>
+          <p class="pd-track">Design &amp; Research</p>
+          <h3 id="pd-8" tabindex="-1">Amazon Music Adaptive UI</h3>
+          <p class="pd-desc">CMU MHCI capstone with Amazon Music: Adaptive UI that recognizes listening loyalty across three fan tiers, without asking fans to broadcast.</p>
+          <ul class="tags" aria-label="Tags"><li>HCI</li><li>UX</li><li>Research</li></ul>
+          <p class="links"><a class="btn sm pri" href="../case-studies/case-study-amazon-music.html">Case Study ↗</a><a class="btn sm" href="../files/amazon-music/amazon-music-case-study.pdf">PDF ↗</a></p>
+        </article><article class="pd" id="p-watchos-swipe-surface" data-i="9" aria-labelledby="pd-9">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">10 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/watch-swipe-surface/hero.jpg" alt="An Apple Watch screen reading Tangerine, 1 of 8, with a left arrow, beside an iPhone screen" loading="lazy"></div>
+          <p class="pd-track">Design &amp; Research</p>
+          <h3 id="pd-9" tabindex="-1">watchOS Swipe Surface</h3>
+          <p class="pd-desc">The Apple Watch as a palm-sized touch surface, with a haptic engine and a radio link to every other Apple device you carry.</p>
+          <ul class="tags" aria-label="Tags"><li>HCI</li><li>UX</li><li>Software</li></ul>
+          <p class="links"><a class="btn sm pri" href="../case-studies/watch-swipe-surface.html">Case Study ↗</a><a class="btn sm" href="https://github.com/RabiatS/watchos-swipe-surface" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article><article class="pd" id="p-spotify-vs-ai-research-study" data-i="10" aria-labelledby="pd-10">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">11 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/spotify-vs-ai-research.png" alt="Research report cover: a listener in red headphones beside the words Spotify vs. AI" loading="lazy"></div>
+          <p class="pd-track">Design &amp; Research</p>
+          <h3 id="pd-10" tabindex="-1">Spotify vs AI Research Study</h3>
+          <p class="pd-desc">How Spotify listeners perceive AI-generated music, and how clearer labels and controls could build trust.</p>
+          <ul class="tags" aria-label="Tags"><li>HCI</li><li>Research</li><li>UX</li></ul>
+          <p class="links"><a class="btn sm pri" href="../case-studies/case-study-spotify.html">Case Study ↗</a><a class="btn sm" href="https://spotify-vs-ai-research-study.vercel.app/" target="_blank" rel="noopener">Launch ↗</a><a class="btn sm" href="https://github.com/RabiatS/spotify-vs-ai-research-study" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article><article class="pd" id="p-the-ethics-of-meta-everyday-ai-auditing" data-i="11" aria-labelledby="pd-11">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">12 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/ethics-of-meta/card.jpg" alt="Heatmap of race bias harmfulness ratings by gender and racial background" loading="lazy"></div>
+          <p class="pd-track">Design &amp; Research</p>
+          <h3 id="pd-11" tabindex="-1">The Ethics of Meta: Everyday AI Auditing</h3>
+          <p class="pd-desc">Can everyday people spot harmful behaviour in generative AI? Research on Meta AI, plus a heuristic evaluation and 10 usability sessions on CMU&#x27;s WeAudit tool.</p>
+          <ul class="tags" aria-label="Tags"><li>HCI</li><li>Research</li><li>UX</li></ul>
+          <p class="links"><a class="btn sm pri" href="../case-studies/ethics-of-meta.html">Case Study ↗</a></p>
+        </article><article class="pd" id="p-perspective" data-i="12" aria-labelledby="pd-12">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">13 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/perspective.png" alt="A dark 3D terrain chart in orange and purple inside a data tool interface" loading="lazy"></div>
+          <p class="pd-track">Products &amp; Hardware</p>
+          <h3 id="pd-12" tabindex="-1">Perspective</h3>
+          <p class="pd-desc">Drag in any dataset (CSV, JSON, GeoJSON, or audio) and an AI agent maps it to the right 3D view. Orbit, explore, and get anomaly pins dropped directly into the scene.</p>
+          <ul class="tags" aria-label="Tags"><li>Web</li><li>Data</li><li>AI</li></ul>
+          <p class="links"><a class="btn sm pri" href="https://github.com/RabiatS/PERSPECTIVE" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article><article class="pd" id="p-true-to-hue" data-i="13" aria-labelledby="pd-13">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">14 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/truetohue.png" alt="A dark interface showing generated rows of color swatches in reds and teals" loading="lazy"></div>
+          <p class="pd-track">Products &amp; Hardware</p>
+          <h3 id="pd-13" tabindex="-1">True to Hue</h3>
+          <p class="pd-desc">Turns product context, color preferences and reference images into a brand color system, with live CSS variables, handoff exports and accessibility checks.</p>
+          <ul class="tags" aria-label="Tags"><li>Web</li><li>Software</li><li>HCI</li></ul>
+          <p class="links"><a class="btn sm pri" href="https://rabiats.github.io/True-to-hue/" target="_blank" rel="noopener">Launch ↗</a><a class="btn sm" href="https://github.com/RabiatS/True-to-hue" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article><article class="pd" id="p-applied-stem-platform" data-i="14" aria-labelledby="pd-14">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">15 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/appliedSTEM_img.png" alt="Applied STEM landing screen with its logo and a Start Session button" loading="lazy"></div>
+          <p class="pd-track">Products &amp; Hardware</p>
+          <h3 id="pd-14" tabindex="-1">Applied STEM Platform</h3>
+          <p class="pd-desc">Co-founded an AI technical interview platform where candidates design circuits on a React/TypeScript canvas backed by a FastAPI simulator.</p>
+          <ul class="tags" aria-label="Tags"><li>Web</li><li>ML</li><li>Product</li></ul>
+          
+        </article><article class="pd" id="p-text-to-braille" data-i="15" aria-labelledby="pd-15">
+          <div class="pd-nav"><button class="back" type="button"><span aria-hidden="true">&#8592;</span> All projects</button><span class="count">16 / 16</span><span class="pn"><button class="prev" type="button" aria-label="Previous project"><span aria-hidden="true">&#8592;</span></button><button class="next" type="button" aria-label="Next project"><span aria-hidden="true">&#8594;</span></button></span></div>
+          <div class="pd-img"><img src="../assets/img/projects/text-to-braille/hero-text.jpg" alt="A sheet of printed text with an arrow pointing to raised braille dot cells" loading="lazy"></div>
+          <p class="pd-track">Products &amp; Hardware</p>
+          <h3 id="pd-15" tabindex="-1">Text to Braille</h3>
+          <p class="pd-desc">An adaptive refreshable braille display. Translation is solved; the hard part is deciding what deserves 20 to 40 cells when speech outruns touch reading.</p>
+          <ul class="tags" aria-label="Tags"><li>Hardware</li><li>ML</li><li>Research</li></ul>
+          <p class="links"><a class="btn sm pri" href="https://github.com/RabiatS/text-to-physical-adaptive-braille" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </article></div>
+    </div>
+  </section>
+  <section class="win w-experience" id="win-experience" data-win="experience" aria-labelledby="t-experience">
+    <div class="tb">
+      <button class="grip" type="button" aria-label="Move the Experience window with the arrow keys"><span></span></button>
+      <span class="lamp" aria-hidden="true"></span><h2 class="tb-t" id="t-experience" tabindex="-1">Experience</h2>
+      <span class="depth" aria-hidden="true"></span>
+      <button class="x" type="button" aria-label="Close the Experience window"><span aria-hidden="true"></span></button>
+    </div>
+    <div class="wb scroll" aria-label="Experience"><ol class="xp"><li><h3><a href="../case-studies/case-study-amazon-music.html">Project Manager &amp; Engineer · Amazon Music Capstone</a></h3><p class="when">Jan 2026 – Jul 2026</p><p class="d">Led Adaptive UI research and product vision for Amazon Music: recognizing long-term fan loyalty across three listening tiers without requiring public performance.</p></li><li><h3>AI Research Engineer · Xbox</h3><p class="when">Spring 2026 – Apr 2026</p><p class="d">Xbox x CMU Measuring Social: Research collaboration with Xbox exploring AI-driven approaches to measure and understand social interactions in gaming environments.</p></li><li><h3>Research Assistant · CMU Augmented Perception Lab</h3><p class="when">Sep 2025 – Aug 2026</p><p class="d">Building multimodal XR prototypes to study pain perception. Unity/C# development with structured logging for future ML-driven personalization.</p></li><li><h3>Applied ML Intern · PlayStation (SIE)</h3><p class="when">Summer 2025</p><p class="d">Built end-to-end pipeline for gameplay score extraction from streaming videos. Parallel cloud ingestion (Ray), FFmpeg clipping, OpenCV processing, Databricks workflows (PySpark, MLflow). 60%+ faster processing.</p></li><li><h3>Co-founder / AI &amp; Full-Stack Engineer · Applied STEM</h3><p class="when">2024</p><p class="d">Built AI-powered technical interview platform with React/TypeScript canvas and FastAPI backend. Integrated LLMs with circuit topology for adaptive technical interviewer.</p></li><li><h3>AI/VR Research Assistant · UTSA</h3><p class="when">Aug 2023 – Dec 2024</p><p class="d">Research on AI-empowered VR content analysis addressing harassment and safety issues. Built Unity/C# prototypes and explored supervised learning/LLM methods for behavior classification.</p></li><li><h3>Apple NACME AIML Intensive · USC</h3><p class="when">Jun – Aug 2024</p><p class="d">8-week intensive covering EDA, feature engineering, model training/evaluation, deployment. Completed 35 projects including Health ML (Assuage), image classification, and CoreML deployment.</p></li><li><h3>Google Software Product Sprint</h3><p class="when">Summer 2022</p><p class="d">Co-built Talky Talky, an audio-responsive web app supporting non-verbal children. Integrated Google Cloud Text-to-Speech APIs.</p></li></ol></div>
+  </section>
+  <section class="win w-writing" id="win-writing" data-win="writing" aria-labelledby="t-writing">
+    <div class="tb">
+      <button class="grip" type="button" aria-label="Move the Writing window with the arrow keys"><span></span></button>
+      <span class="lamp" aria-hidden="true"></span><h2 class="tb-t" id="t-writing" tabindex="-1">Writing</h2>
+      <span class="depth" aria-hidden="true"></span>
+      <button class="x" type="button" aria-label="Close the Writing window"><span aria-hidden="true"></span></button>
+    </div>
+    <div class="wb scroll" aria-label="Writing">
+      <p class="intro">Things I thought about long enough to write down</p>
+      <ol class="wr"><li><p class="meta">Essay · Oct 2026 · 16 min read</p><h3><a href="../case-studies/the-point-was-to-learn.html">The Point Was to Learn</a></h3><p class="sum">We train AI by rewarding the finished task and hoping the learning comes along, and most of us grew up under the same deal. From a boat that never finished its race to OpenAI&#x27;s agents this summer, with the code behind the reward, and what it might look like to reward the learning instead.</p></li><li><p class="meta">Essay · Sep 2026 · 8 min read</p><h3><a href="../case-studies/watch-swipe-surface.html">Hands in Your Pockets</a></h3><p class="sum">Take the strap off an Apple Watch and what is left is a small bright puck with a haptic engine and a radio to every other screen you own. The day I stopped seeing it as a watch, and what Apple left on the table.</p></li><li><p class="meta">Essay · Sep 2026 · 7 min read</p><h3><a href="../case-studies/lantern.html">If AI Goes Dark</a></h3><p class="sum">Why I built a language model that lives entirely on the phone. On power, on keeping small tasks small, on having no signal, and on the lantern that always worked when the light went out.</p></li><li><p class="meta">Case study · Sep 2026 · 9 min read</p><h3><a href="../case-studies/visionpro-wrist-haptics.html">Feeling the Interface</a></h3><p class="sum">Spatial interfaces tell you what happened by showing you, which fails the moment you look away. Putting the confirmation on the wrist instead, with hardware somebody is already wearing.</p></li><li><p class="meta">Case study · Sep 2026 · 14 min read</p><h3><a href="../case-studies/ember.html">Ember: a week, then gone</a></h3><p class="sum">A private photo app for a small circle of friends. The storage problem nobody talks about, a design system built to feel like coming home, and an architecture where deletion is a technical promise rather than a setting.</p></li><li><p class="meta">Field note · Aug 2026 · 14 min read</p><h3><a href="../case-studies/ai-music-identifier.html">What the Detector Actually Learned</a></h3><p class="sum">An on-device detector for AI-generated music. The leaky first attempt, the rebuild, and a robustness sweep that showed filtering moves the operating point rather than destroying the signal. Assumes some ML.</p></li><li><p class="meta">Essay · Aug 2026 · 10 min read</p><h3><a href="../case-studies/sillage.html">Sillage</a></h3><p class="sum">The perfume word for the trail you leave after you have walked past. What software would look like if a perfumer designed it: layered from small things, shaped in time, and made to fade on purpose.</p></li><li><p class="meta">Case study · Aug 2026 · 10 min read</p><h3><a href="../case-studies/case-study-amazon-music.html">Amazon Music Adaptive UI</a></h3><p class="sum">Eight months with Amazon Music through the CMU MHCI capstone. Listeners want social, human-feeling discovery, but many refuse to broadcast their taste. Resolving that contradiction became the design.</p></li></ol>
+      <p class="aside">For the record, I still do not like writing. The thinking is mine. The proofreading, luckily, is something AI turned out to be good at.</p>
+      <p><a class="btn sm" href="../writing.html">All writing</a></p>
+    </div>
+  </section>
+  <section class="win w-contact" id="win-contact" data-win="contact" aria-labelledby="t-contact">
+    <div class="tb">
+      <button class="grip" type="button" aria-label="Move the Contact window with the arrow keys"><span></span></button>
+      <span class="lamp" aria-hidden="true"></span><h2 class="tb-t" id="t-contact" tabindex="-1">Contact</h2>
+      <span class="depth" aria-hidden="true"></span>
+      <button class="x" type="button" aria-label="Close the Contact window"><span aria-hidden="true"></span></button>
+    </div>
+    <div class="wb ct">
+      <p class="cl">Whether you want to collaborate, learn more about my work, or just say hi. I would love to hear from you!</p>
+      <p class="links"><a class="btn pri" href="mailto:robbiahsadiq@gmail.com">Email</a><a class="btn" href="https://github.com/RabiatS" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/rabiat-sadiq/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a></p>
+      <p class="tag">Can&#x27;t believe this is not a portfolio.</p>
+    </div>
+  </section>
+  <section class="win w-profile" id="win-profile" data-win="profile" aria-labelledby="t-profile">
+    <div class="tb">
+      <button class="grip" type="button" aria-label="Move the Profile window with the arrow keys"><span></span></button>
+      <span class="lamp" aria-hidden="true"></span><h2 class="tb-t" id="t-profile" tabindex="-1">Profile</h2>
+      <span class="depth" aria-hidden="true"></span>
+      <button class="x" type="button" aria-label="Close the Profile window"><span aria-hidden="true"></span></button>
+    </div>
+    <div class="wb scroll" aria-label="Profile">
+      <h3>Education</h3><ul class="edu"><li><strong>Carnegie Mellon University</strong><span>Master of Human-Computer Interaction</span><span>Graduated Aug 2026</span></li><li><strong>University of Texas, San Antonio</strong><span>B.S. Computer Engineering</span><span>Minor in Computer Science</span></li><li><strong>Alief Early College High School</strong></li></ul>
+      <h3>Recognition</h3><ul class="edu aw"><li><strong>1st Place · UTSA Tech Symposium</strong><span>Magic Mitts haptic VR glove project won top prize out of 89 teams. Recognized for innovation in affordable haptics and human-centered design.</span></li><li><strong>Apple NACME AIML Intensive</strong><span>Selected for intensive 8-week program at USC. Completed 35 projects covering ML fundamentals, deep learning, and iOS deployment.</span></li><li><strong>Scholarships</strong><span>Michael and Susan Dell Scholar, Horatio Alger Association Texas Scholarship, Apple Scholar Program, UTSA ECE scholarships.</span></li></ul>
+      <h3>Toolkit</h3><div class="skills"><div class="sk"><h4>Machine Learning / CV</h4><ul class="tags"><li>Python</li><li>PyTorch</li><li>scikit-learn</li><li>OpenCV</li><li>TensorFlow</li></ul></div><div class="sk"><h4>Data Pipelines</h4><ul class="tags"><li>Ray</li><li>Databricks</li><li>PySpark</li><li>MLflow</li><li>FFmpeg</li></ul></div><div class="sk"><h4>XR / Unity</h4><ul class="tags"><li>Unity (C#)</li><li>Meta XR SDK</li><li>VR Prototyping</li><li>AR</li></ul></div><div class="sk"><h4>Mobile / Cloud</h4><ul class="tags"><li>Swift (iOS)</li><li>Core ML</li><li>HealthKit</li><li>AWS</li><li>GCP</li></ul></div><div class="sk"><h4>Web / Full-Stack</h4><ul class="tags"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>JavaScript</li></ul></div><div class="sk"><h4>Hardware / Embedded</h4><ul class="tags"><li>Microcontroller</li><li>Sensor &amp; Signal Processing</li><li>ESP32</li><li>Sensors</li></ul></div><div class="sk"><h4>Research Methods</h4><ul class="tags"><li>User-Centered Research</li><li>UX Evaluation</li><li>HCI Research</li><li>Experimental Design</li><li>Data Collection</li><li>Qualitative Analysis</li></ul></div></div>
+    </div>
+  </section>
+  </div>
+</main>
+<footer class="dockbar">
+  <nav class="dock" aria-label="Windows">
+    <ul><li><button class="dk" type="button" data-open="about" aria-controls="win-about"><span class="g g-about" aria-hidden="true"><img src="../assets/img/me%20portrait%20retro.png" alt=""></span><span class="dl">About</span><span class="sr st"></span></button></li><li><button class="dk" type="button" data-open="projects" aria-controls="win-projects"><span class="g g-projects" aria-hidden="true"><i></i></span><span class="dl">Projects</span><span class="sr st"></span></button></li><li><button class="dk" type="button" data-open="experience" aria-controls="win-experience"><span class="g g-experience" aria-hidden="true"><i></i></span><span class="dl">Experience</span><span class="sr st"></span></button></li><li><button class="dk" type="button" data-open="writing" aria-controls="win-writing"><span class="g g-writing" aria-hidden="true"><i></i></span><span class="dl">Writing</span><span class="sr st"></span></button></li><li><button class="dk" type="button" data-open="profile" aria-controls="win-profile"><span class="g g-profile" aria-hidden="true"><i></i></span><span class="dl">Profile</span><span class="sr st"></span></button></li><li><button class="dk" type="button" data-open="contact" aria-controls="win-contact"><span class="g g-contact" aria-hidden="true"><i></i></span><span class="dl">Contact</span><span class="sr st"></span></button></li></ul>
+    <span class="sep" aria-hidden="true"></span>
+    <ul><li class="dk-arrange"><button class="dk" type="button" data-arrange><span class="g g-arrange" aria-hidden="true"><i></i></span><span class="dl">Arrange</span></button></li></ul>
+  </nav>
+</footer>
+<script>
+(() => {
+  const root = document.documentElement;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const space = document.querySelector('.space');
+  const scene = document.querySelector('.scene');
+  const room = document.querySelector('.room');
+  const wins = {};
+  document.querySelectorAll('.win').forEach(w => wins[w.dataset.win] = w);
+  const ids = Object.keys(wins);
+  const dockBtn = {};
+  document.querySelectorAll('[data-open]').forEach(b => dockBtn[b.dataset.open] = b);
+
+  // Home layout, in scene pixels around the centre of the room. z is depth (negative = farther away).
+  const HOME = {
+    about:      {x: -80,  y: 10,   z: 40,   ry: 0,   w: 580, open: true},
+    projects:   {x: 468,  y: -10,  z: -190, ry: -9,  w: 500, open: true, mh: 470},
+    experience: {x: -640, y: -150, z: -330, ry: 10,  w: 380, open: true, mh: 330},
+    writing:    {x: 60,   y: -330, z: -820, ry: 0,   w: 660, open: true, mh: 300},
+    contact:    {x: -600, y: 262,  z: -120, ry: 6,   w: 330, open: true},
+    profile:    {x: 60,   y: 10,   z: -60,  ry: 0,   w: 600, open: false, mh: 520}
+  };
+  const FRONT = 200, PERSP = 1600, PIVOT = -260;
+  const st = {};
+  ids.forEach(id => st[id] = Object.assign({}, HOME[id]));
+  let mode = null, S = 1, F = 1, focused = null, drag = null;
+
+  const fmt = z => 'z ' + (z >= 0 ? '+' : '\u2212') + String(Math.abs(Math.round(z))).padStart(3, '0');
+
+  function pose(id) {
+    const s = st[id], f = focused === id;
+    let z = f ? Math.max(s.z, FRONT) : s.z, ry = f ? 0 : s.ry, y = s.y;
+    if (!s.open || wins[id].classList.contains('pre')) {
+      if (!RM.matches) { z -= 520; y += s.open ? 0 : 140; }
+    }
+    let x = s.x * F; y *= F;
+    if (f && mode === 'spatial') {
+      // grow in place: keep the window's screen centre where it was, then keep it inside the room
+      const r = proj(s.z) / proj(z), w = wins[id];
+      x *= r; y *= r;
+      const k = proj(z), hw = HOME[id].w / 2 * k, hh = w.offsetHeight / 2 * k;
+      const mx = Math.max(0, innerWidth / 2 - 20 - hw) / k;
+      const cyPx = parseFloat(scene.style.getPropertyValue('--cy')) || innerHeight / 2;
+      const up = Math.max(0, cyPx - 64 - hh) / k, down = Math.max(0, innerHeight - 108 - cyPx - hh) / k;
+      x = Math.max(-mx, Math.min(mx, x));
+      y = Math.max(-up, Math.min(down, y));
+    }
+    return {x, y, z, ry};
+  }
+  function proj(z) { const ze = PIVOT + (z - PIVOT) * S; return S * PERSP / (PERSP - ze); }
+  function render(id) {
+    if (mode !== 'spatial') return;
+    const p = pose(id), w = wins[id];
+    w.style.transform = `translate3d(${p.x}px,${p.y}px,${p.z}px) rotateY(${p.ry}deg)`;
+    w.querySelector('.depth').textContent = fmt(focused === id ? Math.max(st[id].z, FRONT) : st[id].z);
+  }
+  function measure(id) {
+    const w = wins[id];
+    if (w.hidden) return;
+    w.style.marginTop = (-w.offsetHeight / 2) + 'px';
+  }
+  function syncDock() {
+    ids.forEach(id => {
+      const b = dockBtn[id];
+      b.classList.toggle('on', st[id].open);
+      b.classList.toggle('cur', focused === id);
+      b.querySelector('.st').textContent = st[id].open ? ', open' : ', closed';
+    });
+  }
+
+  function setMode() {
+    const m = (innerWidth >= 1024 && innerHeight >= 620) ? 'spatial' : 'stack';
+    if (m !== mode) {
+      mode = m;
+      root.classList.toggle('spatial', m === 'spatial');
+      document.querySelectorAll('.scroll').forEach(el => m === 'spatial' ? el.setAttribute('tabindex', '0') : el.removeAttribute('tabindex'));
+      ids.forEach(id => {
+        const w = wins[id];
+        if (m === 'spatial') {
+          w.style.setProperty('--w', HOME[id].w + 'px');
+          if (HOME[id].mh) w.style.setProperty('--mh', HOME[id].mh + 'px');
+          w.hidden = !st[id].open;
+        } else {
+          w.style.transform = ''; w.style.marginTop = ''; w.classList.remove('pre', 'shut', 'is-focus');
+          w.hidden = !st[id].open;
+        }
+      });
+      if (m !== 'spatial') { scene.style.transform = ''; room.style.transform = ''; }
+    }
+    if (m === 'spatial') layout();
+  }
+  function layout() {
+    const top = 58, dock = 104, avail = innerHeight - top - dock;
+    const fit = Math.min(1.15, innerWidth / 1480, avail / 800);
+    S = Math.max(.8, fit); F = fit / S;
+    const cy = top + avail / 2;
+    scene.style.setProperty('--cy', cy + 'px');
+    space.style.setProperty('--po', (cy / innerHeight * 100) + '%');
+    ids.forEach(id => { measure(id); render(id); });
+    applyTilt();
+  }
+
+  // ---------- tilt ----------
+  const tgt = {x: 0, y: 0}, cur = {x: 0, y: 0};
+  let raf = 0;
+  function applyTilt() {
+    if (mode !== 'spatial') return;
+    scene.style.transform = `scale3d(${S},${S},${S}) rotateX(${cur.y.toFixed(3)}deg) rotateY(${cur.x.toFixed(3)}deg)`;
+    room.style.transform = `translate3d(${(-cur.x * 5).toFixed(2)}px,${(cur.y * 5).toFixed(2)}px,0)`;
+  }
+  function tick() {
+    cur.x += (tgt.x - cur.x) * .06; cur.y += (tgt.y - cur.y) * .06;
+    applyTilt();
+    raf = (Math.abs(tgt.x - cur.x) > .002 || Math.abs(tgt.y - cur.y) > .002) ? requestAnimationFrame(tick) : 0;
+  }
+  addEventListener('pointermove', e => {
+    if (mode !== 'spatial' || RM.matches || e.pointerType !== 'mouse') return;
+    tgt.x = (e.clientX / innerWidth - .5) * 7;
+    tgt.y = -(e.clientY / innerHeight - .5) * 5;
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, {passive: true});
+  document.addEventListener('mouseleave', () => { tgt.x = 0; tgt.y = 0; if (!raf && mode === 'spatial') raf = requestAnimationFrame(tick); });
+
+  // ---------- focus / open / close ----------
+  function focusWin(id) {
+    if (focused === id) return;
+    const prev = focused;
+    focused = id;
+    if (prev) { wins[prev].classList.remove('is-focus'); render(prev); }
+    if (id) { wins[id].classList.add('is-focus'); render(id); }
+    syncDock();
+  }
+  function heading(id) { return id === 'about' ? document.getElementById('h1') : document.getElementById('t-' + id); }
+
+  function openWin(id) {
+    const w = wins[id], s = st[id];
+    if (!s.open) {
+      s.open = true;
+      w.hidden = false;
+      if (mode === 'spatial') {
+        measure(id);
+        w.classList.add('shut', 'dragging');
+        s.open = false; render(id); s.open = true;
+        void w.offsetWidth;
+        w.classList.remove('shut', 'dragging');
+      }
+    }
+    if (mode === 'spatial') { focusWin(id); render(id); }
+    else { w.scrollIntoView({behavior: RM.matches ? 'auto' : 'smooth', block: 'start'}); focusWin(id); }
+    heading(id).focus({preventScroll: true});
+    syncDock();
+  }
+  function closeWin(id) {
+    const w = wins[id];
+    if (!st[id].open) return;
+    st[id].open = false;
+    if (focused === id) { focused = null; w.classList.remove('is-focus'); }
+    if (mode === 'spatial') {
+      w.classList.add('shut'); render(id);
+      setTimeout(() => { if (!st[id].open) { w.hidden = true; w.classList.remove('shut'); } }, RM.matches ? 420 : 620);
+    } else w.hidden = true;
+    syncDock();
+    dockBtn[id].focus();
+  }
+
+  ids.forEach(id => {
+    const w = wins[id], bar = w.querySelector('.tb'), grip = w.querySelector('.grip');
+    w.querySelector('.x').addEventListener('click', () => closeWin(id));
+    w.addEventListener('pointerdown', () => focusWin(id));
+    w.addEventListener('focusin', () => focusWin(id));
+    bar.addEventListener('pointerdown', e => {
+      if (mode !== 'spatial' || e.button !== 0 || e.target.closest('.x')) return;
+      e.preventDefault();
+      focusWin(id);
+      drag = {id, sx: e.clientX, sy: e.clientY, ox: st[id].x, oy: st[id].y, k: 1 / proj(st[id].z)};
+      bar.setPointerCapture(e.pointerId);
+      w.classList.add('dragging');
+    });
+    bar.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== id) return;
+      moveTo(id, drag.ox + (e.clientX - drag.sx) * drag.k / F, drag.oy + (e.clientY - drag.sy) * drag.k / F);
+    });
+    const end = () => { if (drag && drag.id === id) { drag = null; w.classList.remove('dragging'); } };
+    bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+    grip.addEventListener('keydown', e => {
+      const d = e.shiftKey ? 80 : 24;
+      const m = {ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, -d], ArrowDown: [0, d]}[e.key];
+      if (!m || mode !== 'spatial') return;
+      e.preventDefault();
+      moveTo(id, st[id].x + m[0] / F, st[id].y + m[1] / F);
+    });
+  });
+  function moveTo(id, x, y) {
+    const lim = (innerWidth / 2) / S / F, limY = (innerHeight / 2) / S / F;
+    st[id].x = Math.max(-lim, Math.min(lim, x));
+    st[id].y = Math.max(-limY + 40, Math.min(limY - 60, y));
+    render(id);
+  }
+  space.addEventListener('pointerdown', e => { if (e.target === space || e.target === scene) focusWin(null); });
+
+  Object.entries(dockBtn).forEach(([id, b]) => b.addEventListener('click', () => openWin(id)));
+  document.querySelector('[data-arrange]').addEventListener('click', () => {
+    focusWin(null);
+    ids.forEach(id => { Object.assign(st[id], {x: HOME[id].x, y: HOME[id].y, z: HOME[id].z, ry: HOME[id].ry}); render(id); });
+  });
+
+  // ---------- projects: icon grid and detail ----------
+  const pj = wins.projects.querySelector('.pj');
+  const icons = [...pj.querySelectorAll('.ico')], cards = [...pj.querySelectorAll('.pd')];
+  let curP = -1;
+  function showP(i) {
+    i = (i + cards.length) % cards.length;
+    cards.forEach((c, j) => c.classList.toggle('on', j === i));
+    pj.classList.add('detail');
+    curP = i; pj.scrollTop = 0;
+    cards[i].querySelector('h3').focus({preventScroll: true});
+  }
+  function showGrid() {
+    if (curP < 0) return;
+    cards.forEach(c => c.classList.remove('on'));
+    pj.classList.remove('detail');
+    const i = curP; curP = -1;
+    icons[i].focus({preventScroll: true});
+    icons[i].scrollIntoView({block: 'nearest'});
+  }
+  icons.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); showP(i); }));
+  cards.forEach((c, i) => {
+    c.querySelector('.back').addEventListener('click', showGrid);
+    c.querySelector('.prev').addEventListener('click', () => showP(i - 1));
+    c.querySelector('.next').addEventListener('click', () => showP(i + 1));
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const a = document.activeElement;
+    if (curP >= 0 && wins.projects.contains(a)) { e.preventDefault(); showGrid(); return; }
+    const w = a && a.closest && a.closest('.win');
+    const id = w ? w.dataset.win : focused;
+    if (id) { e.preventDefault(); closeWin(id); }
+  });
+
+  // ---------- start ----------
+  setMode();
+  syncDock();
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(setMode, 80); });
+  if (mode === 'spatial') {
+    const order = ['writing', 'experience', 'projects', 'contact', 'about'];
+    order.forEach(id => { wins[id].classList.add('pre', 'dragging'); render(id); });
+    void scene.offsetWidth;
+    order.forEach(id => wins[id].classList.remove('dragging'));
+    order.forEach((id, k) => setTimeout(() => { wins[id].classList.remove('pre'); render(id); }, 120 + k * 110));
+  }
+  if (document.fonts) document.fonts.ready.then(() => { if (mode === 'spatial') ids.forEach(measure); });
+})();
+</script>
+</body>
+</html>

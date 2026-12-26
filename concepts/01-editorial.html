@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabiat Sadiq</title>
+<meta name="description" content="I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn't.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Rabiat Sadiq">
+<meta property="og:description" content="I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn't.">
+<meta property="og:image" content="https://www.rabiatsadiq.com/assets/img/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+<style>
+:root{
+  --paper:#f3eee4;
+  --paper-2:#ebe4d6;
+  --ink:#16130f;
+  --ink-2:#4a443c;
+  --accent:#a32a14;
+  --rule:rgba(22,19,15,.9);
+  --hair:rgba(22,19,15,.28);
+  --display:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --text:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut:clamp(16px,3.2vw,48px);
+  --gap:clamp(14px,2vw,28px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:1.125rem;line-height:1.55;font-optical-sizing:auto;text-rendering:optimizeLegibility;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:var(--gut);top:-100px;background:var(--ink);color:var(--paper);padding:.6em 1em;font-family:var(--sans);font-size:.875rem;z-index:20}
+.skip:focus{top:8px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* small label type */
+.label,.kicker,.cap-label,.strap,.mast nav a,.folio{font-family:var(--sans);font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;line-height:1.4}
+.kicker{color:var(--ink-2);display:flex;flex-wrap:wrap;gap:.4em 1.1em;align-items:baseline;margin:0 0 .9rem}
+.kicker .dept{color:var(--accent)}
+
+/* links that act as buttons */
+.btn{display:inline-flex;align-items:center;gap:.4em;white-space:nowrap;font-family:var(--sans);font-size:.8125rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:.55em 0 .35em;border-bottom:1.5px solid currentColor;transition:color .2s}
+.btn:hover{color:var(--accent)}
+.btn.solid{background:var(--ink);color:var(--paper);border:0;padding:.7em 1.05em}
+.btn.solid:hover{background:var(--accent);color:var(--paper)}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin:1.4rem 0 0;padding:0;list-style:none}
+
+/* ---------- masthead bar ---------- */
+.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding:.85rem var(--gut);border-bottom:1px solid var(--hair)}
+.mast-name{font-family:var(--display);font-size:1.5rem;line-height:1;text-decoration:none;letter-spacing:-.005em}
+.mast nav ul{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:0;padding:0;list-style:none}
+.mast nav a{text-decoration:none;color:var(--ink);padding:.35em 0;display:inline-block;white-space:nowrap;border-bottom:1px solid transparent}
+.mast nav a:hover{border-bottom-color:currentColor}
+@media (max-width:760px){
+  .mast nav{order:3;width:100%}
+  .mast nav ul{gap:.2rem 1rem}
+}
+
+/* ---------- cover ---------- */
+.cover{position:relative;padding:0 var(--gut) clamp(28px,5vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);min-height:calc(100svh - 58px);align-content:start}
+.strap{grid-column:1/-1;display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0 .6rem;border-bottom:2px solid var(--ink);color:var(--ink)}
+.strap span:nth-child(2){font-family:var(--display);font-style:italic;font-size:1.0625rem;letter-spacing:0;text-transform:none;font-weight:400}
+@media (max-width:640px){.strap span:nth-child(3){display:none}.strap{align-items:baseline}}
+.nameplate{grid-column:1/-1;margin:0;font-family:var(--display);font-weight:400;line-height:.8;letter-spacing:-.025em;white-space:nowrap;font-size:24vw;padding-top:.06em;position:relative;z-index:1}
+.nameplate .np{display:inline-block}
+@media (max-width:699px){.nameplate .np-last{display:none}}
+.cover-portrait{grid-column:8/13;grid-row:3/5;margin:0;align-self:start;z-index:2;margin-top:calc(var(--np-h,20vw) * -.34)}
+.cover-portrait .frame{aspect-ratio:2/3;max-height:calc(100svh - 120px)}
+.cover-portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.cover-portrait figcaption{font-family:var(--sans);font-size:.75rem;color:var(--ink-2);margin-top:.5rem;letter-spacing:.02em}
+.cover-copy{grid-column:1/8;grid-row:3;align-self:start;padding-top:clamp(16px,2.4vw,36px);max-width:40rem}
+.cover-copy .hello{font-family:var(--sans);font-size:.9375rem;font-weight:500;margin:0 0 .6rem;color:var(--ink-2)}
+.cover h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,5.4vw,5.4rem);line-height:.98;letter-spacing:-.015em;margin:0 0 1.6rem}
+.cover h1 em{color:var(--accent)}
+.coverlines{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);max-width:34rem}
+.coverlines li{border-bottom:1px solid var(--hair)}
+.coverlines a{display:grid;grid-template-columns:4.6rem 1fr;gap:1rem;align-items:baseline;text-decoration:none;padding:.65rem 0;font-size:1.0625rem;line-height:1.35}
+.coverlines a:hover .cl-t{text-decoration:underline;text-underline-offset:.18em}
+.coverlines .cl-n{font-family:var(--display);font-size:1.75rem;line-height:1;color:var(--accent);white-space:nowrap}
+.coverlines .cl-n.word{font-family:var(--sans);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vert{grid-column:12;grid-row:3;justify-self:end}
+@media (max-width:900px){
+  .cover-portrait{grid-column:1/-1;grid-row:3;margin-top:calc(var(--np-h,20vw) * -.2);justify-self:end;width:min(86%,30rem)}
+  .cover-portrait .frame{aspect-ratio:4/5;max-height:none}
+  .cover-copy{grid-column:1/-1;grid-row:4;max-width:none}
+}
+
+/* ---------- section heads ---------- */
+section{scroll-margin-top:12px}
+.sec{padding:clamp(56px,9vw,128px) var(--gut) 0}
+.sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:1rem;border-bottom:2px solid var(--ink);padding-bottom:.6rem;margin-bottom:clamp(28px,4vw,56px)}
+.sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(3rem,9vw,8.5rem);line-height:.85;letter-spacing:-.02em;margin:0}
+.sec-head .folio{color:var(--ink-2);text-align:right;padding-bottom:.4rem}
+
+/* ---------- contents ---------- */
+.contents-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.letter{grid-column:1/6}
+.letter .label{color:var(--accent);margin:0 0 1rem}
+.letter .hello{font-family:var(--display);font-style:italic;font-size:1.75rem;margin:0 0 .6rem;line-height:1.2}
+.dropcap{font-size:clamp(1.25rem,1.6vw,1.4375rem);line-height:1.5;margin:0 0 1.2rem;max-width:34rem}
+.dropcap::first-letter{initial-letter:3;-webkit-initial-letter:3;font-family:var(--display);color:var(--accent);margin-right:.18em}
+@supports not ((initial-letter:3) or (-webkit-initial-letter:3)){
+  .dropcap::first-letter{float:left;font-size:4.4em;line-height:.78;padding:.08em .14em 0 0}
+}
+.sign{font-family:var(--display);font-style:italic;font-size:2.25rem;line-height:1;margin:1.4rem 0 0}
+.depts{grid-column:7/13}
+.depts ol{list-style:none;margin:0;padding:0}
+.dept-item{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:.2rem 1rem;padding:1.1rem 0;border-top:1px solid var(--hair)}
+.dept-item:first-child{border-top:1px solid var(--ink)}
+.dept-item .n{font-family:var(--display);font-size:2.4rem;line-height:.9;color:var(--accent)}
+.dept-item h3{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,2.6vw,2.5rem);line-height:1;margin:0 0 .35rem;letter-spacing:-.01em}
+.dept-item p{margin:0 0 .5rem;color:var(--ink-2);font-size:1.0625rem;line-height:1.45}
+.dept-item .btn{font-family:var(--text);font-style:italic;text-transform:none;letter-spacing:0;font-weight:500;font-size:1rem;border-bottom-width:1px}
+@media (max-width:480px){.dept-item{grid-template-columns:minmax(0,1fr)}.dept-item .n{font-size:1.6rem}}
+@media (max-width:900px){.letter,.depts{grid-column:1/-1}.depts{margin-top:1.5rem}}
+.toc{grid-column:1/-1;margin-top:clamp(28px,4vw,48px)}
+.toc .label{margin:0 0 .6rem;color:var(--ink-2)}
+.toc ol{list-style:none;margin:0;padding:0;columns:2 22rem;column-gap:calc(var(--gap)*2)}
+.toc li{break-inside:avoid}
+.toc a{display:flex;align-items:baseline;gap:.6rem;text-decoration:none;padding:.5rem 0;border-bottom:1px solid var(--hair)}
+.toc .t{font-family:var(--display);font-size:1.375rem;line-height:1.15}
+.toc .d{font-family:var(--sans);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.toc .dots{flex:1;border-bottom:1px dotted var(--ink-2);transform:translateY(-.3em);min-width:1rem}
+.toc .no{font-family:var(--display);font-size:1.375rem;color:var(--accent)}
+.toc a:hover .t{color:var(--accent)}
+@media (max-width:560px){.toc .d{display:none}}
+
+/* ---------- pull quote ---------- */
+.pull{margin:0;padding:clamp(64px,11vw,160px) var(--gut);}
+.pull blockquote{margin:0 auto;max-width:72rem}
+.pull p{font-family:var(--display);font-style:italic;font-size:clamp(2.6rem,8vw,8rem);line-height:.98;letter-spacing:-.02em;margin:0;text-indent:-.36em;hanging-punctuation:first last;padding-left:.36em}
+.pull .q{color:var(--accent)}
+.js .pull .q:last-child .wm{margin-left:-.12em}
+.pull figcaption{max-width:72rem;margin:1.6rem auto 0;padding-left:clamp(.9rem,2.9vw,2.9rem)}
+.pull figcaption::before{content:"";display:inline-block;width:2.5rem;height:1px;background:var(--ink);vertical-align:middle;margin-right:.8rem}
+
+/* ---------- features ---------- */
+.feature{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:1.2rem;padding:clamp(40px,6vw,88px) 0;border-top:1px solid var(--hair);align-items:center}
+.feature:first-of-type{border-top:0;padding-top:0}
+.feature figure{margin:0}
+.frame{position:relative;overflow:hidden;background:var(--paper-2)}
+.frame img{width:100%;height:100%;object-fit:cover}
+figcaption.cap{font-family:var(--sans);font-size:.8125rem;line-height:1.45;color:var(--ink-2);margin-top:.65rem;max-width:44rem}
+figcaption.cap .cap-label{color:var(--ink);margin-right:.6em;letter-spacing:.1em;font-size:.6875rem;font-weight:600}
+.feature h3{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,5vw,4.75rem);line-height:.95;letter-spacing:-.018em;margin:0 0 1rem}
+.deck{font-size:clamp(1.1875rem,1.5vw,1.375rem);line-height:1.45;margin:0;max-width:34rem}
+.stat{font-family:var(--display);font-size:clamp(4.5rem,10vw,9.5rem);line-height:.8;letter-spacing:-.03em;color:var(--accent);margin:0}
+.stat-note{font-family:var(--sans);font-size:.8125rem;line-height:1.45;color:var(--ink-2);margin:.7rem 0 0;max-width:16rem}
+.award{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:1rem 0;margin-top:1.6rem;display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:center;max-width:30rem}
+.award .stat{font-size:clamp(4rem,7vw,6rem)}
+.award p{margin:0;font-size:1rem;line-height:1.45}
+.award strong{display:block;font-family:var(--sans);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.2rem}
+
+/* layouts */
+.lay-open .media{grid-column:1/-1}
+.lay-open .media .frame{aspect-ratio:21/9}
+.lay-open .head{grid-column:1/7;align-self:start;margin-top:1.2rem}
+.lay-open .body{grid-column:7/13;align-self:start;margin-top:1.2rem}
+.lay-right .head{grid-column:1/6}
+.lay-right .media{grid-column:6/13}
+.lay-left .media{grid-column:1/8}
+.lay-left .head{grid-column:8/13}
+.lay-sq .media{grid-column:1/7}
+.lay-sq .media .frame{aspect-ratio:1/1}
+.lay-sq .head{grid-column:7/13;padding-left:clamp(0px,2vw,32px)}
+.lay-stat .side{grid-column:1/4;align-self:end}
+.lay-stat .media{grid-column:4/13}
+.lay-stat .head{grid-column:4/10}
+.lay-stat .body{grid-column:10/13;align-self:end}
+.ratio-wide .frame{aspect-ratio:16/9}
+.ratio-32 .frame{aspect-ratio:3/2}
+.ratio-43 .frame{aspect-ratio:4/3}
+@media (max-width:900px){
+  .feature>*{grid-column:1/-1!important;padding-left:0!important}
+  .lay-open .media .frame{aspect-ratio:16/10}
+  .feature .media{order:-1}
+  .lay-stat .side{order:2}
+  .lay-stat .media{order:1}
+  .lay-stat .head{order:3}
+  .lay-stat .body{order:4}
+  .lay-open .head,.lay-open .body{margin-top:0}
+}
+
+/* ---------- briefs ---------- */
+.briefs{margin-top:clamp(32px,5vw,72px);border-top:2px solid var(--ink);padding-top:1rem}
+.briefs>.label{color:var(--ink-2);margin:0 0 1.4rem}
+.brief-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem var(--gap);list-style:none;margin:0;padding:0}
+.brief{display:flex;flex-direction:column}
+@media (max-width:1000px){.brief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.brief-grid{grid-template-columns:minmax(0,1fr)}}
+.brief .frame{aspect-ratio:4/3;margin-bottom:.8rem}
+.brief .frame.contain img{object-fit:contain;padding:8%}
+.brief p.kicker{margin-bottom:.4rem;font-size:.75rem;line-height:1.4}
+.brief h3{font-family:var(--display);font-weight:400;font-size:1.625rem;line-height:1.05;margin:0 0 .4rem}
+.brief p{margin:0 0 .6rem;font-size:1rem;line-height:1.45;color:var(--ink-2)}
+.brief .btn{margin-top:auto;align-self:flex-start;font-size:.75rem}
+.all-depts{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin:2.2rem 0 0;padding:1.2rem 0 0;border-top:1px solid var(--hair);list-style:none}
+
+/* ---------- masthead / credits ---------- */
+.credits{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.credits-exp{grid-column:1/9}
+.credits-side{grid-column:9/13;border-left:1px solid var(--hair);padding-left:var(--gap)}
+.credits .label{color:var(--accent);margin:0 0 1rem}
+.exp-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--gap)*1.4)}
+.credit{padding:1.1rem 0 1.3rem;border-top:1px solid var(--hair);text-align:center}
+.credit .when{font-family:var(--sans);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .4rem;font-weight:500}
+.credit h4{margin:0 0 .55rem;font-weight:400}
+.credit .role{display:block;font-family:var(--sans);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
+.credit .org{display:block;font-family:var(--display);font-size:1.875rem;line-height:1.05;margin-top:.2rem}
+.credit .org a{text-decoration-thickness:1px;text-underline-offset:.15em}
+.credit p.d{font-size:.9375rem;line-height:1.5;color:var(--ink-2);margin:0 auto;max-width:26rem}
+.side-block{margin-bottom:2.2rem}
+.side-block ul{list-style:none;margin:0;padding:0}
+.side-block li{padding:.7rem 0;border-top:1px solid var(--hair)}
+.side-block h4{font-family:var(--display);font-weight:400;font-size:1.375rem;line-height:1.15;margin:0}
+.side-block p{margin:.15rem 0 0;font-size:.9375rem;line-height:1.45;color:var(--ink-2)}
+.side-block .sk{font-family:var(--sans);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+@media (max-width:1000px){
+  .credits-exp,.credits-side{grid-column:1/-1}
+  .credits-side{border-left:0;padding-left:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:0 var(--gap);margin-top:1.5rem}
+}
+@media (max-width:640px){
+  .exp-list{grid-template-columns:1fr}
+}
+
+/* ---------- in this issue ---------- */
+.dek{font-family:var(--display);font-style:italic;font-size:clamp(1.6rem,2.6vw,2.25rem);line-height:1.15;margin:0 0 clamp(28px,4vw,48px);max-width:40rem}
+.issue{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr;gap:0 var(--gap)}
+.lead-essay{grid-column:1/6;grid-row:1;align-self:start;border-top:2px solid var(--ink);padding-top:1rem}
+.lead-essay h3{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,5vw,4.5rem);line-height:.95;letter-spacing:-.015em;margin:.4rem 0 1rem}
+.lead-essay h3 a{text-decoration:none}
+.lead-essay h3 a:hover{color:var(--accent)}
+.lead-essay p.s{font-size:1.1875rem;line-height:1.5;margin:0 0 1rem}
+.essays{grid-column:6/13;grid-row:1/span 2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);counter-reset:e 1}
+.essay{border-top:1px solid var(--ink);padding:1rem 0 1.6rem;counter-increment:e}
+.essay .meta,.lead-essay .meta{font-family:var(--sans);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0;font-weight:500}
+.essay .meta::before{content:counter(e,decimal-leading-zero);color:var(--accent);margin-right:.8em;font-weight:600}
+.essay h3{font-family:var(--display);font-weight:400;font-size:1.75rem;line-height:1.05;margin:.35rem 0 .5rem}
+.essay h3 a{text-decoration:none}
+.essay h3 a:hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.essay p.s{margin:0;font-size:.9875rem;line-height:1.5;color:var(--ink-2)}
+.aside{grid-column:1/6;grid-row:2;align-self:start;font-style:italic;font-size:1rem;line-height:1.5;color:var(--ink-2);margin:1rem 0 0;max-width:30rem}
+.aside::before{content:"\2020\00a0";font-style:normal;color:var(--accent)}
+@media (max-width:1000px){
+  .lead-essay,.essays,.aside{grid-column:1/-1;grid-row:auto}
+}
+@media (max-width:640px){
+  .essays{grid-template-columns:1fr}
+}
+
+/* ---------- contact ---------- */
+.contact{padding-bottom:clamp(48px,7vw,96px)}
+.contact-line{font-family:var(--display);font-size:clamp(2.2rem,5.6vw,5.5rem);line-height:1;letter-spacing:-.015em;margin:0 0 2.2rem;max-width:26ch}
+.contact-links{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;list-style:none;margin:0;padding:0}
+.contact-links .btn{font-size:.9375rem}
+
+/* ---------- footer ---------- */
+.foot{background:var(--ink);color:var(--paper);padding:clamp(40px,6vw,72px) var(--gut) 1.5rem}
+.foot :focus-visible{outline-color:#f0b4a6}
+.foot-np{font-family:var(--display);font-size:clamp(4rem,16vw,15rem);line-height:.8;letter-spacing:-.025em;margin:0 0 1.2rem;white-space:nowrap}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;border-top:1px solid rgba(243,238,228,.35);padding-top:1rem;align-items:baseline}
+.foot-tag{font-family:var(--display);font-style:italic;font-size:1.375rem;margin:0}
+.foot nav ul{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;list-style:none;margin:0;padding:0}
+.foot nav a{font-family:var(--sans);font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:.3em 0;display:inline-block}
+.foot nav a:hover{text-decoration:underline}
+
+/* ---------- motion (only when script ran) ---------- */
+.js [data-lines] .wm,.js .nameplate .wm{display:inline-block;overflow:hidden;text-indent:0;vertical-align:top;padding:0 .06em .16em;margin:0 -.06em -.16em}
+.js [data-lines] .wi,.js .nameplate .wi{display:inline-block;transform:translate3d(0,112%,0);transition:transform 1s var(--ease)}
+.js .in [data-lines] .wi,.js [data-lines].in .wi,.js .in .nameplate .wi{transform:none}
+.js .frame.wipe::after{content:"";position:absolute;inset:0;background:var(--paper);transform-origin:50% 0;transition:transform 1.15s cubic-bezier(.76,0,.18,1);z-index:1}
+.js .frame.wipe img{transform:scale(1.12);transition:transform 1.8s var(--ease)}
+.js .in .frame.wipe::after{transform:scaleY(0)}
+.js .in .frame.wipe img{transform:none}
+.js .fade{opacity:0;transform:translate3d(0,14px,0);transition:opacity .8s ease .25s,transform .9s var(--ease) .25s}
+.js .in .fade,.js .fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js [data-lines] .wi,.js .nameplate .wi{transform:none;opacity:0;transition:opacity .7s ease}
+  .js .in [data-lines] .wi,.js [data-lines].in .wi,.js .in .nameplate .wi{opacity:1}
+  .js .frame.wipe::after{transform:none;opacity:1;transition:opacity .8s ease}
+  .js .in .frame.wipe::after{transform:none;opacity:0}
+  .js .frame.wipe img,.js .in .frame.wipe img{transform:none;transition:none}
+  .js .fade{transform:none;transition:opacity .7s ease}
+}
+@media print{.js .wi{transform:none!important}.js .frame.wipe::after{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <a class="mast-name" href="#top">Rabiat Sadiq</a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#contents">Contents</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#masthead">Masthead</a></li>
+      <li><a href="#writing">In this issue</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="btn solid" href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a>
+</header>
+
+<main id="main">
+
+<!-- COVER -->
+<section class="cover" id="top" aria-labelledby="cover-h" data-reveal>
+  <p class="strap"><span>No. 01</span><span>Can't believe this is not a portfolio.</span><span>Engineering · Research · Design</span></p>
+  <p class="nameplate" aria-hidden="true"><span class="np">Rabiat<span class="np-last"> Sadiq</span></span></p>
+  <figure class="cover-portrait">
+    <div class="frame wipe"><img src="../assets/img/me%20portrait%20retro.png" width="1024" height="1536" alt="Illustrated portrait of Rabiat Sadiq in retro synthwave colors: smiling, sunglasses pushed up into her hair, in front of a striped setting sun." fetchpriority="high"></div>
+  </figure>
+  <div class="cover-copy">
+    <p class="hello fade">Hey there! 👋🏾</p>
+    <h1 id="cover-h" data-lines>I'm Rabiat. <em>Professional mad scientist.</em></h1>
+    <ul class="coverlines fade">
+      <li><a href="#f-mitts"><span class="cl-n">89</span><span class="cl-t">teams, and Magic Mitts took 1st Place at the UTSA Tech Symposium</span></a></li>
+      <li><a href="#f-music"><span class="cl-n">0.984</span><span class="cl-t">test AUC, in Core ML on an iPhone with no network</span></a></li>
+      <li><a href="#f-amazon"><span class="cl-n word">Capstone</span><span class="cl-t">Amazon Music Adaptive UI, with CMU MHCI</span></a></li>
+      <li><a href="#writing"><span class="cl-n word">Essay</span><span class="cl-t">The Point Was to Learn</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTENTS -->
+<section class="sec" id="contents" aria-labelledby="contents-h" data-reveal>
+  <div class="sec-head"><h2 id="contents-h" data-lines>Contents</h2><p class="folio">Four departments</p></div>
+  <div class="contents-grid">
+    <div class="letter fade">
+      <p class="label">A note from Rabiat</p>
+      <p class="hello">Hey there! 👋🏾</p>
+      <p class="dropcap">I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn't.</p>
+      <p class="sign">Rabiat</p>
+      <ul class="actions">
+        <li><a class="btn" href="../projects.html">Explore Projects</a></li>
+        <li><a class="btn" href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a></li>
+      </ul>
+    </div>
+    <div class="depts">
+            <ol>
+        <li class="dept-item fade"><span class="n" aria-hidden="true">01</span><div><h3>XR &amp; Spatial</h3><p>Vision Pro, Quest and Unity: haptics, eye tracking and perception research.</p><a class="btn" href="../projects.html#xr">All 10 XR &amp; Spatial projects →</a></div></li>
+        <li class="dept-item fade"><span class="n" aria-hidden="true">02</span><div><h3>Applied AI</h3><p>Models that run where they are used: on an iPhone, in a video pipeline, on health data.</p><a class="btn" href="../projects.html#ai">All 8 Applied AI projects →</a></div></li>
+        <li class="dept-item fade"><span class="n" aria-hidden="true">03</span><div><h3>Design &amp; Research</h3><p>Research and interaction design, from the Amazon Music capstone to CMU studies on AI and trust.</p><a class="btn" href="../projects.html#design">All 7 Design &amp; Research projects →</a></div></li>
+        <li class="dept-item fade"><span class="n" aria-hidden="true">04</span><div><h3>Products &amp; Hardware</h3><p>Built end to end: a co-founded interview platform, web apps and a refreshable braille display.</p><a class="btn" href="../projects.html#products">All 5 Products &amp; Hardware projects →</a></div></li>
+      </ol>
+    </div>
+    <nav class="toc fade" aria-label="Features in this issue">
+      <p class="label">Features</p>
+      <ol>
+        <li><a href="#f-vision"><span class="t">VisionPro Wrist Spatial Feedback</span><span class="dots" aria-hidden="true"></span><span class="d">XR &amp; Spatial</span><span class="no">01</span></a></li>
+        <li><a href="#f-pain"><span class="t">XR Pain Perception</span><span class="dots" aria-hidden="true"></span><span class="d">XR &amp; Spatial</span><span class="no">02</span></a></li>
+        <li><a href="#f-mitts"><span class="t">Magic Mitts</span><span class="dots" aria-hidden="true"></span><span class="d">XR &amp; Spatial</span><span class="no">03</span></a></li>
+        <li><a href="#f-music"><span class="t">AI Music Identifier</span><span class="dots" aria-hidden="true"></span><span class="d">Applied AI</span><span class="no">04</span></a></li>
+        <li><a href="#f-ps"><span class="t">Gameplay Video Score Extraction</span><span class="dots" aria-hidden="true"></span><span class="d">Applied AI</span><span class="no">05</span></a></li>
+        <li><a href="#f-amazon"><span class="t">Amazon Music Adaptive UI</span><span class="dots" aria-hidden="true"></span><span class="d">Design &amp; Research</span><span class="no">06</span></a></li>
+        <li><a href="#f-watch"><span class="t">watchOS Swipe Surface</span><span class="dots" aria-hidden="true"></span><span class="d">Design &amp; Research</span><span class="no">07</span></a></li>
+        <li><a href="#f-braille"><span class="t">Text to Braille</span><span class="dots" aria-hidden="true"></span><span class="d">Products &amp; Hardware</span><span class="no">08</span></a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<figure class="pull" data-reveal>
+  <blockquote>
+    <p data-lines><span class="q">“</span>The discipline changes, the curiosity doesn’t.<span class="q">”</span></p>
+  </blockquote>
+  <figcaption class="label fade">Rabiat Sadiq</figcaption>
+</figure>
+
+<!-- FEATURES -->
+<section class="sec" id="features" aria-labelledby="features-h">
+  <div class="sec-head" data-reveal><h2 id="features-h" data-lines>Features</h2><p class="folio">Selected work</p></div>
+
+  <article class="feature lay-open" id="f-vision" aria-labelledby="f-vision-h" data-reveal>
+    <figure class="media">
+      <div class="frame wipe"><img src="../assets/img/projects/visionpro/hero-pinch.jpg" width="1400" height="906" loading="lazy" style="object-position:50% 72%" alt="A hand pinches in a Vision Pro room scene while an Apple Watch on the wrist lights up with a confirmation."></div>
+      <figcaption class="cap"><span class="cap-label">XR · HCI · UX</span>Vision Pro sends semantic interaction events, an iPhone relays them, and the Apple Watch decides how each one should feel.</figcaption>
+    </figure>
+    <div class="head">
+      <p class="kicker"><span class="dept">XR &amp; Spatial</span><span>Feature 01</span></p>
+      <h3 id="f-vision-h" data-lines>VisionPro Wrist Spatial Feedback</h3>
+    </div>
+    <div class="body fade">
+      <p class="deck">Spatial interfaces tell you what happened by showing you, which fails the moment you look away.</p>
+      <ul class="actions">
+        <li><a class="btn" href="../case-studies/visionpro-wrist-haptics.html">Case Study ↗</a></li>
+        <li><a class="btn" href="https://github.com/RabiatS/VisionProWristSpatialFeedback">GitHub ↗</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="feature lay-right" id="f-pain" aria-labelledby="f-pain-h" data-reveal>
+    <div class="head">
+      <p class="kicker"><span class="dept">XR &amp; Spatial</span><span>Feature 02</span></p>
+      <h3 id="f-pain-h" data-lines>XR Pain Perception</h3>
+      <p class="deck fade">The XR side of a CMU lab pain study: a body-tracked virtual arm, visual and sound cues timed to a medical thermode, and pain ratings inside the headset.</p>
+      <ul class="actions fade"><li><a class="btn" href="../case-studies/case-study-pain-xr.html">Case Study ↗</a></li></ul>
+    </div>
+    <figure class="media ratio-wide">
+      <div class="frame wipe"><img src="../assets/img/projects/xr-pain/laser-peak.jpg" width="1400" height="680" loading="lazy" style="object-position:62% 50%" alt="Inside the headset: a virtual forearm glows red-orange where a beam of light meets it."></div>
+      <figcaption class="cap"><span class="cap-label">CMU Augmented Perception Lab</span>Building multimodal XR prototypes to study pain perception.</figcaption>
+    </figure>
+  </article>
+
+  <article class="feature lay-sq" id="f-mitts" aria-labelledby="f-mitts-h" data-reveal>
+    <figure class="media">
+      <div class="frame wipe"><img src="../assets/img/mm.png" width="1280" height="1280" loading="lazy" alt="Four photos of the Magic Mitts glove: black gloved hands with wrist-mounted hardware gripping an apple, on a teal background."></div>
+      <figcaption class="cap"><span class="cap-label">XR · Hardware · Unity</span>18% latency reduction, 24% comfort improvement.</figcaption>
+    </figure>
+    <div class="head">
+      <p class="kicker"><span class="dept">XR &amp; Spatial</span><span>Feature 03</span></p>
+      <h3 id="f-mitts-h" data-lines>Magic Mitts</h3>
+      <p class="deck fade">Affordable haptic VR glove with electromagnetic braking.</p>
+      <div class="award fade">
+        <p class="stat" aria-hidden="true">89</p>
+        <p><strong>1st Place · UTSA Tech Symposium</strong>Magic Mitts haptic VR glove project won top prize out of 89 teams. Recognized for innovation in affordable haptics and human-centered design.</p>
+      </div>
+      <ul class="actions fade">
+        <li><a class="btn" href="../case-studies/case-study.html">Case Study ↗</a></li>
+        <li><a class="btn" href="https://github.com/RabiatS/MagicMitts---Smart-VR-Gloves">GitHub ↗</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="feature lay-stat" id="f-music" aria-labelledby="f-music-h" data-reveal>
+    <div class="side fade">
+      <p class="stat">0.984</p>
+      <p class="stat-note">Test AUC, and 80% recall on a generator it never saw in training.</p>
+    </div>
+    <figure class="media">
+      <div class="frame wipe" style="aspect-ratio:16/8"><img src="../assets/img/projects/ai-music-identifier/hero.jpg" width="1400" height="788" loading="lazy" alt="Three white distribution curves on black, with a dashed line marking a threshold near the tallest peak."></div>
+      <figcaption class="cap"><span class="cap-label">ML · Audio · iOS</span>Running in Core ML on an iPhone with no network.</figcaption>
+    </figure>
+    <div class="head">
+      <p class="kicker"><span class="dept">Applied AI</span><span>Feature 04</span></p>
+      <h3 id="f-music-h" data-lines>AI Music Identifier</h3>
+      <p class="deck fade">Is this song made by a person? A classifier for AI-generated music from ten seconds of audio.</p>
+    </div>
+    <div class="body fade">
+      <ul class="actions"><li><a class="btn" href="../case-studies/ai-music-identifier.html">Case Study ↗</a></li></ul>
+    </div>
+  </article>
+
+  <article class="feature lay-left" id="f-ps" aria-labelledby="f-ps-h" data-reveal>
+    <figure class="media ratio-32">
+      <div class="frame wipe"><img src="../assets/img/ps.PNG" width="1536" height="1024" loading="lazy" alt="Ink-wash landscape with cherry blossoms, the PlayStation triangle, circle, cross and square drawn as branches."></div>
+      <figcaption class="cap"><span class="cap-label">ML · Data · Streaming</span>Parallel cloud ingestion (Ray), FFmpeg clipping, OpenCV processing, Databricks workflows (PySpark, MLflow).</figcaption>
+    </figure>
+    <div class="head">
+      <p class="kicker"><span class="dept">Applied AI</span><span>Feature 05</span></p>
+      <h3 id="f-ps-h" data-lines>Gameplay Video Score Extraction Pipeline</h3>
+      <p class="deck fade">Applied ML internship at PlayStation: a pipeline that pulls on-screen scores out of long gameplay streams and aligns them to timestamps.</p>
+      <div class="award fade">
+        <p class="stat" aria-hidden="true">60%+</p>
+        <p><strong>PlayStation (SIE)</strong>60%+ faster processing.</p>
+      </div>
+      <ul class="actions fade"><li><a class="btn" href="../case-studies/case-study-ps.html">Case Study ↗</a></li></ul>
+    </div>
+  </article>
+
+  <article class="feature lay-open" id="f-amazon" aria-labelledby="f-amazon-h" data-reveal>
+    <figure class="media">
+      <div class="frame wipe"><img src="../assets/img/projects/amazon-music-superfan.jpg" width="1280" height="720" loading="lazy" style="object-position:30% 40%" alt="An iPhone showing the Amazon Music Superfan Card beside the words All new Superfan Card, on teal."></div>
+      <figcaption class="cap"><span class="cap-label">HCI · UX · Research</span>Listeners want social, human-feeling discovery, but many refuse to broadcast their taste. Resolving that contradiction became the design.</figcaption>
+    </figure>
+    <div class="head">
+      <p class="kicker"><span class="dept">Design &amp; Research</span><span>Feature 06</span></p>
+      <h3 id="f-amazon-h" data-lines>Amazon Music Adaptive UI</h3>
+    </div>
+    <div class="body fade">
+      <p class="deck">CMU MHCI capstone with Amazon Music: Adaptive UI that recognizes listening loyalty across three fan tiers, without asking fans to broadcast.</p>
+      <ul class="actions">
+        <li><a class="btn" href="../case-studies/case-study-amazon-music.html">Case Study ↗</a></li>
+        <li><a class="btn" href="../files/amazon-music/amazon-music-case-study.pdf">PDF ↗</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="feature lay-right" id="f-watch" aria-labelledby="f-watch-h" data-reveal>
+    <div class="head">
+      <p class="kicker"><span class="dept">Design &amp; Research</span><span>Feature 07</span></p>
+      <h3 id="f-watch-h" data-lines>watchOS Swipe Surface</h3>
+      <p class="deck fade">The Apple Watch as a palm-sized touch surface, with a haptic engine and a radio link to every other Apple device you carry.</p>
+      <ul class="actions fade">
+        <li><a class="btn" href="../case-studies/watch-swipe-surface.html">Case Study ↗</a></li>
+        <li><a class="btn" href="https://github.com/RabiatS/watchos-swipe-surface">GitHub ↗</a></li>
+      </ul>
+    </div>
+    <figure class="media ratio-43">
+      <div class="frame wipe"><img src="../assets/img/projects/watch-swipe-surface/hero.jpg" width="1186" height="924" loading="lazy" alt="A watch screen reading Tangerine, 1 of 8, with a left arrow, beside a phone showing a green card labeled Moss."></div>
+      <figcaption class="cap"><span class="cap-label">HCI · UX · Software</span>Take the strap off an Apple Watch and what is left is a small bright puck with a haptic engine and a radio to every other screen you own.</figcaption>
+    </figure>
+  </article>
+
+  <article class="feature lay-open" id="f-braille" aria-labelledby="f-braille-h" data-reveal>
+    <figure class="media">
+      <div class="frame wipe"><img src="../assets/img/projects/text-to-braille/hero-text.jpg" width="1400" height="787" loading="lazy" alt="A printed page on black with an arrow pointing to three raised braille cells."></div>
+      <figcaption class="cap"><span class="cap-label">Hardware · ML · Research</span>Translation is solved; the hard part is deciding what deserves 20 to 40 cells when speech outruns touch reading.</figcaption>
+    </figure>
+    <div class="head">
+      <p class="kicker"><span class="dept">Products &amp; Hardware</span><span>Feature 08</span></p>
+      <h3 id="f-braille-h" data-lines>Text to Braille</h3>
+    </div>
+    <div class="body fade">
+      <p class="deck">An adaptive refreshable braille display.</p>
+      <ul class="actions"><li><a class="btn" href="https://github.com/RabiatS/text-to-physical-adaptive-braille">GitHub ↗</a></li></ul>
+    </div>
+  </article>
+
+  <div class="briefs" data-reveal>
+    <h3 class="label" style="margin:0 0 1.4rem;color:var(--ink-2)">Briefs</h3>
+    <ul class="brief-grid">
+      <li class="brief fade"><div class="frame"><img src="../assets/img/projects/gazeflow%20image.png" width="1408" height="768" loading="lazy" alt="A headset projects a cone of light onto a wall of glowing tiles."></div><p class="kicker"><span class="dept">XR &amp; Spatial</span></p><h3>GazeFlow – Mosaic of Attention</h3><p>Tartan Hacks 2025: an XR eye-tracking experience that turns scattered glances into a living mosaic of light.</p><a class="btn" href="https://github.com/RabiatS/GazeFlow">GitHub ↗</a></li>
+      <li class="brief fade"><div class="frame"><img src="../assets/img/projects/assuage-logo.png" width="1024" height="538" loading="lazy" style="object-position:30% 50%" alt="A glowing rainbow-outlined Apple logo on black."></div><p class="kicker"><span class="dept">Applied AI</span></p><h3>Assuage · Health ML</h3><p>Distress prediction from HealthKit biometrics using logistic regression. 82% test accuracy with CoreML on-device inference.</p><a class="btn" href="../case-studies/case-study-assuage.html">Case Study ↗</a></li>
+      <li class="brief fade"><div class="frame"><img src="../assets/img/projects/eyeswipe/hero.jpg" width="1400" height="788" loading="lazy" alt="A phone on black with a gaze line ending in a target ring on the upper right of the screen."></div><p class="kicker"><span class="dept">Applied AI</span></p><h3>EyeSwipe</h3><p>On-device gaze navigation for short-form video: a short gaze hold on a screen region triggers the next action, hands free.</p><a class="btn" href="https://github.com/RabiatS/Eye_tracking_auto_Scroll_navigation">GitHub ↗</a></li>
+      <li class="brief fade"><div class="frame"><img src="../assets/img/projects/spotify-vs-ai-research.png" width="2080" height="1167" loading="lazy" alt="Cover of the Spotify vs. AI research report: a listener in red headphones beside a green waveform."></div><p class="kicker"><span class="dept">Design &amp; Research</span></p><h3>Spotify vs AI Research Study</h3><p>How Spotify listeners perceive AI-generated music, and how clearer labels and controls could build trust.</p><a class="btn" href="../case-studies/case-study-spotify.html">Case Study ↗</a></li>
+      <li class="brief fade"><div class="frame contain" style="background:#fff"><img src="../assets/img/projects/ethics-of-meta/card.jpg" width="1600" height="1000" loading="lazy" alt="Heatmap of race bias harmfulness ratings by gender and racial background."></div><p class="kicker"><span class="dept">Design &amp; Research</span></p><h3>The Ethics of Meta: Everyday AI Auditing</h3><p>Can everyday people spot harmful behaviour in generative AI? Research on Meta AI, plus a heuristic evaluation and 10 usability sessions on CMU's WeAudit tool.</p><a class="btn" href="../case-studies/ethics-of-meta.html">Case Study ↗</a></li>
+      <li class="brief fade"><div class="frame"><img src="../assets/img/projects/perspective.png" width="1024" height="547" loading="lazy" alt="A dark interface with an orange and yellow 3D surface plot of a dataset."></div><p class="kicker"><span class="dept">Products &amp; Hardware</span></p><h3>Perspective</h3><p>Drag in any dataset (CSV, JSON, GeoJSON, or audio) and an AI agent maps it to the right 3D view. Orbit, explore, and get anomaly pins dropped directly into the scene.</p><a class="btn" href="https://github.com/RabiatS/PERSPECTIVE">GitHub ↗</a></li>
+      <li class="brief fade"><div class="frame"><img src="../assets/img/projects/truetohue.png" width="2853" height="1578" loading="lazy" style="object-position:0 0" alt="True to Hue on a dark screen: rows of red and teal color swatches with labels."></div><p class="kicker"><span class="dept">Products &amp; Hardware</span></p><h3>True to Hue</h3><p>Turns product context, color preferences and reference images into a brand color system, with live CSS variables, handoff exports and accessibility checks.</p><a class="btn" href="https://rabiats.github.io/True-to-hue/">Launch ↗</a></li>
+      <li class="brief fade"><div class="frame contain" style="background:#fff"><img src="../assets/img/projects/appliedSTEM_img.png" width="1307" height="912" loading="lazy" alt="Applied STEM landing screen with a Start Session button."></div><p class="kicker"><span class="dept">Products &amp; Hardware</span></p><h3>Applied STEM Platform</h3><p>Co-founded an AI technical interview platform where candidates design circuits on a React/TypeScript canvas backed by a FastAPI simulator.</p></li>
+    </ul>
+    <ul class="all-depts">
+      <li><a class="btn" href="../projects.html">Explore Projects</a></li>
+      <li><a class="btn" href="../coursework.html">Coursework</a></li>
+      <li><a class="btn" href="../lab/">Lab</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- MASTHEAD -->
+<section class="sec" id="masthead" aria-labelledby="masthead-h">
+  <div class="sec-head" data-reveal><h2 id="masthead-h" data-lines>Masthead</h2><p class="folio">Credits</p></div>
+  <div class="credits">
+    <div class="credits-exp">
+      <h3 class="label">Experience</h3>
+      <ol class="exp-list" data-reveal>
+        <li class="credit fade"><p class="when">Jan 2026 – Jul 2026</p><h4><span class="role">Project Manager &amp; Engineer</span><span class="org"><a href="../case-studies/case-study-amazon-music.html">Amazon Music Capstone</a></span></h4><p class="d">Led Adaptive UI research and product vision for Amazon Music: recognizing long-term fan loyalty across three listening tiers without requiring public performance. <a href="../case-studies/case-study-amazon-music.html">Case study</a></p></li>
+        <li class="credit fade"><p class="when">Spring 2026 – Apr 2026</p><h4><span class="role">AI Research Engineer</span><span class="org">Xbox</span></h4><p class="d">Xbox x CMU Measuring Social: Research collaboration with Xbox exploring AI-driven approaches to measure and understand social interactions in gaming environments.</p></li>
+        <li class="credit fade"><p class="when">Sep 2025 – Aug 2026</p><h4><span class="role">Research Assistant</span><span class="org">CMU Augmented Perception Lab</span></h4><p class="d">Building multimodal XR prototypes to study pain perception. Unity/C# development with structured logging for future ML-driven personalization.</p></li>
+        <li class="credit fade"><p class="when">Summer 2025</p><h4><span class="role">Applied ML Intern</span><span class="org">PlayStation (SIE)</span></h4><p class="d">Built end-to-end pipeline for gameplay score extraction from streaming videos. Parallel cloud ingestion (Ray), FFmpeg clipping, OpenCV processing, Databricks workflows (PySpark, MLflow). 60%+ faster processing.</p></li>
+        <li class="credit fade"><p class="when">2024</p><h4><span class="role">Co-founder / AI &amp; Full-Stack Engineer</span><span class="org">Applied STEM</span></h4><p class="d">Built AI-powered technical interview platform with React/TypeScript canvas and FastAPI backend. Integrated LLMs with circuit topology for adaptive technical interviewer.</p></li>
+        <li class="credit fade"><p class="when">Aug 2023 – Dec 2024</p><h4><span class="role">AI/VR Research Assistant</span><span class="org">UTSA</span></h4><p class="d">Research on AI-empowered VR content analysis addressing harassment and safety issues. Built Unity/C# prototypes and explored supervised learning/LLM methods for behavior classification.</p></li>
+        <li class="credit fade"><p class="when">Jun – Aug 2024</p><h4><span class="role">Apple NACME AIML Intensive</span><span class="org">USC</span></h4><p class="d">8-week intensive covering EDA, feature engineering, model training/evaluation, deployment. Completed 35 projects including Health ML (Assuage), image classification, and CoreML deployment.</p></li>
+        <li class="credit fade"><p class="when">Summer 2022</p><h4><span class="role">Software Product Sprint</span><span class="org">Google</span></h4><p class="d">Co-built Talky Talky, an audio-responsive web app supporting non-verbal children. Integrated Google Cloud Text-to-Speech APIs.</p></li>
+      </ol>
+    </div>
+    <div class="credits-side" data-reveal>
+      <div class="side-block fade">
+        <h3 class="label">Education</h3>
+        <ul>
+          <li><h4 class="side-h">Carnegie Mellon University</h4><p>Master of Human-Computer Interaction<br>Graduated Aug 2026</p></li>
+          <li><h4 class="side-h">University of Texas, San Antonio</h4><p>B.S. Computer Engineering<br>Minor in Computer Science</p></li>
+          <li><h4 class="side-h">Alief Early College High School</h4></li>
+        </ul>
+      </div>
+      <div class="side-block fade">
+        <h3 class="label">Honours</h3>
+        <ul>
+          <li><h4 class="side-h">1st Place · UTSA Tech Symposium</h4><p>Magic Mitts haptic VR glove project won top prize out of 89 teams.</p></li>
+          <li><h4 class="side-h">Apple NACME AIML Intensive</h4><p>Selected for intensive 8-week program at USC. Completed 35 projects covering ML fundamentals, deep learning, and iOS deployment.</p></li>
+          <li><h4 class="side-h">Scholarships</h4><p>Michael and Susan Dell Scholar, Horatio Alger Association Texas Scholarship, Apple Scholar Program, UTSA ECE scholarships.</p></li>
+        </ul>
+      </div>
+      <div class="side-block fade">
+        <h3 class="label">Toolkit</h3>
+        <ul>
+          <li><p><span class="sk">Machine Learning / CV</span><br>Python, PyTorch, scikit-learn, OpenCV, TensorFlow</p></li>
+          <li><p><span class="sk">Data Pipelines</span><br>Ray, Databricks, PySpark, MLflow, FFmpeg</p></li>
+          <li><p><span class="sk">XR / Unity</span><br>Unity (C#), Meta XR SDK, VR Prototyping, AR</p></li>
+          <li><p><span class="sk">Mobile / Cloud</span><br>Swift (iOS), Core ML, HealthKit, AWS, GCP</p></li>
+          <li><p><span class="sk">Web / Full-Stack</span><br>React, TypeScript, FastAPI, JavaScript</p></li>
+          <li><p><span class="sk">Hardware / Embedded</span><br>Microcontroller, Sensor &amp; Signal Processing, ESP32, Sensors</p></li>
+          <li><p><span class="sk">Research Methods</span><br>User-Centered Research, UX Evaluation, HCI Research, Experimental Design, Data Collection, Qualitative Analysis</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IN THIS ISSUE -->
+<section class="sec" id="writing" aria-labelledby="writing-h">
+  <div class="sec-head" data-reveal><h2 id="writing-h" data-lines>In this issue</h2><p class="folio">Writing</p></div>
+  <p class="dek" data-reveal><span data-lines style="display:block">Things I thought about long enough to write down</span></p>
+  <div class="issue" data-reveal>
+    <article class="lead-essay fade">
+      <p class="meta">Essay · Oct 2026 · 16 min read</p>
+      <h3><a href="../case-studies/the-point-was-to-learn.html">The Point Was to Learn</a></h3>
+      <p class="s">We train AI by rewarding the finished task and hoping the learning comes along, and most of us grew up under the same deal. From a boat that never finished its race to OpenAI's agents this summer, with the code behind the reward, and what it might look like to reward the learning instead.</p>
+      <a class="btn" href="../writing.html">All writing →</a>
+    </article>
+    <ol class="essays">
+      <li class="essay fade"><p class="meta">Essay · Sep 2026 · 8 min read</p><h3><a href="../case-studies/watch-swipe-surface.html">Hands in Your Pockets</a></h3><p class="s">Take the strap off an Apple Watch and what is left is a small bright puck with a haptic engine and a radio to every other screen you own. The day I stopped seeing it as a watch, and what Apple left on the table.</p></li>
+      <li class="essay fade"><p class="meta">Essay · Sep 2026 · 7 min read</p><h3><a href="../case-studies/lantern.html">If AI Goes Dark</a></h3><p class="s">Why I built a language model that lives entirely on the phone. On power, on keeping small tasks small, on having no signal, and on the lantern that always worked when the light went out.</p></li>
+      <li class="essay fade"><p class="meta">Case study · Sep 2026 · 9 min read</p><h3><a href="../case-studies/visionpro-wrist-haptics.html">Feeling the Interface</a></h3><p class="s">Spatial interfaces tell you what happened by showing you, which fails the moment you look away. Putting the confirmation on the wrist instead, with hardware somebody is already wearing.</p></li>
+      <li class="essay fade"><p class="meta">Case study · Sep 2026 · 14 min read</p><h3><a href="../case-studies/ember.html">Ember: a week, then gone</a></h3><p class="s">A private photo app for a small circle of friends. The storage problem nobody talks about, a design system built to feel like coming home, and an architecture where deletion is a technical promise rather than a setting.</p></li>
+      <li class="essay fade"><p class="meta">Field note · Aug 2026 · 14 min read</p><h3><a href="../case-studies/ai-music-identifier.html">What the Detector Actually Learned</a></h3><p class="s">An on-device detector for AI-generated music. The leaky first attempt, the rebuild, and a robustness sweep that showed filtering moves the operating point rather than destroying the signal. Assumes some ML.</p></li>
+      <li class="essay fade"><p class="meta">Essay · Aug 2026 · 10 min read</p><h3><a href="../case-studies/sillage.html">Sillage</a></h3><p class="s">The perfume word for the trail you leave after you have walked past. What software would look like if a perfumer designed it: layered from small things, shaped in time, and made to fade on purpose.</p></li>
+      <li class="essay fade"><p class="meta">Case study · Aug 2026 · 10 min read</p><h3><a href="../case-studies/case-study-amazon-music.html">Amazon Music Adaptive UI</a></h3><p class="s">Eight months with Amazon Music through the CMU MHCI capstone. Listeners want social, human-feeling discovery, but many refuse to broadcast their taste. Resolving that contradiction became the design.</p></li>
+    </ol>
+    <p class="aside fade">For the record, I still do not like writing. The thinking is mine. The proofreading, luckily, is something AI turned out to be good at.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact" id="contact" aria-labelledby="contact-h" data-reveal>
+  <div class="sec-head"><h2 id="contact-h" data-lines>Contact</h2><p class="folio">Letters</p></div>
+  <p class="contact-line" data-lines>Whether you want to collaborate, learn more about my work, or just say hi. I would love to hear from you!</p>
+  <ul class="contact-links fade">
+    <li><a class="btn" href="mailto:robbiahsadiq@gmail.com">Email</a></li>
+    <li><a class="btn" href="https://github.com/RabiatS">GitHub</a></li>
+    <li><a class="btn" href="https://www.linkedin.com/in/rabiat-sadiq/">LinkedIn</a></li>
+    <li><a class="btn" href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-np" aria-hidden="true">Rabiat</p>
+  <div class="foot-row">
+    <p class="foot-tag">Can't believe this is not a portfolio.</p>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../coursework.html">Coursework</a></li>
+        <li><a href="../lab/">Lab</a></li>
+        <li><a href="../cool.html">Cool</a></li>
+        <li><a href="../writing.html">Writing</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  if (!('IntersectionObserver' in window) || !document.querySelector) return;
+  try {
+    // wrap each word (or letter) in a mask + inner span; text stays readable to assistive tech
+    function split(el, byChar) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) {
+        var parts = byChar ? Array.from(n.textContent) : n.textContent.split(/(\s+)/);
+        var frag = document.createDocumentFragment();
+        parts.forEach(function (p) {
+          if (!p) return;
+          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+          var o = document.createElement('span'); o.className = 'wm';
+          var i = document.createElement('span'); i.className = 'wi'; i.textContent = p;
+          o.appendChild(i); frag.appendChild(o);
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+    }
+    var lined = Array.prototype.slice.call(document.querySelectorAll('[data-lines]'));
+    lined.forEach(function (el) { split(el, false); });
+    var np = document.querySelector('.nameplate .np');
+    if (np) split(np, true);
+
+    // words that share a line rise together; each line follows the one above
+    function stagger(scope, base) {
+      var groups = scope.matches && scope.matches('[data-lines]') ? [scope] : Array.prototype.slice.call(scope.querySelectorAll('[data-lines]'));
+      groups.forEach(function (g) {
+        var tops = [];
+        g.querySelectorAll('.wm').forEach(function (w) {
+          var t = Math.round(w.getBoundingClientRect().top);
+          var idx = -1;
+          for (var k = 0; k < tops.length; k++) if (Math.abs(tops[k] - t) < 6) { idx = k; break; }
+          if (idx < 0) { tops.push(t); idx = tops.length - 1; }
+          w.firstChild.style.transitionDelay = (base + idx * 110) + 'ms';
+        });
+      });
+    }
+
+    // nameplate: fit to the cover width
+    var plate = document.querySelector('.nameplate');
+    function fit() {
+      if (!plate || !np) return;
+      plate.style.fontSize = '100px';
+      var w = np.getBoundingClientRect().width;
+      var avail = plate.clientWidth;
+      var size = Math.floor(100 * avail / w * 0.995);
+      var maxH = window.innerWidth > 900 ? window.innerHeight * 0.42 : 9999;
+      size = Math.min(size, Math.floor(maxH / 0.8));
+      plate.style.fontSize = size + 'px';
+      document.querySelector('.cover').style.setProperty('--np-h', (size * 0.8) + 'px');
+    }
+
+    root.classList.add('js');
+    fit();
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        stagger(e.target, 0);
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+
+    var cover = document.querySelector('.cover');
+    document.querySelectorAll('[data-reveal]').forEach(function (el) { if (el !== cover) io.observe(el); });
+
+    // cover plays once on load: nameplate letters, then portrait wipe, then the headline
+    function playCover() {
+      if (!cover || cover.classList.contains('in')) return;
+      fit();
+      cover.querySelectorAll('.nameplate .wi').forEach(function (w, i) { w.style.transitionDelay = (80 + i * 70) + 'ms'; });
+      stagger(cover, 520);
+      cover.classList.add('in');
+    }
+    var started = false;
+    function go() { if (started) return; started = true; requestAnimationFrame(playCover); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    setTimeout(go, 900);
+
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  } catch (err) {
+    root.classList.remove('js');
+  }
+})();
+</script>
+</body>
+</html>

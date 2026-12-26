@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabiat Sadiq</title>
+<meta name="description" content="I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn&#x27;t.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Rabiat Sadiq">
+<meta property="og:description" content="I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn&#x27;t.">
+<meta property="og:image" content="https://www.rabiatsadiq.com/assets/img/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --bg:#0f0d0c; --tx:#efe8dd; --tx2:#c4b8a8; --tx3:#a29686;
+  --card:#ece5d8; --ink:#1c1814; --ink2:#463c33; --ink3:#5c5045;
+  --warm:#f4cf96; --focus:#ffd27a;
+  --serif:'Instrument Serif','Iowan Old Style',Georgia,serif;
+  --sans:'IBM Plex Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;font:400 17px/1.6 var(--sans);color:var(--tx);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,figure{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--tx);color:var(--bg);padding:10px 14px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.when,.pl-no,.pl-tags,.hall{font-family:var(--mono);font-variant-numeric:slashed-zero}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:20px;padding:14px clamp(16px,3vw,32px);background:rgba(15,13,12,.92);border-bottom:1px solid rgba(239,232,221,.08)}
+.mark{font:400 24px/1 var(--serif);text-decoration:none;white-space:nowrap}
+.top nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{font:500 14px/1 var(--sans);text-decoration:none;padding:9px 10px;color:var(--tx2);white-space:nowrap;border-radius:4px}
+.top nav a:hover,.top nav a[aria-current="true"]{color:var(--tx)}
+.top nav a[aria-current="true"]{box-shadow:inset 0 -1px 0 var(--warm)}
+.prog{display:none}
+
+/* ---------- flat gallery (default, reduced motion, small screens) ---------- */
+.stage{position:relative}
+.corr,.fx,.plan{display:none}
+.scene{max-width:760px;margin:0 auto;padding:48px 20px 40px;display:flex;flex-direction:column;gap:72px}
+.hero{padding-top:12px}
+.eyebrow{font-size:17px;color:var(--tx2);margin-bottom:14px}
+h1{font:400 clamp(50px,9vw,96px)/.95 var(--serif);letter-spacing:-.015em;margin-bottom:22px}
+h1 .h1a{display:block}
+h1 .h1b{display:block;font-style:italic;color:var(--warm)}
+.lead{font-size:clamp(18px,2.2vw,21px);line-height:1.55;max-width:34em;color:var(--tx);text-wrap:pretty;margin-bottom:26px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;border:1px solid rgba(239,232,221,.35);border-radius:2px;font:500 15px/1 var(--sans);letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{border-color:var(--tx);background:rgba(239,232,221,.06)}
+.btn.pri{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.btn.pri:hover{background:var(--warm);border-color:var(--warm)}
+.walk{display:none}
+
+.hall{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3);margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.hall::before{content:'';width:28px;height:1px;background:currentColor}
+.card-h{font:400 clamp(52px,8vw,88px)/1 var(--serif);letter-spacing:-.01em}
+.card-sub{margin-top:12px;font-size:17px;color:var(--tx2)}
+.card-sub.serif{font:italic 400 26px/1.3 var(--serif);color:var(--tx)}
+.track{border-top:1px solid rgba(239,232,221,.16);padding-top:22px}
+.track-h{font:italic 400 clamp(36px,5vw,52px)/1.05 var(--serif);margin-bottom:10px}
+.track-b{color:var(--tx2);max-width:32em;margin-bottom:12px}
+.track-a{font-size:15px;text-underline-offset:4px;white-space:nowrap}
+
+.ex{display:flex;flex-direction:column;gap:18px;position:relative}
+.ex::before{content:'';position:absolute;left:0;right:0;top:-140px;height:620px;background:radial-gradient(closest-side,rgba(244,207,150,0.140) 0.0%, rgba(244,207,150,0.130) 16.7%, rgba(244,207,150,0.104) 33.3%, rgba(244,207,150,0.070) 50.0%, rgba(244,207,150,0.036) 66.7%, rgba(244,207,150,0.010) 83.3%, rgba(244,207,150,0.000) 100.0%);pointer-events:none}
+.frame{position:relative;display:block;width:100%;padding:clamp(14px,3vw,26px);background:#ede6da;border:clamp(8px,1.6vw,13px) solid #1b1612;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 2px 6px rgba(60,40,20,.25),0 30px 60px -24px rgba(0,0,0,.7),0 0 0 1px rgba(255,235,205,.06)}
+.frame img{width:100%;height:auto;aspect-ratio:var(--fw)/var(--fh);object-fit:cover;box-shadow:0 0 0 1px rgba(40,28,18,.22)}
+.frame.contain{background:#e9e2d6}
+.frame.contain img{object-fit:contain;background:#5cbccc}
+.portrait .frame{max-width:340px}
+.placard{background:var(--card);color:var(--ink);padding:20px 22px 22px;max-width:520px;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
+.pl-no{font-size:12.5px;letter-spacing:.06em;color:var(--ink3);text-transform:uppercase;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.pl-title{font:400 30px/1.08 var(--serif);margin-bottom:10px;letter-spacing:-.005em}
+.placard .pl-d{font-size:16px;line-height:1.55;color:var(--ink);text-wrap:pretty}
+.placard .pl-d+.pl-d{margin-top:10px}
+.pl-tags{margin-top:12px;font-size:12.5px;letter-spacing:.04em;color:var(--ink3);text-transform:uppercase}
+.pl-links{margin-top:14px;padding-top:12px;border-top:1px solid rgba(28,24,20,.16);display:flex;flex-wrap:wrap;gap:6px 18px}
+.pl-links a{font:600 15px/1.6 var(--sans);text-underline-offset:4px;white-space:nowrap}
+.placard :focus-visible{outline-color:#1747c4}
+
+.plaque{border-left:1px solid rgba(244,207,150,.45);padding:4px 0 4px 24px;display:flex;flex-direction:column;gap:26px}
+.plq-h{font:italic 400 34px/1 var(--serif);color:var(--warm)}
+.role h3,.essay h3{font:400 28px/1.15 var(--serif);margin:4px 0 8px}
+.role h3 a,.essay h3 a{text-underline-offset:5px;text-decoration-thickness:1px}
+.aw .role h3{font-size:24px}
+.when{font-size:13px;color:var(--tx3);letter-spacing:.02em}
+.plaque .pl-d{font-size:16px;line-height:1.6;color:var(--tx2);max-width:36em;text-wrap:pretty}
+.aside{font:italic 400 21px/1.4 var(--serif);color:var(--tx);padding-top:18px;border-top:1px solid rgba(239,232,221,.14)}
+.endwall{padding:56px 24px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#2c231d,#151210 70%);border:1px solid rgba(239,232,221,.08)}
+.end-in .hall{justify-content:center}
+.end-in .hall::after{content:'';width:28px;height:1px;background:currentColor}
+.end-l{font:400 clamp(24px,3.4vw,34px)/1.3 var(--serif);max-width:22em;margin:18px auto 28px;text-wrap:balance}
+.end-in .cta{justify-content:center}
+
+footer{border-top:1px solid rgba(239,232,221,.1);padding:28px clamp(16px,3vw,32px) 40px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;color:var(--tx2);font-size:15px}
+footer .tag{font:italic 400 21px/1.3 var(--serif);color:var(--tx);margin-right:auto}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer a{text-underline-offset:4px}
+
+@media (min-width:900px){
+  html:not(.deep) .scene{max-width:1160px;padding-left:32px;padding-right:32px}
+  html:not(.deep) .scene{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:56px}
+  html:not(.deep) .scene>*{grid-column:1 / -1}
+  html:not(.deep) .scene>.hero{grid-column:1;align-self:center}
+  html:not(.deep) .scene>.portrait{grid-column:2;flex-direction:column;align-items:flex-start}
+  html:not(.deep) .scene>.portrait .frame{flex:none;max-width:320px}
+  html:not(.deep) .scene>.portrait .placard{flex:none;width:100%;max-width:360px}
+  html:not(.deep) .card,html:not(.deep) .track{max-width:760px}
+  html:not(.deep) .ex{flex-direction:row;align-items:flex-end;gap:36px}
+  html:not(.deep) .ex.R{flex-direction:row-reverse}
+  html:not(.deep) .ex .frame{flex:0 1 64%}
+  html:not(.deep) .ex .placard{flex:1 1 0;min-width:0}
+  html:not(.deep) .plaque{max-width:780px}
+  html:not(.deep) .plaque.R{align-self:flex-end}
+}
+@media (max-width:700px){ .top{position:relative} }
+@media (max-width:520px){
+  .top nav a[href$=".pdf"]{display:none}
+  .scene{gap:56px;padding-top:32px}
+  .top{flex-wrap:wrap;row-gap:4px}
+  .top nav{margin-left:-10px;justify-content:flex-start;width:100%}
+  .placard{padding:18px 18px 20px}
+  .pl-title{font-size:27px}
+}
+
+/* ---------- deep corridor ---------- */
+html.deep body{overflow-x:clip}
+html.deep .top{position:fixed;left:0;right:0;background:linear-gradient(180deg,rgba(10,9,8,.85),rgba(10,9,8,0));border-bottom:0}
+html.deep .prog{display:block;position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(239,232,221,.08)}
+html.deep .prog i{display:block;height:100%;background:var(--warm);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+html.deep .track-wrap{height:var(--len)}
+html.deep .stage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:var(--P);perspective-origin:50% 50%}
+html.deep .corr,html.deep .fx{display:block}
+.corr>*{position:absolute;inset:0}
+.c-l{clip-path:polygon(0 0,46.2% 46.2%,46.2% 53.8%,0 100%);background:linear-gradient(90deg,rgb(9,8,7) 0.0%, rgb(10,9,8) 7.5%, rgb(12,10,9) 15.0%, rgb(14,12,11) 22.5%, rgb(17,15,13) 30.0%, rgb(19,16,14) 37.5%, rgb(20,17,15) 45.0%, rgb(21,18,16) 54.2%, rgb(23,20,17) 63.3%, rgb(26,22,19) 72.5%, rgb(30,24,21) 81.7%, rgb(32,26,22) 90.8%, rgb(33,27,23) 100.0%)}
+.c-r{clip-path:polygon(100% 0,53.8% 46.2%,53.8% 53.8%,100% 100%);background:linear-gradient(90deg,rgb(33,27,23) 0.0%, rgb(32,26,22) 9.2%, rgb(30,24,21) 18.3%, rgb(26,22,19) 27.5%, rgb(23,20,17) 36.7%, rgb(21,18,16) 45.8%, rgb(20,17,15) 55.0%, rgb(19,16,14) 62.5%, rgb(17,15,13) 70.0%, rgb(14,12,11) 77.5%, rgb(12,10,9) 85.0%, rgb(10,9,8) 92.5%, rgb(9,8,7) 100.0%)}
+.c-f{clip-path:polygon(0 100%,46.2% 53.8%,53.8% 53.8%,100% 100%);background:linear-gradient(0deg,rgb(29,24,20) 0.0%, rgb(28,23,19) 10.0%, rgb(26,21,18) 20.0%, rgb(22,19,16) 30.0%, rgb(19,17,14) 40.0%, rgb(17,15,13) 50.0%, rgb(16,14,12) 60.0%, rgb(16,14,12) 66.7%, rgb(14,13,11) 73.3%, rgb(13,12,10) 80.0%, rgb(12,10,9) 86.7%, rgb(10,9,8) 93.3%, rgb(10,9,8) 100.0%)}
+.c-c{clip-path:polygon(0 0,46.2% 46.2%,53.8% 46.2%,100% 0);background:linear-gradient(180deg,rgb(20,17,16) 0.0%, rgb(19,16,15) 10.0%, rgb(17,15,14) 20.0%, rgb(15,13,12) 30.0%, rgb(13,11,10) 40.0%, rgb(11,10,9) 50.0%, rgb(10,9,8) 60.0%, rgb(10,9,8) 66.7%, rgb(9,8,7) 73.3%, rgb(8,7,6) 80.0%, rgb(7,6,6) 86.7%, rgb(6,5,5) 93.3%, rgb(6,5,5) 100.0%)}
+.c-sheen{clip-path:polygon(0 100%,46.2% 53.8%,53.8% 53.8%,100% 100%);background:radial-gradient(ellipse 22% 60% at 50% 60%,rgba(255,220,170,.07),rgba(255,220,170,0))}
+.c-rail{clip-path:polygon(29% 0,47.6% 46.2%,47.7% 46.2%,29.6% 0,70.4% 0,52.3% 46.2%,52.4% 46.2%,71% 0);background:rgba(244,207,150,.18)}
+.c-end{left:46.2%!important;top:46.2%!important;right:auto!important;bottom:auto!important;width:7.6%;height:7.6%;background:radial-gradient(ellipse at 50% 40%,rgb(90,70,54) 0.0%, rgb(85,66,51) 11.0%, rgb(73,57,44) 22.0%, rgb(59,46,37) 33.0%, rgb(47,37,30) 44.0%, rgb(42,33,27) 55.0%, rgb(40,32,26) 64.0%, rgb(36,29,24) 73.0%, rgb(32,25,21) 82.0%, rgb(28,22,19) 91.0%, rgb(26,21,18) 100.0%)}
+.c-fog{background:radial-gradient(ellipse 22% 24% at 50% 50%,rgba(59,47,37,0.900) 0.0%, rgba(59,47,37,0.833) 16.7%, rgba(59,47,37,0.667) 33.3%, rgba(59,47,37,0.450) 50.0%, rgba(59,47,37,0.233) 66.7%, rgba(59,47,37,0.067) 83.3%, rgba(59,47,37,0.000) 100.0%)}
+.c-vig{background:radial-gradient(ellipse 75% 75% at 50% 50%,rgba(7,6,5,0.000) 0.0%, rgba(7,6,5,0.058) 16.7%, rgba(7,6,5,0.202) 33.3%, rgba(7,6,5,0.390) 50.0%, rgba(7,6,5,0.578) 66.7%, rgba(7,6,5,0.722) 83.3%, rgba(7,6,5,0.780) 100.0%);z-index:3}
+html.deep .scene{position:absolute;left:50%;top:50%;width:0;height:0;max-width:none;margin:0;padding:0;display:block;transform-style:preserve-3d}
+html.deep .fx{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.fx i{position:absolute;left:0;top:0;display:block;pointer-events:none}
+.fx .rib{width:2px;background:linear-gradient(180deg,rgba(239,226,205,0),rgba(239,226,205,.09) 30%,rgba(239,226,205,.09) 70%,rgba(239,226,205,0))}
+.fx .seam{height:2px;background:rgba(239,226,205,.05)}
+.fx .pool{width:760px;height:560px;margin:-280px 0 0 -380px;background:radial-gradient(closest-side,rgba(255,213,154,0.420) 0.0%, rgba(255,213,154,0.389) 16.7%, rgba(255,213,154,0.311) 33.3%, rgba(255,213,154,0.210) 50.0%, rgba(255,213,154,0.109) 66.7%, rgba(255,213,154,0.031) 83.3%, rgba(255,213,154,0.000) 100.0%);opacity:.12;transition:opacity 1s var(--ease)}
+.fx .pool.on{opacity:1}
+html.deep .item{position:absolute;left:0;top:0;backface-visibility:hidden}
+html.deep .hero{width:660px;padding:0}
+html.deep .hero .lead{font-size:22px}
+html.deep .hero .eyebrow{font-size:19px}
+html.deep h1{font-size:92px;margin-bottom:26px}
+html.deep .walk{display:flex;align-items:center;gap:14px;margin-top:40px;font:500 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tx3)}
+html.deep .walk i{width:56px;height:1px;background:linear-gradient(90deg,rgba(244,207,150,0),var(--warm));transform-origin:0 50%;animation:walk 2.4s var(--ease) infinite}
+@keyframes walk{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+html.deep .card{text-align:center}
+html.deep .card .hall{justify-content:center}
+html.deep .card .hall::after{content:'';width:28px;height:1px;background:currentColor}
+html.deep .card-h{font-size:150px}
+html.deep .card-sub{font-size:20px}
+html.deep .card-sub.serif{font-size:34px}
+html.deep .track{text-align:center;border:0}
+html.deep .track-h{font-size:76px}
+html.deep .track-b{font-size:20px;margin:0 auto 14px}
+html.deep .track-a{font-size:17px}
+html.deep .ex{width:600px;gap:20px}
+html.deep .ex.L{align-items:flex-start}
+html.deep .ex.R{align-items:flex-end}
+html.deep .ex::before{left:0;right:auto;top:-300px;width:var(--fwp,520px);height:300px;
+  background:linear-gradient(180deg,rgba(255,217,160,0.300) 0.0%, rgba(255,217,160,0.283) 16.7%, rgba(255,217,160,0.240) 33.3%, rgba(255,217,160,0.185) 50.0%, rgba(255,217,160,0.130) 66.7%, rgba(255,217,160,0.087) 83.3%, rgba(255,217,160,0.070) 100.0%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);opacity:0;transition:opacity 1.1s var(--ease)}
+html.deep .ex.R::before{left:auto;right:0}
+html.deep .ex.lit::before{opacity:1}
+html.deep .frame{width:calc(var(--fw) + 72px);padding:24px;border-width:12px;flex:none}
+html.deep .frame img{width:var(--fw);height:var(--fh)}
+html.deep .frame::before{content:'';position:absolute;inset:-70px;z-index:-1;background:radial-gradient(closest-side,rgba(246,207,149,0.220) 0.0%, rgba(246,207,149,0.204) 16.7%, rgba(246,207,149,0.163) 33.3%, rgba(246,207,149,0.110) 50.0%, rgba(246,207,149,0.057) 66.7%, rgba(246,207,149,0.016) 83.3%, rgba(246,207,149,0.000) 100.0%);opacity:0;transition:opacity 1.1s var(--ease)}
+html.deep .frame::after{content:'';position:absolute;inset:0;background:#0b0908;opacity:.5;transition:opacity 1.1s var(--ease);pointer-events:none}
+html.deep .lit .frame::before{opacity:1}
+html.deep .lit .frame::after{opacity:0}
+html.deep .placard{width:400px;padding:22px 24px 22px;position:relative}
+html.deep .ex.L .placard{margin-left:150px}
+html.deep .ex.R .placard{margin-right:150px}
+html.deep .placard::after{content:'';position:absolute;inset:0;background:#0b0908;opacity:.42;transition:opacity 1.1s var(--ease);pointer-events:none}
+html.deep .lit .placard::after,html.deep .plaque.lit::after{opacity:0}
+html.deep .pl-title{font-size:34px}
+html.deep .placard .pl-d{font-size:17.5px}
+html.deep .plaque{width:580px;background:linear-gradient(90deg,rgba(23,19,16,.92),rgba(23,19,16,.6));padding:28px 32px 30px 34px}
+html.deep .plaque.wide{width:620px}
+html.deep .plaque::after{content:'';position:absolute;inset:0;background:#0b0908;opacity:.45;transition:opacity 1.1s var(--ease);pointer-events:none}
+html.deep .plaque .pl-d{font-size:19px}
+html.deep .plaque .when{font-size:14.5px}
+html.deep .role h3,html.deep .essay h3{font-size:36px}
+html.deep .aw .role h3{font-size:30px}
+html.deep .plq-h{font-size:40px}
+html.deep .aside{font-size:24px}
+html.deep .card,html.deep .track{padding:90px 120px;background:radial-gradient(closest-side,rgba(12,10,9,0.880) 0.0%, rgba(12,10,9,0.846) 14.0%, rgba(12,10,9,0.764) 28.0%, rgba(12,10,9,0.666) 42.0%, rgba(12,10,9,0.584) 56.0%, rgba(12,10,9,0.550) 70.0%, rgba(12,10,9,0.493) 76.0%, rgba(12,10,9,0.356) 82.0%, rgba(12,10,9,0.194) 88.0%, rgba(12,10,9,0.057) 94.0%, rgba(12,10,9,0.000) 100.0%)}
+html.deep .card{width:1100px}
+html.deep .track{width:860px}
+html.deep .endwall{display:grid;place-items:center;border:0;padding:0;background:radial-gradient(ellipse 60% 70% at 50% 42%,#3a2e25,#211a16 60%,#16120f)}
+html.deep .end-in{max-width:860px}
+html.deep .end-in .card-h{font-size:150px}
+html.deep .end-l{font-size:40px}
+html.deep .plan{display:block;position:fixed;right:22px;top:50%;z-index:30;height:220px;margin-top:-110px;width:1px;background:rgba(239,232,221,.16)}
+html.deep .plan i{position:absolute;left:-3px;top:0;width:7px;height:7px;border-radius:50%;background:var(--warm);transform:translateY(calc(var(--p,0) * 213px))}
+html.deep .plan b{position:absolute;left:-2px;width:5px;height:1px;background:rgba(239,232,221,.4)}
+html.deep footer{position:relative;z-index:2;background:var(--bg)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#h1">Skip to introduction</a>
+<header class="top">
+  <a class="mark" href="../index.html">Rabiat Sadiq</a>
+  <nav aria-label="Corridor"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#contact">Contact</a><a href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a></nav>
+  <div class="prog" aria-hidden="true"><i></i></div>
+</header>
+<main id="main" class="track-wrap">
+  <div class="stage">
+    <div class="corr" aria-hidden="true"><div class="c-c"></div><div class="c-f"></div><div class="c-l"></div><div class="c-r"></div><div class="c-sheen"></div><div class="c-rail"></div><div class="c-end"></div><div class="c-fog"></div><div class="c-vig"></div></div>
+    <div class="scene">
+      <div class="fx" aria-hidden="true"></div>
+      <section class="item hero" data-kind="hero" aria-labelledby="h1">
+      <p class="eyebrow">Hey there! 👋🏾</p>
+      <h1 id="h1"><span class="h1a">I&#x27;m Rabiat.</span> <span class="h1b">Professional mad scientist.</span></h1>
+      <p class="lead">I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn&#x27;t.</p>
+      <p class="cta"><a class="btn pri" href="../projects.html">Explore Projects</a><a class="btn" href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a></p>
+      <p class="walk" aria-hidden="true"><i></i>Scroll to walk the corridor</p>
+    </section><figure class="item ex L portrait" data-kind="ex">
+      <div class="frame" tabindex="0" role="img" aria-label="Illustrated synthwave-style portrait of Rabiat smiling, sunglasses pushed up on her head, in front of a striped setting sun" style="--fw:300px;--fh:450px"><img src="../assets/img/me%20portrait%20retro.png" alt="" width="1024" height="1536"></div>
+      <figcaption class="placard">
+        <p class="pl-no">No. 00</p>
+        <p class="pl-title">Rabiat Sadiq</p>
+        <p class="pl-d"><strong>Carnegie Mellon University</strong><br>Master of Human-Computer Interaction<br>Graduated Aug 2026</p>
+        <p class="pl-d"><strong>University of Texas, San Antonio</strong><br>B.S. Computer Engineering<br>Minor in Computer Science</p>
+      </figcaption>
+    </figure><section class="item card" data-kind="card" id="work" aria-labelledby="work-h">
+      <p class="hall"><span>Hall I</span></p>
+      <h2 id="work-h" class="card-h">Selected work</h2>
+      <p class="card-sub">XR &amp; Spatial · Applied AI · Design &amp; Research · Products &amp; Hardware</p>
+    </section><div class="item track" data-kind="track">
+      <h3 class="track-h">XR &amp; Spatial</h3>
+      <p class="track-b">Vision Pro, Quest and Unity: haptics, eye tracking and perception research.</p>
+      <a class="track-a" href="../projects.html#xr">All 10 XR &amp; Spatial projects →</a>
+    </div><article class="item ex L" data-kind="ex" aria-labelledby="ex-1">
+      <a class="frame" href="../case-studies/visionpro-wrist-haptics.html" style="--fw:440px;--fh:285px" aria-label="VisionPro Wrist Spatial Feedback: Case Study"><img src="../assets/img/projects/visionpro/hero-pinch.jpg" alt="Hand mid-pinch in a headset passthrough view of a living room, an Apple Watch on the wrist" loading="lazy" width="440" height="285"></a>
+      <div class="placard">
+        <p class="pl-no">No. 01 <span>XR &amp; Spatial</span></p>
+        <h4 class="pl-title" id="ex-1">VisionPro Wrist Spatial Feedback</h4>
+        <p class="pl-d">Spatial interfaces tell you what happened by showing you, which fails the moment you look away. Vision Pro sends semantic interaction events, an iPhone relays them, and the Apple Watch decides how each one should feel.</p>
+        <p class="pl-tags">XR · HCI · UX</p>
+        <p class="pl-links"><a href="../case-studies/visionpro-wrist-haptics.html">Case Study ↗</a><a href="https://github.com/RabiatS/VisionProWristSpatialFeedback" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article><article class="item ex R" data-kind="ex" aria-labelledby="ex-2">
+      <a class="frame" href="../case-studies/case-study-pain-xr.html" style="--fw:440px;--fh:232px" aria-label="XR Pain Perception: Case Study"><img src="../assets/img/projects/xr-pain/laser-peak.jpg" alt="A virtual forearm in a headset with a red laser cue landing on a glowing point" loading="lazy" width="440" height="232"></a>
+      <div class="placard">
+        <p class="pl-no">No. 02 <span>XR &amp; Spatial</span></p>
+        <h4 class="pl-title" id="ex-2">XR Pain Perception</h4>
+        <p class="pl-d">The XR side of a CMU lab pain study: a body-tracked virtual arm, visual and sound cues timed to a medical thermode, and pain ratings inside the headset.</p>
+        <p class="pl-tags">XR · Research · HCI</p>
+        <p class="pl-links"><a href="../case-studies/case-study-pain-xr.html">Case Study ↗</a></p>
+      </div>
+    </article><article class="item ex L" data-kind="ex" aria-labelledby="ex-3">
+      <a class="frame contain" href="../case-studies/case-study.html" style="--fw:340px;--fh:340px" aria-label="Magic Mitts: Case Study"><img src="../assets/img/mm.png" alt="Four photos of a black haptic glove grasping a red apple against a teal background" loading="lazy" width="340" height="340"></a>
+      <div class="placard">
+        <p class="pl-no">No. 03 <span>XR &amp; Spatial</span></p>
+        <h4 class="pl-title" id="ex-3">Magic Mitts</h4>
+        <p class="pl-d">1st Place UTSA Tech Symposium • Affordable haptic VR glove with electromagnetic braking. 18% latency reduction, 24% comfort improvement.</p>
+        <p class="pl-tags">XR · Hardware · Unity</p>
+        <p class="pl-links"><a href="../case-studies/case-study.html">Case Study ↗</a><a href="https://github.com/RabiatS/MagicMitts---Smart-VR-Gloves" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article><article class="item ex R" data-kind="ex" aria-labelledby="ex-4">
+      <a class="frame" href="https://github.com/RabiatS/GazeFlow" target="_blank" rel="noopener" style="--fw:440px;--fh:240px" aria-label="GazeFlow – Mosaic of Attention: GitHub"><img src="../assets/img/projects/gazeflow%20image.png" alt="A VR headset casting a beam of light onto a mosaic of glowing tiles" loading="lazy" width="440" height="240"></a>
+      <div class="placard">
+        <p class="pl-no">No. 04 <span>XR &amp; Spatial</span></p>
+        <h4 class="pl-title" id="ex-4">GazeFlow – Mosaic of Attention</h4>
+        <p class="pl-d">Tartan Hacks 2025: an XR eye-tracking experience that turns scattered glances into a living mosaic of light.</p>
+        <p class="pl-tags">XR · VR · Research</p>
+        <p class="pl-links"><a href="https://github.com/RabiatS/GazeFlow" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article><div class="item track" data-kind="track">
+      <h3 class="track-h">Applied AI</h3>
+      <p class="track-b">Models that run where they are used: on an iPhone, in a video pipeline, on health data.</p>
+      <a class="track-a" href="../projects.html#ai">All 8 Applied AI projects →</a>
+    </div><article class="item ex L" data-kind="ex" aria-labelledby="ex-5">
+      <a class="frame" href="../case-studies/ai-music-identifier.html" style="--fw:440px;--fh:248px" aria-label="AI Music Identifier: Case Study"><img src="../assets/img/projects/ai-music-identifier/hero.jpg" alt="Three overlapping distribution curves on a dark background with a dashed threshold line" loading="lazy" width="440" height="248"></a>
+      <div class="placard">
+        <p class="pl-no">No. 05 <span>Applied AI</span></p>
+        <h4 class="pl-title" id="ex-5">AI Music Identifier</h4>
+        <p class="pl-d">Is this song made by a person? A classifier for AI-generated music from ten seconds of audio, running in Core ML on an iPhone with no network. Test AUC 0.984, and 80% recall on a generator it never saw in training.</p>
+        <p class="pl-tags">ML · Audio · iOS</p>
+        <p class="pl-links"><a href="../case-studies/ai-music-identifier.html">Case Study ↗</a></p>
+      </div>
+    </article><article class="item ex R" data-kind="ex" aria-labelledby="ex-6">
+      <a class="frame" href="../case-studies/case-study-ps.html" style="--fw:440px;--fh:293px" aria-label="Gameplay Video Score Extraction Pipeline: Case Study"><img src="../assets/img/ps.PNG" alt="Ink-wash landscape with cherry blossoms framing the PlayStation button shapes and logo" loading="lazy" width="440" height="293"></a>
+      <div class="placard">
+        <p class="pl-no">No. 06 <span>Applied AI</span></p>
+        <h4 class="pl-title" id="ex-6">Gameplay Video Score Extraction Pipeline</h4>
+        <p class="pl-d">Applied ML internship at PlayStation: a pipeline that pulls on-screen scores out of long gameplay streams and aligns them to timestamps.</p>
+        <p class="pl-tags">ML · Data · Streaming</p>
+        <p class="pl-links"><a href="../case-studies/case-study-ps.html">Case Study ↗</a></p>
+      </div>
+    </article><article class="item ex L" data-kind="ex" aria-labelledby="ex-7">
+      <a class="frame" href="../case-studies/case-study-assuage.html" style="--fw:440px;--fh:232px" aria-label="Assuage · Health ML: Case Study"><img src="../assets/img/projects/assuage-logo.png" alt="An iridescent Apple logo glowing on black" loading="lazy" width="440" height="232"></a>
+      <div class="placard">
+        <p class="pl-no">No. 07 <span>Applied AI</span></p>
+        <h4 class="pl-title" id="ex-7">Assuage · Health ML</h4>
+        <p class="pl-d">Distress prediction from HealthKit biometrics using logistic regression. 82% test accuracy with CoreML on-device inference.</p>
+        <p class="pl-tags">ML · iOS · Health</p>
+        <p class="pl-links"><a href="../case-studies/case-study-assuage.html">Case Study ↗</a><a href="https://github.com/RabiatS/final-project-aimleaders" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article><article class="item ex R" data-kind="ex" aria-labelledby="ex-8">
+      <a class="frame" href="https://github.com/RabiatS/Eye_tracking_auto_Scroll_navigation" target="_blank" rel="noopener" style="--fw:440px;--fh:248px" aria-label="EyeSwipe: GitHub"><img src="../assets/img/projects/eyeswipe/hero.jpg" alt="A phone outline on black with a gaze trail ending in a circular target on screen" loading="lazy" width="440" height="248"></a>
+      <div class="placard">
+        <p class="pl-no">No. 08 <span>Applied AI</span></p>
+        <h4 class="pl-title" id="ex-8">EyeSwipe</h4>
+        <p class="pl-d">On-device gaze navigation for short-form video: a short gaze hold on a screen region triggers the next action, hands free.</p>
+        <p class="pl-tags">CV · HCI · Software</p>
+        <p class="pl-links"><a href="https://github.com/RabiatS/Eye_tracking_auto_Scroll_navigation" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article><div class="item track" data-kind="track">
+      <h3 class="track-h">Design &amp; Research</h3>
+      <p class="track-b">Research and interaction design, from the Amazon Music capstone to CMU studies on AI and trust.</p>
+      <a class="track-a" href="../projects.html#design">All 7 Design &amp; Research projects →</a>
+    </div><article class="item ex L" data-kind="ex" aria-labelledby="ex-9">
+      <a class="frame" href="../case-studies/case-study-amazon-music.html" style="--fw:440px;--fh:248px" aria-label="Amazon Music Adaptive UI: Case Study"><img src="../assets/img/projects/amazon-music-superfan.jpg" alt="A phone showing a music app beside the words All new Superfan Card" loading="lazy" width="440" height="248"></a>
+      <div class="placard">
+        <p class="pl-no">No. 09 <span>Design &amp; Research</span></p>
+        <h4 class="pl-title" id="ex-9">Amazon Music Adaptive UI</h4>
+        <p class="pl-d">CMU MHCI capstone with Amazon Music: Adaptive UI that recognizes listening loyalty across three fan tiers, without asking fans to broadcast.</p>
+        <p class="pl-tags">HCI · UX · Research</p>
+        <p class="pl-links"><a href="../case-studies/case-study-amazon-music.html">Case Study ↗</a><a href="../files/amazon-music/amazon-music-case-study.pdf">PDF ↗</a></p>
+      </div>
+    </article><article class="item ex R" data-kind="ex" aria-labelledby="ex-10">
+      <a class="frame" href="../case-studies/watch-swipe-surface.html" style="--fw:436px;--fh:340px" aria-label="watchOS Swipe Surface: Case Study"><img src="../assets/img/projects/watch-swipe-surface/hero.jpg" alt="An Apple Watch screen reading Tangerine, 1 of 8, with a left arrow, beside an iPhone screen" loading="lazy" width="436" height="340"></a>
+      <div class="placard">
+        <p class="pl-no">No. 10 <span>Design &amp; Research</span></p>
+        <h4 class="pl-title" id="ex-10">watchOS Swipe Surface</h4>
+        <p class="pl-d">The Apple Watch as a palm-sized touch surface, with a haptic engine and a radio link to every other Apple device you carry.</p>
+        <p class="pl-tags">HCI · UX · Software</p>
+        <p class="pl-links"><a href="../case-studies/watch-swipe-surface.html">Case Study ↗</a><a href="https://github.com/RabiatS/watchos-swipe-surface" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article><article class="item ex L" data-kind="ex" aria-labelledby="ex-11">
+      <a class="frame" href="../case-studies/case-study-spotify.html" style="--fw:440px;--fh:247px" aria-label="Spotify vs AI Research Study: Case Study"><img src="../assets/img/projects/spotify-vs-ai-research.png" alt="Research report cover: a listener in red headphones beside the words Spotify vs. AI" loading="lazy" width="440" height="247"></a>
+      <div class="placard">
+        <p class="pl-no">No. 11 <span>Design &amp; Research</span></p>
+        <h4 class="pl-title" id="ex-11">Spotify vs AI Research Study</h4>
+        <p class="pl-d">How Spotify listeners perceive AI-generated music, and how clearer labels and controls could build trust.</p>
+        <p class="pl-tags">HCI · Research · UX</p>
+        <p class="pl-links"><a href="../case-studies/case-study-spotify.html">Case Study ↗</a><a href="https://spotify-vs-ai-research-study.vercel.app/" target="_blank" rel="noopener">Launch ↗</a><a href="https://github.com/RabiatS/spotify-vs-ai-research-study" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article><article class="item ex R" data-kind="ex" aria-labelledby="ex-12">
+      <a class="frame" href="../case-studies/ethics-of-meta.html" style="--fw:440px;--fh:275px" aria-label="The Ethics of Meta: Everyday AI Auditing: Case Study"><img src="../assets/img/projects/ethics-of-meta/card.jpg" alt="Heatmap of race bias harmfulness ratings by gender and racial background" loading="lazy" width="440" height="275"></a>
+      <div class="placard">
+        <p class="pl-no">No. 12 <span>Design &amp; Research</span></p>
+        <h4 class="pl-title" id="ex-12">The Ethics of Meta: Everyday AI Auditing</h4>
+        <p class="pl-d">Can everyday people spot harmful behaviour in generative AI? Research on Meta AI, plus a heuristic evaluation and 10 usability sessions on CMU&#x27;s WeAudit tool.</p>
+        <p class="pl-tags">HCI · Research · UX</p>
+        <p class="pl-links"><a href="../case-studies/ethics-of-meta.html">Case Study ↗</a></p>
+      </div>
+    </article><div class="item track" data-kind="track">
+      <h3 class="track-h">Products &amp; Hardware</h3>
+      <p class="track-b">Built end to end: a co-founded interview platform, web apps and a refreshable braille display.</p>
+      <a class="track-a" href="../projects.html#products">All 5 Products &amp; Hardware projects →</a>
+    </div><article class="item ex L" data-kind="ex" aria-labelledby="ex-13">
+      <a class="frame" href="https://github.com/RabiatS/PERSPECTIVE" target="_blank" rel="noopener" style="--fw:440px;--fh:235px" aria-label="Perspective: GitHub"><img src="../assets/img/projects/perspective.png" alt="A dark 3D terrain chart in orange and purple inside a data tool interface" loading="lazy" width="440" height="235"></a>
+      <div class="placard">
+        <p class="pl-no">No. 13 <span>Products &amp; Hardware</span></p>
+        <h4 class="pl-title" id="ex-13">Perspective</h4>
+        <p class="pl-d">Drag in any dataset (CSV, JSON, GeoJSON, or audio) and an AI agent maps it to the right 3D view. Orbit, explore, and get anomaly pins dropped directly into the scene.</p>
+        <p class="pl-tags">Web · Data · AI</p>
+        <p class="pl-links"><a href="https://github.com/RabiatS/PERSPECTIVE" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article><article class="item ex R" data-kind="ex" aria-labelledby="ex-14">
+      <a class="frame" href="https://rabiats.github.io/True-to-hue/" target="_blank" rel="noopener" style="--fw:440px;--fh:243px" aria-label="True to Hue: Launch"><img src="../assets/img/projects/truetohue.png" alt="A dark interface showing generated rows of color swatches in reds and teals" loading="lazy" width="440" height="243"></a>
+      <div class="placard">
+        <p class="pl-no">No. 14 <span>Products &amp; Hardware</span></p>
+        <h4 class="pl-title" id="ex-14">True to Hue</h4>
+        <p class="pl-d">Turns product context, color preferences and reference images into a brand color system, with live CSS variables, handoff exports and accessibility checks.</p>
+        <p class="pl-tags">Web · Software · HCI</p>
+        <p class="pl-links"><a href="https://rabiats.github.io/True-to-hue/" target="_blank" rel="noopener">Launch ↗</a><a href="https://github.com/RabiatS/True-to-hue" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article><article class="item ex L" data-kind="ex" aria-labelledby="ex-15">
+      <div class="frame" tabindex="0" role="img" aria-label="Applied STEM landing screen with its logo and a Start Session button" style="--fw:440px;--fh:307px"><img src="../assets/img/projects/appliedSTEM_img.png" alt="Applied STEM landing screen with its logo and a Start Session button" loading="lazy" width="440" height="307"></div>
+      <div class="placard">
+        <p class="pl-no">No. 15 <span>Products &amp; Hardware</span></p>
+        <h4 class="pl-title" id="ex-15">Applied STEM Platform</h4>
+        <p class="pl-d">Co-founded an AI technical interview platform where candidates design circuits on a React/TypeScript canvas backed by a FastAPI simulator.</p>
+        <p class="pl-tags">Web · ML · Product</p>
+        
+      </div>
+    </article><article class="item ex R" data-kind="ex" aria-labelledby="ex-16">
+      <a class="frame" href="https://github.com/RabiatS/text-to-physical-adaptive-braille" target="_blank" rel="noopener" style="--fw:440px;--fh:247px" aria-label="Text to Braille: GitHub"><img src="../assets/img/projects/text-to-braille/hero-text.jpg" alt="A sheet of printed text with an arrow pointing to raised braille dot cells" loading="lazy" width="440" height="247"></a>
+      <div class="placard">
+        <p class="pl-no">No. 16 <span>Products &amp; Hardware</span></p>
+        <h4 class="pl-title" id="ex-16">Text to Braille</h4>
+        <p class="pl-d">An adaptive refreshable braille display. Translation is solved; the hard part is deciding what deserves 20 to 40 cells when speech outruns touch reading.</p>
+        <p class="pl-tags">Hardware · ML · Research</p>
+        <p class="pl-links"><a href="https://github.com/RabiatS/text-to-physical-adaptive-braille" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article><section class="item card" data-kind="card" id="experience" aria-labelledby="experience-h">
+      <p class="hall"><span>Hall II</span></p>
+      <h2 id="experience-h" class="card-h">Experience</h2>
+      
+    </section><div class="item plaque L" data-kind="plaque"><div class="role"><p class="when">Jan 2026 – Jul 2026</p><h3><a href="../case-studies/case-study-amazon-music.html">Project Manager &amp; Engineer · Amazon Music Capstone</a></h3><p class="pl-d">Led Adaptive UI research and product vision for Amazon Music: recognizing long-term fan loyalty across three listening tiers without requiring public performance.</p></div><div class="role"><p class="when">Spring 2026 – Apr 2026</p><h3>AI Research Engineer · Xbox</h3><p class="pl-d">Xbox x CMU Measuring Social: Research collaboration with Xbox exploring AI-driven approaches to measure and understand social interactions in gaming environments.</p></div></div><div class="item plaque R" data-kind="plaque"><div class="role"><p class="when">Sep 2025 – Aug 2026</p><h3>Research Assistant · CMU Augmented Perception Lab</h3><p class="pl-d">Building multimodal XR prototypes to study pain perception. Unity/C# development with structured logging for future ML-driven personalization.</p></div><div class="role"><p class="when">Summer 2025</p><h3>Applied ML Intern · PlayStation (SIE)</h3><p class="pl-d">Built end-to-end pipeline for gameplay score extraction from streaming videos. Parallel cloud ingestion (Ray), FFmpeg clipping, OpenCV processing, Databricks workflows (PySpark, MLflow). 60%+ faster processing.</p></div></div><div class="item plaque L" data-kind="plaque"><div class="role"><p class="when">2024</p><h3>Co-founder / AI &amp; Full-Stack Engineer · Applied STEM</h3><p class="pl-d">Built AI-powered technical interview platform with React/TypeScript canvas and FastAPI backend. Integrated LLMs with circuit topology for adaptive technical interviewer.</p></div><div class="role"><p class="when">Aug 2023 – Dec 2024</p><h3>AI/VR Research Assistant · UTSA</h3><p class="pl-d">Research on AI-empowered VR content analysis addressing harassment and safety issues. Built Unity/C# prototypes and explored supervised learning/LLM methods for behavior classification.</p></div></div><div class="item plaque R" data-kind="plaque"><div class="role"><p class="when">Jun – Aug 2024</p><h3>Apple NACME AIML Intensive · USC</h3><p class="pl-d">8-week intensive covering EDA, feature engineering, model training/evaluation, deployment. Completed 35 projects including Health ML (Assuage), image classification, and CoreML deployment.</p></div><div class="role"><p class="when">Summer 2022</p><h3>Google Software Product Sprint</h3><p class="pl-d">Co-built Talky Talky, an audio-responsive web app supporting non-verbal children. Integrated Google Cloud Text-to-Speech APIs.</p></div></div><div class="item plaque L aw" data-kind="plaque" aria-label="Recognition"><p class="plq-h">Recognition</p><div class="role"><h3>1st Place · UTSA Tech Symposium</h3><p class="pl-d">Magic Mitts haptic VR glove project won top prize out of 89 teams. Recognized for innovation in affordable haptics and human-centered design.</p></div><div class="role"><h3>Apple NACME AIML Intensive</h3><p class="pl-d">Selected for intensive 8-week program at USC. Completed 35 projects covering ML fundamentals, deep learning, and iOS deployment.</p></div><div class="role"><h3>Scholarships</h3><p class="pl-d">Michael and Susan Dell Scholar, Horatio Alger Association Texas Scholarship, Apple Scholar Program, UTSA ECE scholarships.</p></div></div><section class="item card" data-kind="card" id="writing" aria-labelledby="writing-h">
+      <p class="hall"><span>Hall III</span></p>
+      <h2 id="writing-h" class="card-h">Writing</h2>
+      <p class="card-sub serif">Things I thought about long enough to write down</p>
+    </section><div class="item plaque wide L" data-kind="plaque"><div class="essay"><p class="when">Essay · Oct 2026 · 16 min read</p><h3><a href="../case-studies/the-point-was-to-learn.html">The Point Was to Learn</a></h3><p class="pl-d">We train AI by rewarding the finished task and hoping the learning comes along, and most of us grew up under the same deal. From a boat that never finished its race to OpenAI&#x27;s agents this summer, with the code behind the reward, and what it might look like to reward the learning instead.</p></div><div class="essay"><p class="when">Essay · Sep 2026 · 8 min read</p><h3><a href="../case-studies/watch-swipe-surface.html">Hands in Your Pockets</a></h3><p class="pl-d">Take the strap off an Apple Watch and what is left is a small bright puck with a haptic engine and a radio to every other screen you own. The day I stopped seeing it as a watch, and what Apple left on the table.</p></div></div><div class="item plaque wide R" data-kind="plaque"><div class="essay"><p class="when">Essay · Sep 2026 · 7 min read</p><h3><a href="../case-studies/lantern.html">If AI Goes Dark</a></h3><p class="pl-d">Why I built a language model that lives entirely on the phone. On power, on keeping small tasks small, on having no signal, and on the lantern that always worked when the light went out.</p></div><div class="essay"><p class="when">Case study · Sep 2026 · 9 min read</p><h3><a href="../case-studies/visionpro-wrist-haptics.html">Feeling the Interface</a></h3><p class="pl-d">Spatial interfaces tell you what happened by showing you, which fails the moment you look away. Putting the confirmation on the wrist instead, with hardware somebody is already wearing.</p></div></div><div class="item plaque wide L" data-kind="plaque"><div class="essay"><p class="when">Case study · Sep 2026 · 14 min read</p><h3><a href="../case-studies/ember.html">Ember: a week, then gone</a></h3><p class="pl-d">A private photo app for a small circle of friends. The storage problem nobody talks about, a design system built to feel like coming home, and an architecture where deletion is a technical promise rather than a setting.</p></div><div class="essay"><p class="when">Field note · Aug 2026 · 14 min read</p><h3><a href="../case-studies/ai-music-identifier.html">What the Detector Actually Learned</a></h3><p class="pl-d">An on-device detector for AI-generated music. The leaky first attempt, the rebuild, and a robustness sweep that showed filtering moves the operating point rather than destroying the signal. Assumes some ML.</p></div></div><div class="item plaque wide R" data-kind="plaque"><div class="essay"><p class="when">Essay · Aug 2026 · 10 min read</p><h3><a href="../case-studies/sillage.html">Sillage</a></h3><p class="pl-d">The perfume word for the trail you leave after you have walked past. What software would look like if a perfumer designed it: layered from small things, shaped in time, and made to fade on purpose.</p></div><div class="essay"><p class="when">Case study · Aug 2026 · 10 min read</p><h3><a href="../case-studies/case-study-amazon-music.html">Amazon Music Adaptive UI</a></h3><p class="pl-d">Eight months with Amazon Music through the CMU MHCI capstone. Listeners want social, human-feeling discovery, but many refuse to broadcast their taste. Resolving that contradiction became the design.</p></div><p class="aside">For the record, I still do not like writing. The thinking is mine. The proofreading, luckily, is something AI turned out to be good at.</p></div><section class="item endwall" data-kind="end" id="contact" aria-labelledby="contact-h">
+      <div class="end-in">
+        <p class="hall"><span>Hall IV</span></p>
+        <h2 id="contact-h" class="card-h">Contact</h2>
+        <p class="end-l">Whether you want to collaborate, learn more about my work, or just say hi. I would love to hear from you!</p>
+        <p class="cta"><a class="btn pri" href="mailto:robbiahsadiq@gmail.com">Email</a><a class="btn" href="https://github.com/RabiatS" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/rabiat-sadiq/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a></p>
+      </div>
+    </section>
+    </div>
+  </div>
+</main>
+<div class="plan" aria-hidden="true"><i></i></div>
+<footer>
+  <p class="tag">Can&#x27;t believe this is not a portfolio.</p>
+  <nav aria-label="Elsewhere"><a href="mailto:robbiahsadiq@gmail.com">Email</a><a href="https://github.com/RabiatS" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/rabiat-sadiq/" target="_blank" rel="noopener">LinkedIn</a><a href="../projects.html">All projects</a><a href="../writing.html">All writing</a></nav>
+</footer>
+<script>
+(() => {
+  const root = document.documentElement;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const wrap = document.querySelector('.track-wrap');
+  const stage = document.querySelector('.stage');
+  const scene = document.querySelector('.scene');
+  const fx = document.querySelector('.fx');
+  const plan = document.querySelector('.plan');
+  const prog = document.querySelector('.prog');
+  const els = [...scene.querySelectorAll('.item')];
+  const navLinks = [...document.querySelectorAll('.top nav a[href^="#"]')];
+
+  // distance from the camera at which each kind of thing is viewed, and the gap before it
+  const VIEW = {hero: 400, card: 430, track: 400, ex: 270, plaque: 240, end: 330};
+  const GAP  = {hero: 0,   card: 1150, track: 820, ex: 700, plaque: 680, end: 1000};
+  const P0 = 900, SCROLL_PER_UNIT = .62;
+
+  let deep = false, k = 1, W = 720, H = 450, cam = 0, target = 0, raf = 0, last = 0, items = [], pools = [], strips = [], maxCam = 0, litIdx = -1;
+
+  function build() {
+    k = Math.max(.8, Math.min(1.2, Math.min(innerWidth / 1440, innerHeight / 900)));
+    W = innerWidth / 2 / k; H = innerHeight / 2 / k;
+    stage.style.setProperty('--P', (P0 * k) + 'px');
+    fx.innerHTML = ''; pools = []; strips = [];
+    let z = 0;
+    items = [];
+    els.forEach((el, i) => {
+      const kind = el.dataset.kind;
+      z += GAP[kind];
+      const prev = items.length ? items[items.length - 1].kind : '';
+      if ((prev === 'card' || prev === 'track') && (kind === 'ex' || kind === 'plaque')) z += 380;
+      if (kind === 'hero') z = VIEW.hero;
+      if (el.classList.contains('portrait')) z = items[0].z + 70;
+      const side = el.classList.contains('L') ? -1 : el.classList.contains('R') ? 1 : 0;
+      if (kind === 'end') { el.style.width = (2 * W) + 'px'; el.style.height = (2 * H) + 'px'; }
+      const w = el.offsetWidth, h = el.offsetHeight;
+      el.style.marginLeft = (-w / 2) + 'px'; el.style.marginTop = (-h / 2) + 'px';
+      let x = 0, y = 0, ry = 0;
+      if (side) { x = side * Math.min(W * .5, W - w / 2 - 30); ry = -side * 17; y = -10; }
+      if (kind === 'plaque') { x = side * Math.min(W * .48, W - w / 2 - 40); ry = -side * 15; y = 0; }
+      if (kind === 'card' || kind === 'track') y = -30;
+      if (kind === 'hero') { x = W - w / 2 - 70; ry = -12; y = -20; }
+      const fr = el.querySelector('.frame');
+      if (fr) el.style.setProperty('--fwp', fr.offsetWidth + 'px');
+      el.style.transform = `translate3d(${x}px,${y}px,${-z}px) rotateY(${ry}deg)`;
+      if (kind === 'ex') {
+        const p = document.createElement('i'); p.className = 'pool';
+        const fx0 = x + side * -(w / 2 - (fr ? fr.offsetWidth / 2 : 0)) * Math.cos(ry * Math.PI / 180);
+        p.style.transform = `translate3d(${fx0}px,${H}px,${-z}px) rotateX(90deg)`;
+        fx.appendChild(p); pools[i] = p;
+      }
+      items.push({el, kind, z, stop: Math.max(0, z - VIEW[kind]), o: -1, b: -1});
+    });
+    const end = items[items.length - 1];
+    maxCam = end.stop;
+    // architecture: ribs on both walls and seams across the floor
+    for (let d = 300; d < end.z; d += 560) {
+      for (const s of [-1, 1]) {
+        const r = document.createElement('i'); r.className = 'rib';
+        r.style.height = (2 * H) + 'px';
+        r.style.transform = `translate3d(${s * W - 1}px,${-H}px,${-d}px)`;
+        fx.appendChild(r); strips.push({el: r, z: d, o: -1});
+      }
+      const sm = document.createElement('i'); sm.className = 'seam';
+      sm.style.width = (2 * W) + 'px';
+      sm.style.transform = `translate3d(${-W}px,${H - 1}px,${-d}px)`;
+      fx.appendChild(sm); strips.push({el: sm, z: d, o: -1});
+    }
+    wrap.style.setProperty('--len', (maxCam * SCROLL_PER_UNIT + innerHeight) + 'px');
+    const marks = items.filter(it => it.kind === 'card' || it.kind === 'end');
+    plan.querySelectorAll('b').forEach(b => b.remove());
+    marks.forEach(m => { const b = document.createElement('b'); b.style.top = (m.stop / maxCam * 213 + 3) + 'px'; plan.appendChild(b); });
+  }
+
+  const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+  function paint() {
+    scene.style.transform = `scale3d(${k},${k},${k}) translateZ(${cam.toFixed(2)}px)`;
+    let best = -1, bestD = 1e9;
+    items.forEach((it, i) => {
+      const d = it.z - cam;
+      const side = it.kind === 'ex' || it.kind === 'plaque';
+      const near = it.kind === 'end' ? 1 : side ? smooth(90, 250, d) : smooth(140, 360, d);
+      const far = side ? 1 - smooth(700, 3200, d) * .93 : 1 - smooth(500, 1500, d) * .97;
+      let o = d < -700 || d > 8000 ? 0 : near * far;
+      o = Math.round(o * 100) / 100;
+      if (o !== it.o) { it.el.style.opacity = o; it.el.style.pointerEvents = o < .3 ? 'none' : ''; it.o = o; }
+      const b = d > 3800 ? 2 : d > 2100 ? 1 : 0;
+      if (b !== it.b) { const img = it.el.querySelector('.frame img'); if (img) img.style.filter = b ? `blur(${b}px)` : ''; it.b = b; }
+      if (it.kind === 'ex' || it.kind === 'plaque') {
+        const dd = Math.abs(d - VIEW[it.kind]);
+        if (d > 40 && dd < bestD) { bestD = dd; best = i; }
+      }
+    });
+    if (bestD > 520) best = -1;
+    if (best !== litIdx) {
+      if (litIdx >= 0) { items[litIdx].el.classList.remove('lit'); if (pools[litIdx]) pools[litIdx].classList.remove('on'); }
+      if (best >= 0) { items[best].el.classList.add('lit'); if (pools[best]) pools[best].classList.add('on'); }
+      litIdx = best;
+    }
+    strips.forEach(s => {
+      const d = s.z - cam;
+      let o = d < -500 || d > 9000 ? 0 : (1 - smooth(1500, 9000, d)) * smooth(-500, 0, d);
+      o = Math.round(o * 50) / 50;
+      if (o !== s.o) { s.el.style.opacity = o; s.el.style.display = o ? '' : 'none'; s.o = o; }
+    });
+    const p = maxCam ? cam / maxCam : 0;
+    plan.style.setProperty('--p', p.toFixed(4));
+    prog.style.setProperty('--p', p.toFixed(4));
+    // section in view
+    let cur = null;
+    items.forEach(it => { if ((it.kind === 'card' || it.kind === 'end') && cam >= it.stop - 400) cur = it.el.id; });
+    navLinks.forEach(a => a.getAttribute('href') === '#' + cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  }
+
+  function loop(t) {
+    const dt = Math.min(64, t - (last || t)); last = t;
+    cam += (target - cam) * (1 - Math.exp(-dt / 150));
+    if (Math.abs(target - cam) < .3) cam = target;
+    paint();
+    raf = cam !== target ? requestAnimationFrame(loop) : 0;
+    if (!raf) last = 0;
+  }
+  function onScroll() {
+    if (!deep) return;
+    const y = scrollY - wrap.offsetTop;
+    target = Math.max(0, Math.min(maxCam, y / SCROLL_PER_UNIT));
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  const scrollFor = it => wrap.offsetTop + it.stop * SCROLL_PER_UNIT;
+
+  function setMode() {
+    const want = innerWidth >= 1100 && innerHeight >= 640 && !RM.matches;
+    if (want !== deep) {
+      deep = want;
+      root.classList.toggle('deep', deep);
+      if (!deep) {
+        els.forEach(el => { el.style.cssText = ''; el.classList.remove('lit'); });
+        scene.style.transform = ''; fx.innerHTML = '';
+        return;
+      }
+    }
+    if (deep) { build(); onScroll(); cam = target; paint(); }
+  }
+
+  // keyboard: focusing anything in an exhibit walks the camera to it
+  scene.addEventListener('focusin', e => {
+    if (!deep) return;
+    const el = e.target.closest('.item');
+    const it = items.find(x => x.el === el);
+    if (!it) return;
+    const y = scrollFor(it);
+    const go = () => window.scrollTo({top: y, behavior: 'instant'});
+    go(); requestAnimationFrame(go);
+  });
+  navLinks.forEach(a => a.addEventListener('click', e => {
+    if (!deep) return;
+    const it = items.find(x => '#' + x.el.id === a.getAttribute('href'));
+    if (!it) return;
+    e.preventDefault();
+    window.scrollTo({top: scrollFor(it), behavior: 'instant'});
+    const f = it.el.querySelector('h2');
+    if (f) { f.setAttribute('tabindex', '-1'); f.focus({preventScroll: true}); }
+  }));
+
+  addEventListener('scroll', onScroll, {passive: true});
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(setMode, 120); });
+  RM.addEventListener && RM.addEventListener('change', setMode);
+  setMode();
+  if (document.fonts) document.fonts.ready.then(() => { if (deep) { build(); onScroll(); cam = target; paint(); } });
+})();
+</script>
+</body>
+</html>

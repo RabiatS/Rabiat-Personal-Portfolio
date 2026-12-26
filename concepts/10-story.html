@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabiat Sadiq</title>
+<meta name="description" content="I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn't.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Rabiat Sadiq">
+<meta property="og:description" content="I work in the space between engineering, research, and design, building things that sense and respond to people.">
+<meta property="og:image" content="https://www.rabiatsadiq.com/assets/img/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<style>
+:root {
+  --cream: #f4ede1;
+  --cream-2: #ece3d4;
+  --ink: #1f1915;
+  --ink-2: #463a31;
+  --muted: #5a4c41;
+  --accent: #963c20;
+  --line: rgba(31, 25, 21, .16);
+  --tint: 74, 52, 33;
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Instrument Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --bar-h: 64px;
+  --pad: clamp(1.25rem, 5vw, 4rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 1rem); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; overflow-x: clip;
+  background: var(--cream); color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--sans);
+  font-feature-settings: "kern", "liga";
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3, p, ol, ul, figure { margin: 0; }
+h2, h3, h4 { text-wrap: balance; }
+ol, ul { padding: 0; list-style: none; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--ink); color: var(--cream); padding: .6rem 1rem; text-decoration: none; }
+.skip:focus { top: .75rem; }
+.smallcaps { font: 600 .8rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+
+/* ---------- bar ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 50; height: var(--bar-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0 var(--pad);
+  background: rgba(244, 237, 225, .94);
+  -webkit-backdrop-filter: saturate(1.2) blur(8px); backdrop-filter: saturate(1.2) blur(8px);
+}
+.brand { font: 500 1.25rem/1 var(--serif); text-decoration: none; white-space: nowrap; letter-spacing: -.005em; }
+.bar ul { display: flex; gap: clamp(.9rem, 2.4vw, 2rem); }
+.bar nav a { font: 500 .95rem/1 var(--sans); text-decoration: none; white-space: nowrap; padding: .5rem 0; display: inline-block; }
+.bar nav a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--line); }
+.progress .fill { position: absolute; inset: 0; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+.progress .tick { position: absolute; bottom: 0; width: 2px; height: 8px; margin-left: -1px; background: rgba(31, 25, 21, .45); transition: background-color .3s ease, height .3s ease; }
+.progress .tick.on { background: var(--accent); height: 10px; }
+@media (max-width: 560px) { .bar nav li.opt { display: none; } }
+@media (max-width: 400px) { .brand { font-size: 1.1rem; } .bar ul { gap: .8rem; } .bar nav a { font-size: .9rem; } }
+@media (max-width: 359px) { .bar nav li.opt2 { display: none; } }
+
+/* ---------- intro ---------- */
+.intro { padding: 0 var(--pad); }
+.opening {
+  min-height: calc(100svh - var(--bar-h));
+  display: grid; grid-template-columns: 1fr; align-items: center; gap: 2.5rem;
+  padding: clamp(2rem, 6vw, 4rem) 0 clamp(3rem, 6vw, 5rem);
+  max-width: 1360px; margin: 0 auto;
+}
+.eyebrow { font: 500 1.05rem/1.3 var(--sans); color: var(--ink-2); }
+h1 { margin-top: 1.25rem; font-family: var(--serif); font-weight: 400; letter-spacing: -.025em; line-height: .95; font-size: clamp(3.4rem, 9.5vw, 8.75rem); font-variation-settings: "opsz" 72; }
+h1 em { display: block; font-style: italic; color: var(--accent); font-size: .62em; letter-spacing: -.02em; line-height: 1.05; margin-top: .25em; }
+.lead { margin-top: 2rem; max-width: 33ch; font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.5; color: var(--ink); }
+.ctas { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: .85rem 1.5rem; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: .6rem; white-space: nowrap; font: 600 1rem/1 var(--sans); text-decoration: none; padding: 1rem 1.4rem; border-radius: 999px; background: var(--ink); color: var(--cream); transition: background-color .25s ease; }
+.btn:hover { background: #3a2e26; text-decoration: none; }
+.txtlink { font: 600 1rem/1 var(--sans); white-space: nowrap; padding: .5rem 0; }
+.portrait { position: relative; justify-self: center; width: min(78%, 440px); }
+.portrait::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border: 1px solid rgba(31, 25, 21, .35); border-radius: 220px 220px 6px 6px; }
+.portrait img { position: relative; width: 100%; aspect-ratio: 4 / 5.2; object-fit: cover; object-position: 50% 20%; border-radius: 220px 220px 6px 6px; box-shadow: 0 2px 4px rgba(var(--tint), .12), 0 24px 48px -24px rgba(var(--tint), .45); }
+@media (min-width: 900px) {
+  .opening { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 4rem; }
+  .portrait { justify-self: end; width: min(100%, 460px); }
+}
+
+/* contents */
+.contents { max-width: 1360px; margin: 0 auto; padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--line); display: grid; gap: 2rem; grid-template-columns: 1fr; }
+.contents h2 { font: 400 clamp(2rem, 3.4vw, 2.75rem)/1.05 var(--serif); letter-spacing: -.015em; }
+.toc li a { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .25rem 1rem; align-items: baseline; padding: .95rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.toc li:first-child a { border-top: 1px solid var(--line); }
+.toc .n { font: 600 .8rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.toc .t { font: 400 1.3rem/1.25 var(--serif); }
+.toc .d { grid-column: 2; font-size: .95rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.toc a:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--accent); }
+@media (min-width: 700px) {
+  .toc li a { grid-template-columns: 7.5rem minmax(0, 1fr) auto; }
+  .toc .d { grid-column: 3; text-align: right; white-space: nowrap; }
+}
+@media (min-width: 1000px) { .contents { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4rem; } }
+
+/* ---------- story ---------- */
+.story { max-width: 1360px; margin: 0 auto; padding: 0 var(--pad); display: grid; grid-template-columns: 1fr; }
+.visual { display: none; }
+.chapter { padding: clamp(3rem, 8vw, 5rem) 0; border-top: 1px solid var(--line); }
+.chapter .kick { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; align-items: baseline; }
+.chapter .kick .n { color: var(--accent); }
+.chapter .kick .when { font: 500 1rem/1.3 var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.chapter h3 { margin-top: 1rem; font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.04; letter-spacing: -.02em; }
+.chapter h3 .org { display: block; font-style: italic; color: var(--ink-2); font-size: .72em; margin-top: .2em; letter-spacing: -.01em; }
+.chapter h3 a { text-decoration-thickness: 1px; text-underline-offset: .12em; text-decoration-color: rgba(31, 25, 21, .35); }
+.chapter .desc { margin-top: 1.5rem; max-width: 36em; font-size: clamp(1.1rem, 1.4vw, 1.25rem); line-height: 1.6; }
+.related { margin-top: 2rem; max-width: 36em; padding: 1.25rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .45rem; }
+.related .lab { color: var(--muted); }
+.related h4 { margin: 0; font: 500 1.4rem/1.2 var(--serif); }
+.related p { color: var(--ink); font-size: 1rem; line-height: 1.6; }
+.related .go { font: 600 .98rem/1.3 var(--sans); white-space: nowrap; margin-top: .25rem; justify-self: start; padding: .2rem 0; }
+.margin-note { margin-top: 1.5rem; max-width: 36em; padding-left: 1.1rem; border-left: 2px solid var(--accent); }
+.margin-note .lab { color: var(--accent); display: block; margin-bottom: .3rem; }
+.margin-note p { font-size: 1rem; line-height: 1.6; color: var(--ink); }
+.margin-note strong { font-weight: 600; }
+blockquote.pull { margin: 1.75rem 0 0; max-width: 32em; font: italic 400 1.35rem/1.45 var(--serif); color: var(--ink); text-indent: -.42em; hanging-punctuation: first; }
+blockquote.pull cite { display: block; margin-top: .6rem; font: 600 .8rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; font-style: normal; color: var(--muted); text-indent: 0; }
+
+/* figures (inline on small screens, sticky column on large) */
+.fig { position: relative; overflow: hidden; background: var(--mat, var(--cream-2)); display: grid; place-items: center; border-radius: 4px; }
+.fig img { width: 86%; max-height: 82%; object-fit: contain; box-shadow: 0 2px 4px rgba(var(--tint), .14), 0 18px 32px -18px rgba(var(--tint), .55); }
+.fig.dark img { box-shadow: 0 18px 36px -16px rgba(0,0,0,.6); }
+.inline-fig { margin-top: 1.75rem; aspect-ratio: 4 / 3; }
+.plate { color: #f6efe2; text-align: left; padding: 9%; place-items: end start; }
+.plate .pl-k { font: 600 .78rem/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(246, 239, 226, .82); }
+.plate .pl-t { display: block; margin-top: .5rem; font: italic 400 clamp(2.4rem, 6vw, 4.6rem)/.98 var(--serif); letter-spacing: -.02em; }
+.plate .pl-s { display: block; margin-top: 1rem; max-width: 22em; font: 400 1rem/1.5 var(--sans); color: rgba(246, 239, 226, .9); }
+.plate::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 85% 10%, rgba(255, 236, 205, .16) 0%, rgba(255, 236, 205, .10) 25%, rgba(255, 236, 205, .04) 50%, rgba(255, 236, 205, 0) 75%); }
+
+@media (min-width: 1000px) {
+  .story { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 6vw, 6rem); }
+  .visual {
+    display: flex; flex-direction: column; gap: 1.25rem;
+    position: sticky; top: calc(var(--bar-h) + 1.75rem);
+    height: calc(100svh - var(--bar-h) - 3.5rem); align-self: start;
+  }
+  .inline-fig { display: none; }
+  .chapter { min-height: 88svh; display: flex; flex-direction: column; justify-content: center; border-top: 0; padding: 4rem 0; }
+  .chapter + .chapter { border-top: 1px solid var(--line); }
+}
+.vis-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.vis-head .lbl { display: block; color: var(--muted); margin-bottom: .35rem; }
+.odo { display: flex; font: 400 clamp(4.5rem, 7vw, 6.5rem)/1.2 var(--serif); margin-bottom: -.12em; letter-spacing: -.03em; font-variant-numeric: tabular-nums lining-nums; color: var(--ink); }
+.odo .wheel { display: block; height: 1.2em; overflow: hidden; }
+.odo .strip { display: block; transition: transform 1s cubic-bezier(.65, 0, .2, 1); }
+.odo .strip span { display: block; height: 1.2em; text-align: center; }
+.vis-head .of { font: 500 1rem/1.3 var(--sans); color: var(--muted); padding-bottom: .6rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.frames { position: relative; flex: 1; min-height: 0; border-radius: 4px; overflow: hidden; }
+.frames .fig { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .9s ease, transform 1.5s cubic-bezier(.2, .7, .2, 1); }
+.frames .fig.on { opacity: 1; transform: scale(1); }
+.vis-cap { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; color: var(--ink-2); min-height: 1.6em; }
+.vis-cap .c { transition: opacity .4s ease; }
+
+/* ---------- after the chapters ---------- */
+.after { max-width: 1360px; margin: 0 auto; padding: clamp(4.5rem, 9vw, 8rem) var(--pad) 0; }
+.sec-head { display: grid; gap: .75rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.sec-head h2 { font: 400 clamp(2.4rem, 5vw, 4rem)/1 var(--serif); letter-spacing: -.025em; }
+.sec-head p { font: italic 400 clamp(1.2rem, 2vw, 1.5rem)/1.35 var(--serif); color: var(--ink-2); max-width: 30em; }
+.sec-head .lab { color: var(--accent); }
+
+.more { display: grid; grid-template-columns: 1fr; gap: 2.75rem 2rem; }
+.more article { display: grid; gap: .6rem; align-content: start; position: relative; }
+.more .ph { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; background: var(--cream-2); }
+.more .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.more article:hover .ph img { transform: scale(1.03); }
+.more .tags { color: var(--muted); margin-top: .5rem; }
+.more h3 { font: 500 1.45rem/1.2 var(--serif); letter-spacing: -.01em; }
+.more h3 a { text-decoration: none; }
+.more h3 a::after { content: ""; position: absolute; inset: 0; }
+.more h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.more article:has(h3 a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+.more h3 a:focus-visible { outline: none; }
+@supports not selector(:has(*)) { .more h3 a:focus-visible { outline: 3px solid var(--accent); } }
+.more p { font-size: 1rem; line-height: 1.6; }
+@media (min-width: 640px) { .more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .more { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem 2.5rem; } }
+.all { margin-top: 2.75rem; }
+
+.edu { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
+.edu ul li { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.edu ul li:last-child { border-bottom: 1px solid var(--line); }
+.edu h3 { font: 500 1.35rem/1.25 var(--serif); }
+.edu li p { color: var(--ink-2); font-size: 1rem; }
+.edu .col-h { margin-bottom: 1rem; color: var(--muted); }
+@media (min-width: 800px) { .edu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; } }
+
+.writing-list li a { display: grid; grid-template-columns: 1fr; gap: .4rem 2.5rem; padding: 1.6rem 0; border-top: 1px solid var(--line); text-decoration: none; }
+.writing-list li:last-child a { border-bottom: 1px solid var(--line); }
+.writing-list .k { font: 500 .92rem/1.4 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.writing-list h3 { font: 400 clamp(1.5rem, 2.6vw, 2.1rem)/1.12 var(--serif); letter-spacing: -.015em; }
+.writing-list .s { margin-top: .4rem; font-size: 1rem; line-height: 1.6; color: var(--ink); max-width: 44em; }
+.writing-list a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; text-decoration-color: var(--accent); }
+@media (min-width: 900px) { .writing-list li a { grid-template-columns: 15rem minmax(0, 1fr); } .writing-list .k { padding-top: .55rem; } }
+.aside-note { margin-top: 2rem; max-width: 34em; font: italic 400 1.15rem/1.5 var(--serif); color: var(--ink-2); }
+
+.contact { padding-bottom: clamp(4rem, 8vw, 6rem); }
+.contact .line { font: 400 clamp(2rem, 4.6vw, 3.9rem)/1.1 var(--serif); letter-spacing: -.02em; max-width: 20em; }
+.contact .line em { color: var(--accent); }
+.contact ul { margin-top: 2.75rem; display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+.contact ul a { display: inline-flex; flex-direction: column; gap: .2rem; text-decoration: none; padding: .3rem 0; }
+.contact ul .k { color: var(--muted); }
+.contact ul .v { font: 400 1.4rem/1.2 var(--serif); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: rgba(31, 25, 21, .35); overflow-wrap: anywhere; }
+.contact ul a:hover .v { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+
+footer { border-top: 1px solid var(--line); width: calc(100% - 2 * var(--pad)); max-width: calc(1360px - 2 * var(--pad)); margin: 0 auto; padding: 2rem 0 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; align-items: baseline; }
+footer .tag { font: italic 400 1.2rem/1.3 var(--serif); }
+footer ul { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
+footer li a { font: 500 .95rem/1 var(--sans); white-space: nowrap; display: inline-block; padding: .45rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .frames .fig { transform: none !important; transition: opacity .6s ease; }
+  .odo .strip { transition: none; }
+  .more .ph img { transition: none; }
+  .more article:hover .ph img { transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="#main">Rabiat Sadiq</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li class="opt"><a href="#contents">Chapters</a></li>
+      <li class="opt2"><a href="#writing">Writing</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a></li>
+    </ul>
+  </nav>
+  <div class="progress" aria-hidden="true"><div class="fill"></div></div>
+</header>
+
+<main id="main">
+  <section class="intro" aria-labelledby="hero-title">
+    <div class="opening">
+      <div>
+        <p class="eyebrow">Hey there! 👋🏾</p>
+        <h1 id="hero-title">I'm Rabiat. <em>Professional mad scientist.</em></h1>
+        <p class="lead">I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn't.</p>
+        <p class="ctas">
+          <a class="btn" href="../projects.html">Explore Projects</a>
+          <a class="txtlink" href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a>
+        </p>
+      </div>
+      <figure class="portrait">
+        <img src="../assets/img/me%20portrait%20retro.png" width="1024" height="1536" alt="Illustrated portrait of Rabiat smiling, sunglasses pushed up on her head, in front of a retro sunset.">
+      </figure>
+    </div>
+
+    <nav class="contents" id="contents" aria-labelledby="contents-h">
+      <h2 id="contents-h">Contents</h2>
+      <ol class="toc">
+        <li><a href="#ch-1"><span class="n">Chapter 1</span><span class="t">Google Software Product Sprint</span><span class="d">Summer 2022</span></a></li>
+        <li><a href="#ch-2"><span class="n">Chapter 2</span><span class="t">Apple NACME AIML Intensive</span><span class="d">Jun – Aug 2024</span></a></li>
+        <li><a href="#ch-3"><span class="n">Chapter 3</span><span class="t">AI/VR Research Assistant, UTSA</span><span class="d">Aug 2023 – Dec 2024</span></a></li>
+        <li><a href="#ch-4"><span class="n">Chapter 4</span><span class="t">Co-founder, Applied STEM</span><span class="d">2024</span></a></li>
+        <li><a href="#ch-5"><span class="n">Chapter 5</span><span class="t">Applied ML Intern, PlayStation</span><span class="d">Summer 2025</span></a></li>
+        <li><a href="#ch-6"><span class="n">Chapter 6</span><span class="t">Research Assistant, CMU Augmented Perception Lab</span><span class="d">Sep 2025 – Aug 2026</span></a></li>
+        <li><a href="#ch-7"><span class="n">Chapter 7</span><span class="t">AI Research Engineer, Xbox</span><span class="d">Spring 2026 – Apr 2026</span></a></li>
+        <li><a href="#ch-8"><span class="n">Chapter 8</span><span class="t">Project Manager &amp; Engineer, Amazon Music Capstone</span><span class="d">Jan 2026 – Jul 2026</span></a></li>
+        <li><a href="#writing"><span class="n">After</span><span class="t">Writing</span><span class="d"></span></a></li>
+        <li><a href="#contact"><span class="n">After</span><span class="t">Contact</span><span class="d"></span></a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <section id="chapters" aria-labelledby="chapters-h">
+    <h2 id="chapters-h" class="vh">Chapters</h2>
+    <div class="story">
+      <div class="visual" aria-hidden="true">
+        <div class="vis-head">
+          <div>
+            <span class="lbl smallcaps">Chapter</span>
+            <span class="odo"><span class="wheel"><span class="strip"><span>0</span></span></span><span class="wheel"><span class="strip" id="odo-ones"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></span></span></span>
+          </div>
+          <span class="of">of 08</span>
+        </div>
+        <div class="frames">
+          <div class="fig plate on" style="--mat:#3b2b21"><div><span class="pl-k">Summer 2022</span><span class="pl-t">Talky Talky</span><span class="pl-s">an audio-responsive web app supporting non-verbal children</span></div></div>
+          <div class="fig dark" style="--mat:#000"><img src="../assets/img/projects/assuage-logo.png" width="1024" height="538" alt=""></div>
+          <div class="fig" style="--mat:#d5e5e3"><img src="../assets/img/mm.png" width="1280" height="1280" alt="" style="width:auto; height:78%"></div>
+          <div class="fig" style="--mat:#e6ddcf"><img src="../assets/img/projects/appliedSTEM_img.png" width="1307" height="912" alt=""></div>
+          <div class="fig" style="--mat:#e3d5bf"><img src="../assets/img/ps.PNG" width="1536" height="1024" alt=""></div>
+          <div class="fig dark" style="--mat:#26231f"><img src="../assets/img/projects/xr-pain/laser-peak.jpg" width="1400" height="680" alt=""></div>
+          <div class="fig plate" style="--mat:#8a3a21"><div><span class="pl-k">Spring 2026 – Apr 2026</span><span class="pl-t">Xbox x CMU Measuring Social</span><span class="pl-s">social interactions in gaming environments</span></div></div>
+          <div class="fig" style="--mat:#d3e9e6"><img src="../assets/img/projects/amazon-music-superfan.jpg" width="1280" height="720" alt=""></div>
+        </div>
+        <p class="vis-cap"><span class="c" id="vis-cap">Talky Talky</span><span class="smallcaps" id="vis-fig" style="color:var(--muted)">Fig. 01</span></p>
+      </div>
+
+      <div class="chapters">
+        <article class="chapter" id="ch-1" data-i="0" data-cap="Talky Talky">
+          <p class="kick"><span class="n smallcaps">Chapter 1</span><span class="when">Summer 2022</span></p>
+          <h3>Google Software Product Sprint</h3>
+          <div class="fig plate inline-fig" style="--mat:#3b2b21" aria-hidden="true"><div><span class="pl-k">Summer 2022</span><span class="pl-t">Talky Talky</span></div></div>
+          <p class="desc">Co-built Talky Talky, an audio-responsive web app supporting non-verbal children. Integrated Google Cloud Text-to-Speech APIs.</p>
+        </article>
+
+        <article class="chapter" id="ch-2" data-i="1" data-cap="Assuage · Health ML">
+          <p class="kick"><span class="n smallcaps">Chapter 2</span><span class="when">Jun – Aug 2024</span></p>
+          <h3>Apple NACME AIML Intensive <span class="org">USC</span></h3>
+          <figure class="fig dark inline-fig" style="--mat:#000"><img src="../assets/img/projects/assuage-logo.png" width="1024" height="538" loading="lazy" alt="A glowing Apple logo on black, the cover image for Assuage."></figure>
+          <p class="desc">8-week intensive covering EDA, feature engineering, model training/evaluation, deployment. Completed 35 projects including Health ML (Assuage), image classification, and CoreML deployment.</p>
+          <div class="margin-note"><span class="lab smallcaps">Award</span><p>Selected for intensive 8-week program at USC.</p></div>
+          <div class="related">
+            <span class="lab smallcaps">Related project</span>
+            <h4>Assuage · Health ML</h4>
+            <p>Distress prediction from HealthKit biometrics using logistic regression. 82% test accuracy with CoreML on-device inference.</p>
+            <a class="go" href="../case-studies/case-study-assuage.html">Case Study ↗</a>
+          </div>
+        </article>
+
+        <article class="chapter" id="ch-3" data-i="2" data-cap="Magic Mitts">
+          <p class="kick"><span class="n smallcaps">Chapter 3</span><span class="when">Aug 2023 – Dec 2024</span></p>
+          <h3>AI/VR Research Assistant <span class="org">UTSA</span></h3>
+          <figure class="fig inline-fig" style="--mat:#d5e5e3"><img src="../assets/img/mm.png" width="1280" height="1280" loading="lazy" alt="Four photos of the Magic Mitts haptic glove, gripping an apple and resting open." style="width:auto; height:82%"></figure>
+          <p class="desc">Research on AI-empowered VR content analysis addressing harassment and safety issues. Built Unity/C# prototypes and explored supervised learning/LLM methods for behavior classification.</p>
+          <div class="margin-note"><span class="lab smallcaps">Award</span><p><strong>1st Place · UTSA Tech Symposium.</strong> Magic Mitts haptic VR glove project won top prize out of 89 teams. Recognized for innovation in affordable haptics and human-centered design.</p></div>
+          <div class="related">
+            <span class="lab smallcaps">Related project</span>
+            <h4>Magic Mitts</h4>
+            <p>Affordable haptic VR glove with electromagnetic braking. 18% latency reduction, 24% comfort improvement.</p>
+            <a class="go" href="../case-studies/case-study.html">Case Study ↗</a>
+          </div>
+          <div class="margin-note"><span class="lab smallcaps">Education</span><p><strong>University of Texas, San Antonio.</strong> B.S. Computer Engineering, Minor in Computer Science.</p></div>
+        </article>
+
+        <article class="chapter" id="ch-4" data-i="3" data-cap="Applied STEM Platform">
+          <p class="kick"><span class="n smallcaps">Chapter 4</span><span class="when">2024</span></p>
+          <h3>Co-founder / AI &amp; Full-Stack Engineer <span class="org">Applied STEM</span></h3>
+          <figure class="fig inline-fig" style="--mat:#e6ddcf"><img src="../assets/img/projects/appliedSTEM_img.png" width="1307" height="912" loading="lazy" alt="The Applied STEM start screen: a canvas that understands circuits, equations, and diagrams."></figure>
+          <p class="desc">Built AI-powered technical interview platform with React/TypeScript canvas and FastAPI backend. Integrated LLMs with circuit topology for adaptive technical interviewer.</p>
+          <div class="related">
+            <span class="lab smallcaps">Related project</span>
+            <h4>Applied STEM Platform</h4>
+            <p>Co-founded an AI technical interview platform where candidates design circuits on a React/TypeScript canvas backed by a FastAPI simulator.</p>
+          </div>
+        </article>
+
+        <article class="chapter" id="ch-5" data-i="4" data-cap="Gameplay Video Score Extraction Pipeline">
+          <p class="kick"><span class="n smallcaps">Chapter 5</span><span class="when">Summer 2025</span></p>
+          <h3>Applied ML Intern <span class="org">PlayStation (SIE)</span></h3>
+          <figure class="fig inline-fig" style="--mat:#e3d5bf"><img src="../assets/img/ps.PNG" width="1536" height="1024" loading="lazy" alt="Ink-painted PlayStation symbols among blossoming trees and misty mountains."></figure>
+          <p class="desc">Built end-to-end pipeline for gameplay score extraction from streaming videos. Parallel cloud ingestion (Ray), FFmpeg clipping, OpenCV processing, Databricks workflows (PySpark, MLflow). 60%+ faster processing.</p>
+          <div class="related">
+            <span class="lab smallcaps">Related project</span>
+            <h4>Gameplay Video Score Extraction Pipeline</h4>
+            <p>Applied ML internship at PlayStation: a pipeline that pulls on-screen scores out of long gameplay streams and aligns them to timestamps.</p>
+            <a class="go" href="../case-studies/case-study-ps.html">Case Study ↗</a>
+          </div>
+        </article>
+
+        <article class="chapter" id="ch-6" data-i="5" data-cap="XR Pain Perception">
+          <p class="kick"><span class="n smallcaps">Chapter 6</span><span class="when">Sep 2025 – Aug 2026</span></p>
+          <h3>Research Assistant <span class="org">CMU Augmented Perception Lab</span></h3>
+          <figure class="fig dark inline-fig" style="--mat:#26231f"><img src="../assets/img/projects/xr-pain/laser-peak.jpg" width="1400" height="680" loading="lazy" alt="A virtual forearm in the headset, lit by a glowing red heat cue."></figure>
+          <p class="desc">Building multimodal XR prototypes to study pain perception. Unity/C# development with structured logging for future ML-driven personalization.</p>
+          <div class="related">
+            <span class="lab smallcaps">Related project</span>
+            <h4>XR Pain Perception</h4>
+            <p>The XR side of a CMU lab pain study: a body-tracked virtual arm, visual and sound cues timed to a medical thermode, and pain ratings inside the headset.</p>
+            <a class="go" href="../case-studies/case-study-pain-xr.html">Case Study ↗</a>
+          </div>
+        </article>
+
+        <article class="chapter" id="ch-7" data-i="6" data-cap="Xbox x CMU Measuring Social">
+          <p class="kick"><span class="n smallcaps">Chapter 7</span><span class="when">Spring 2026 – Apr 2026</span></p>
+          <h3>AI Research Engineer <span class="org">Xbox</span></h3>
+          <div class="fig plate inline-fig" style="--mat:#8a3a21" aria-hidden="true"><div><span class="pl-k">Spring 2026 – Apr 2026</span><span class="pl-t">Xbox x CMU Measuring Social</span></div></div>
+          <p class="desc">Xbox x CMU Measuring Social: Research collaboration with Xbox exploring AI-driven approaches to measure and understand social interactions in gaming environments.</p>
+        </article>
+
+        <article class="chapter" id="ch-8" data-i="7" data-cap="Amazon Music Adaptive UI">
+          <p class="kick"><span class="n smallcaps">Chapter 8</span><span class="when">Jan 2026 – Jul 2026</span></p>
+          <h3><a href="../case-studies/case-study-amazon-music.html">Project Manager &amp; Engineer</a> <span class="org">Amazon Music Capstone</span></h3>
+          <figure class="fig inline-fig" style="--mat:#d3e9e6"><img src="../assets/img/projects/amazon-music-superfan.jpg" width="1280" height="720" loading="lazy" alt="A phone showing a Superfan Card next to the words All new Superfan Card."></figure>
+          <p class="desc">Led Adaptive UI research and product vision for Amazon Music: recognizing long-term fan loyalty across three listening tiers without requiring public performance.</p>
+          <blockquote class="pull"><p>“Listeners want social, human-feeling discovery, but many refuse to broadcast their taste. Resolving that contradiction became the design.”</p><cite>Amazon Music Adaptive UI, case study</cite></blockquote>
+          <div class="related">
+            <span class="lab smallcaps">Related project</span>
+            <h4>Amazon Music Adaptive UI</h4>
+            <p>CMU MHCI capstone with Amazon Music: Adaptive UI that recognizes listening loyalty across three fan tiers, without asking fans to broadcast.</p>
+            <a class="go" href="../case-studies/case-study-amazon-music.html">Case Study ↗</a>
+          </div>
+          <div class="margin-note"><span class="lab smallcaps">Education</span><p><strong>Carnegie Mellon University.</strong> Master of Human-Computer Interaction. Graduated Aug 2026.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="after" id="more" aria-labelledby="more-h">
+    <div class="sec-head">
+      <span class="lab smallcaps">Selected work</span>
+      <h2 id="more-h">More projects</h2>
+    </div>
+    <div class="more">
+      <article>
+        <div class="ph"><img src="../assets/img/projects/visionpro/hero-pinch.jpg" width="1400" height="906" loading="lazy" alt="A hand pinching in a Vision Pro scene while an Apple Watch on the wrist lights up."></div>
+        <p class="tags smallcaps">XR · HCI · UX</p>
+        <h3><a href="../case-studies/visionpro-wrist-haptics.html">VisionPro Wrist Spatial Feedback</a></h3>
+        <p>Spatial interfaces tell you what happened by showing you, which fails the moment you look away. Vision Pro sends semantic interaction events, an iPhone relays them, and the Apple Watch decides how each one should feel.</p>
+      </article>
+      <article>
+        <div class="ph"><img src="../assets/img/projects/ai-music-identifier/hero.jpg" width="1400" height="788" loading="lazy" alt="Three probability curves on a dark ground with a dashed threshold line through them."></div>
+        <p class="tags smallcaps">ML · Audio · iOS</p>
+        <h3><a href="../case-studies/ai-music-identifier.html">AI Music Identifier</a></h3>
+        <p>Is this song made by a person? A classifier for AI-generated music from ten seconds of audio, running in Core ML on an iPhone with no network. Test AUC 0.984, and 80% recall on a generator it never saw in training.</p>
+      </article>
+      <article>
+        <div class="ph"><img src="../assets/img/projects/watch-swipe-surface/hero.jpg" width="1186" height="924" loading="lazy" alt="An Apple Watch face reading Tangerine, 1 of 8, beside a phone showing a paired control screen."></div>
+        <p class="tags smallcaps">HCI · UX · Software</p>
+        <h3><a href="../case-studies/watch-swipe-surface.html">watchOS Swipe Surface</a></h3>
+        <p>The Apple Watch as a palm-sized touch surface, with a haptic engine and a radio link to every other Apple device you carry.</p>
+      </article>
+      <article>
+        <div class="ph"><img src="../assets/img/projects/spotify-vs-ai-research.png" width="2080" height="1167" loading="lazy" alt="Spotify vs. AI research report cover: a listener in red headphones beside a waveform."></div>
+        <p class="tags smallcaps">HCI · Research · UX</p>
+        <h3><a href="../case-studies/case-study-spotify.html">Spotify vs AI Research Study</a></h3>
+        <p>How Spotify listeners perceive AI-generated music, and how clearer labels and controls could build trust.</p>
+      </article>
+      <article>
+        <div class="ph"><img src="../assets/img/projects/ethics-of-meta/card.jpg" width="1600" height="1000" loading="lazy" alt="Heat map of race bias harmfulness ratings by gender and racial background."></div>
+        <p class="tags smallcaps">HCI · Research · UX</p>
+        <h3><a href="../case-studies/ethics-of-meta.html">The Ethics of Meta: Everyday AI Auditing</a></h3>
+        <p>Can everyday people spot harmful behaviour in generative AI? Research on Meta AI, plus a heuristic evaluation and 10 usability sessions on CMU's WeAudit tool.</p>
+      </article>
+      <article>
+        <div class="ph"><img src="../assets/img/projects/text-to-braille/hero-text.jpg" width="1400" height="787" loading="lazy" alt="A printed page with an arrow pointing to raised braille cells."></div>
+        <p class="tags smallcaps">Hardware · ML · Research</p>
+        <h3><a href="https://github.com/RabiatS/text-to-physical-adaptive-braille">Text to Braille</a></h3>
+        <p>An adaptive refreshable braille display. Translation is solved; the hard part is deciding what deserves 20 to 40 cells when speech outruns touch reading.</p>
+      </article>
+    </div>
+    <p class="all"><a class="btn" href="../projects.html">Explore Projects</a></p>
+  </section>
+
+  <section class="after" id="education" aria-labelledby="edu-h">
+    <div class="sec-head">
+      <h2 id="edu-h">Education &amp; awards</h2>
+    </div>
+    <div class="edu">
+      <div>
+        <p class="col-h smallcaps">Education</p>
+        <ul>
+          <li><h3>Carnegie Mellon University</h3><p>Master of Human-Computer Interaction</p><p>Graduated Aug 2026</p></li>
+          <li><h3>University of Texas, San Antonio</h3><p>B.S. Computer Engineering</p><p>Minor in Computer Science</p></li>
+          <li><h3>Alief Early College High School</h3></li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-h smallcaps">Awards</p>
+        <ul>
+          <li><h3>1st Place · UTSA Tech Symposium</h3><p>Magic Mitts haptic VR glove project won top prize out of 89 teams.</p></li>
+          <li><h3>Apple NACME AIML Intensive</h3><p>Selected for intensive 8-week program at USC. Completed 35 projects covering ML fundamentals, deep learning, and iOS deployment.</p></li>
+          <li><h3>Scholarships</h3><p>Michael and Susan Dell Scholar, Horatio Alger Association Texas Scholarship, Apple Scholar Program, UTSA ECE scholarships.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="after" id="writing" aria-labelledby="writing-h">
+    <div class="sec-head">
+      <span class="lab smallcaps">Writing</span>
+      <h2 id="writing-h">Things I thought about long enough to write down</h2>
+    </div>
+    <ul class="writing-list">
+      <li><a href="../case-studies/the-point-was-to-learn.html"><span class="k">Essay · Oct 2026 · 16 min read</span><div><h3>The Point Was to Learn</h3><p class="s">We train AI by rewarding the finished task and hoping the learning comes along, and most of us grew up under the same deal. From a boat that never finished its race to OpenAI's agents this summer, with the code behind the reward, and what it might look like to reward the learning instead.</p></div></a></li>
+      <li><a href="../case-studies/watch-swipe-surface.html"><span class="k">Essay · Sep 2026 · 8 min read</span><div><h3>Hands in Your Pockets</h3><p class="s">Take the strap off an Apple Watch and what is left is a small bright puck with a haptic engine and a radio to every other screen you own. The day I stopped seeing it as a watch, and what Apple left on the table.</p></div></a></li>
+      <li><a href="../case-studies/lantern.html"><span class="k">Essay · Sep 2026 · 7 min read</span><div><h3>If AI Goes Dark</h3><p class="s">Why I built a language model that lives entirely on the phone. On power, on keeping small tasks small, on having no signal, and on the lantern that always worked when the light went out.</p></div></a></li>
+      <li><a href="../case-studies/visionpro-wrist-haptics.html"><span class="k">Case study · Sep 2026 · 9 min read</span><div><h3>Feeling the Interface</h3><p class="s">Spatial interfaces tell you what happened by showing you, which fails the moment you look away. Putting the confirmation on the wrist instead, with hardware somebody is already wearing.</p></div></a></li>
+      <li><a href="../case-studies/ember.html"><span class="k">Case study · Sep 2026 · 14 min read</span><div><h3>Ember: a week, then gone</h3><p class="s">A private photo app for a small circle of friends. The storage problem nobody talks about, a design system built to feel like coming home, and an architecture where deletion is a technical promise rather than a setting.</p></div></a></li>
+      <li><a href="../case-studies/ai-music-identifier.html"><span class="k">Field note · Aug 2026 · 14 min read</span><div><h3>What the Detector Actually Learned</h3><p class="s">An on-device detector for AI-generated music. The leaky first attempt, the rebuild, and a robustness sweep that showed filtering moves the operating point rather than destroying the signal. Assumes some ML.</p></div></a></li>
+      <li><a href="../case-studies/sillage.html"><span class="k">Essay · Aug 2026 · 10 min read</span><div><h3>Sillage</h3><p class="s">The perfume word for the trail you leave after you have walked past. What software would look like if a perfumer designed it: layered from small things, shaped in time, and made to fade on purpose.</p></div></a></li>
+      <li><a href="../case-studies/case-study-amazon-music.html"><span class="k">Case study · Aug 2026 · 10 min read</span><div><h3>Amazon Music Adaptive UI</h3><p class="s">Eight months with Amazon Music through the CMU MHCI capstone. Listeners want social, human-feeling discovery, but many refuse to broadcast their taste. Resolving that contradiction became the design.</p></div></a></li>
+    </ul>
+    <p class="aside-note">For the record, I still do not like writing. The thinking is mine. The proofreading, luckily, is something AI turned out to be good at.</p>
+  </section>
+
+  <section class="after contact" id="contact" aria-labelledby="contact-h">
+    <div class="sec-head">
+      <span class="lab smallcaps">Contact</span>
+      <h2 id="contact-h" class="vh">Contact</h2>
+    </div>
+    <p class="line">Whether you want to collaborate, learn more about my work, or just say hi. <em>I would love to hear from you!</em></p>
+    <ul>
+      <li><a href="mailto:robbiahsadiq@gmail.com"><span class="k smallcaps">Email</span><span class="v">robbiahsadiq@gmail.com</span></a></li>
+      <li><a href="https://github.com/RabiatS"><span class="k smallcaps">GitHub</span><span class="v">RabiatS</span></a></li>
+      <li><a href="https://www.linkedin.com/in/rabiat-sadiq/"><span class="k smallcaps">LinkedIn</span><span class="v">rabiat-sadiq</span></a></li>
+      <li><a href="../assets/Rabiat_Sadiq_Resume.pdf"><span class="k smallcaps">Resume</span><span class="v">PDF</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p class="tag">Can't believe this is not a portfolio.</p>
+  <nav aria-label="Site">
+    <ul>
+      <li><a href="../projects.html">Projects</a></li>
+      <li><a href="../coursework.html">Coursework</a></li>
+      <li><a href="../lab/">Lab</a></li>
+      <li><a href="../cool.html">Cool</a></li>
+      <li><a href="../writing.html">Writing</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</footer>
+
+<script>
+(function () {
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.frames .fig'));
+  var ones = document.getElementById('odo-ones');
+  var cap = document.getElementById('vis-cap');
+  var fig = document.getElementById('vis-fig');
+  var fill = document.querySelector('.progress .fill');
+  var bar = document.querySelector('.progress');
+  var root = document.documentElement;
+  var current = 0;
+
+  /* chapter takeover: cross-fade frames, roll the odometer */
+  function setChapter(i) {
+    if (i === current) return;
+    current = i;
+    frames.forEach(function (f, k) { f.classList.toggle('on', k === i); });
+    if (ones) ones.style.transform = 'translateY(' + (-1.2 * i) + 'em)';
+    if (fig) fig.textContent = 'Fig. 0' + (i + 1);
+    if (cap) {
+      cap.style.opacity = '0';
+      setTimeout(function () { cap.textContent = chapters[i].getAttribute('data-cap'); cap.style.opacity = '1'; }, 220);
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) setChapter(+e.target.getAttribute('data-i'));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    chapters.forEach(function (c) { io.observe(c); });
+  }
+
+  /* progress line with a tick at the start of every chapter */
+  var ticks = chapters.map(function () {
+    var t = document.createElement('span'); t.className = 'tick'; bar.appendChild(t); return t;
+  });
+  var starts = [];
+  function measure() {
+    var max = root.scrollHeight - window.innerHeight;
+    starts = chapters.map(function (c) { return c.getBoundingClientRect().top + window.scrollY - window.innerHeight * .5; });
+    ticks.forEach(function (t, k) { t.style.left = Math.min(100, Math.max(0, starts[k] / max * 100)) + '%'; });
+    update();
+  }
+  var queued = false;
+  function update() {
+    queued = false;
+    var max = root.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    fill.style.transform = 'scaleX(' + p + ')';
+    ticks.forEach(function (t, k) { t.classList.toggle('on', window.scrollY >= starts[k]); });
+  }
+  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  measure();
+})();
+</script>
+</body>
+</html>

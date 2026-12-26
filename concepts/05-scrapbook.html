@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabiat Sadiq</title>
+<meta name="description" content="I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn't.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Rabiat Sadiq">
+<meta property="og:description" content="I work in the space between engineering, research, and design, building things that sense and respond to people.">
+<meta property="og:image" content="https://www.rabiatsadiq.com/assets/img/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+@property --dx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --dy { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+:root {
+  --paper: #ece3d2;
+  --ink: #2a2119;
+  --ink-soft: #54453a;
+  --muted: #66564a;
+  --red-ink: #a1301f;
+  --card: #fffdf7;
+  --sheet: #fbf6ea;
+  --tint: 92, 64, 34;
+  --sh-1: 0 1px 1px rgba(var(--tint), .14), 0 4px 10px -3px rgba(var(--tint), .22), 0 16px 28px -14px rgba(var(--tint), .30);
+  --sh-2: 0 2px 3px rgba(var(--tint), .12), 0 18px 30px -8px rgba(var(--tint), .30), 0 40px 60px -24px rgba(var(--tint), .34);
+  --hand: "Caveat", "Segoe Print", "Bradley Hand", "Comic Neue", cursive;
+  --display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --body: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --tilt: .45;
+}
+@media (min-width: 1040px) { :root { --tilt: 1; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--body);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 18% 6%, rgba(255, 251, 242, .62) 0%, rgba(255, 251, 242, .46) 22%, rgba(255, 251, 242, .24) 46%, rgba(255, 251, 242, .08) 70%, rgba(255, 251, 242, 0) 90%),
+    radial-gradient(ellipse 60% 45% at 88% 58%, rgba(205, 184, 150, .34) 0%, rgba(205, 184, 150, .24) 25%, rgba(205, 184, 150, .11) 52%, rgba(205, 184, 150, .03) 76%, rgba(205, 184, 150, 0) 92%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .26 0 0 0 0 .15 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-attachment: scroll;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #1f4f8f; outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { margin: 0; }
+p { margin: 0; }
+.hand { font-family: var(--hand); font-weight: 700; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--ink); color: #fffaf0; padding: .6rem 1rem; border-radius: 4px; text-decoration: none; }
+.skip:focus { top: 1rem; }
+
+/* ---------- header ---------- */
+.top {
+  max-width: 1320px; margin: 0 auto; padding: 1.25rem clamp(1rem, 4vw, 2.5rem) 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem;
+}
+.brand {
+  font: 650 1.3rem/1 var(--display); letter-spacing: -.01em; text-decoration: none;
+  display: inline-flex; align-items: baseline; gap: .5rem; white-space: nowrap;
+}
+.brand small { font: 500 .8rem/1 var(--mono); letter-spacing: .08em; color: var(--muted); text-transform: uppercase; font-variant-numeric: slashed-zero; }
+.top ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
+.tab {
+  display: inline-block; white-space: nowrap; text-decoration: none;
+  font: 600 .8rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; font-variant-numeric: slashed-zero;
+  padding: .6rem .8rem .55rem; background: var(--card); border-radius: 3px 3px 2px 2px;
+  box-shadow: 0 1px 1px rgba(var(--tint), .18), 0 3px 6px -3px rgba(var(--tint), .3);
+}
+.tab:hover { background: #fff6dc; }
+
+/* ---------- board + zones ---------- */
+main { max-width: 1320px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); overflow-x: clip; }
+.zone { padding-top: clamp(4rem, 9vw, 7.5rem); }
+.zone-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1.25rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.zone-head .aside { font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.15; color: var(--ink-soft); rotate: -1.5deg; }
+
+/* label-maker tape */
+.label {
+  display: inline-block; white-space: nowrap;
+  font: 600 clamp(1rem, 1.6vw, 1.2rem)/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; font-variant-numeric: slashed-zero;
+  color: #f3eee4; padding: .62em 1em .56em;
+  background: #1f1b18 linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.04) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.12) 100%);
+  border-radius: 3px;
+  text-shadow: 0 1px 0 rgba(0,0,0,.65), 0 -1px 0 rgba(255,255,255,.18);
+  box-shadow: 0 1px 1px rgba(var(--tint), .25), 0 6px 12px -6px rgba(var(--tint), .45);
+  rotate: -1deg;
+}
+
+/* every board item */
+.piece {
+  position: relative;
+  transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r, 0deg) * var(--tilt)));
+  transition: opacity .55s ease, translate .8s cubic-bezier(.3, 1.45, .5, 1), rotate .8s cubic-bezier(.3, 1.35, .5, 1), scale .45s cubic-bezier(.3, 1.3, .5, 1), box-shadow .35s ease, filter .35s ease;
+}
+html.drop .piece:not(.landed) { opacity: 0; translate: 0 -46px; rotate: var(--er, 6deg); scale: 1.06; }
+html.fade .piece { transition: opacity .6s ease; }
+html.fade .piece:not(.landed) { opacity: 0; }
+html.tidying .piece { transition: --dx .7s cubic-bezier(.5, 0, .2, 1), --dy .7s cubic-bezier(.5, 0, .2, 1), opacity .55s ease, scale .45s ease; }
+html.fade.tidying .piece { transition: opacity .6s ease; }
+html.can-drag .piece { cursor: grab; touch-action: none; }
+html.can-drag .piece a { cursor: pointer; }
+html.is-dragging, html.is-dragging * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+.piece.lifted { scale: 1.04; z-index: 60; }
+.piece:focus-within { z-index: 40; }
+
+/* tape and pins */
+.tape {
+  position: absolute; z-index: 3; width: 104px; height: 28px; pointer-events: none;
+  background: rgba(232, 205, 128, .78);
+  clip-path: polygon(0 8%, 5% 0, 9% 10%, 14% 0, 86% 0, 91% 12%, 95% 0, 100% 10%, 100% 92%, 95% 100%, 90% 88%, 86% 100%, 14% 100%, 9% 90%, 4% 100%, 0 90%);
+  box-shadow: inset 0 0 0 100px rgba(255,255,255,.06);
+}
+.tape.t-top { top: -14px; left: 50%; translate: -50% 0; rotate: -3deg; }
+.tape.t-tl { top: -10px; left: -26px; rotate: -38deg; }
+.tape.t-tr { top: -10px; right: -26px; rotate: 38deg; }
+.tape.t-br { bottom: -8px; right: -24px; rotate: -36deg; }
+.tape.sage { background: rgba(167, 192, 156, .8); }
+.tape.rose { background: rgba(231, 177, 160, .8); }
+.tape.blue { background: rgba(166, 192, 214, .82); }
+.pin {
+  position: absolute; z-index: 3; top: -9px; left: 50%; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 35% 32%, #f6a48f 0%, #d9533c 30%, #a8301f 70%, #7c2014 100%);
+  box-shadow: 0 3px 4px -1px rgba(var(--tint), .45), 2px 6px 6px -4px rgba(var(--tint), .5);
+}
+.pin.navy { background: radial-gradient(circle at 35% 32%, #a9c3e6 0%, #3d6aa6 32%, #1f4277 72%, #142c52 100%); }
+.pin.mustard { background: radial-gradient(circle at 35% 32%, #fbe7a8 0%, #dbac3c 32%, #a87a17 72%, #7a570e 100%); }
+
+/* ---------- hero ---------- */
+.hero { padding-top: clamp(2.5rem, 6vw, 4.5rem); display: grid; gap: 2.5rem 2rem; grid-template-columns: 1fr; align-items: start; }
+.polaroid {
+  background: #fffefa; padding: 12px 12px 0; box-shadow: var(--sh-1);
+}
+.polaroid .ph { overflow: hidden; background: #e8dfcf; }
+.polaroid .ph img { width: 100%; height: 100%; object-fit: cover; }
+.portrait { width: min(72%, 320px); justify-self: center; padding: 12px 12px 0; }
+.portrait .ph { aspect-ratio: 4 / 5; }
+.portrait .ph img { object-position: 50% 28%; }
+.portrait figcaption { font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1; padding: 1rem .25rem 1.2rem; text-align: center; color: var(--ink); }
+.intro {
+  background: var(--sheet); padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.25rem) clamp(1.75rem, 4vw, 3rem);
+  box-shadow: var(--sh-1);
+  background-image: radial-gradient(circle at 1.6rem 1.6rem, rgba(var(--tint), .10) 1px, transparent 1.5px);
+  background-size: 1.6rem 1.6rem;
+}
+.clip {
+  position: absolute; top: -18px; right: 2.5rem; width: 22px; height: 64px; z-index: 3; pointer-events: none;
+  border: 3px solid #8e8a84; border-radius: 12px; border-bottom-color: #a8a49e;
+  box-shadow: 1px 2px 2px rgba(var(--tint), .25);
+}
+.clip::after { content: ""; position: absolute; left: 3px; right: 3px; top: 10px; bottom: -10px; border: 3px solid #9b978f; border-top: 0; border-radius: 0 0 9px 9px; }
+h1 { font-family: var(--display); font-weight: 650; letter-spacing: -.02em; line-height: .98; font-size: clamp(2.7rem, 6vw, 5.1rem); font-variation-settings: "opsz" 144; }
+h1 .h1a { display: block; }
+h1 .h1b { display: block; font-family: var(--hand); font-weight: 700; color: var(--red-ink); font-size: clamp(2.05rem, 4.3vw, 3.55rem); letter-spacing: 0; line-height: 1.05; margin-top: .35rem; rotate: -2deg; transform-origin: 0 50%; }
+.lead { margin-top: 1.6rem; max-width: 40ch; font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.55; color: var(--ink); }
+.ctas { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .9rem 1.1rem; align-items: center; }
+.btn {
+  display: inline-block; white-space: nowrap; text-decoration: none;
+  font: 600 .9rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; font-variant-numeric: slashed-zero;
+  padding: .85rem 1.2rem .8rem; border-radius: 3px;
+}
+.btn-ink { color: #fbf6ea; background: #1f1b18 linear-gradient(180deg, rgba(255,255,255,.1), rgba(0,0,0,0) 50%, rgba(0,0,0,.14)); text-shadow: 0 1px 0 rgba(0,0,0,.6); box-shadow: 0 6px 12px -6px rgba(var(--tint), .6); }
+.btn-ink:hover { background-color: #3a2f27; }
+.btn-paper { color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn-paper:hover { background: #fff2cf; }
+.hint { display: none; font-size: 1.5rem; line-height: 1.1; color: var(--ink-soft); rotate: -3deg; }
+html.can-drag .hint { display: block; }
+
+.sticky {
+  width: min(100%, 260px); padding: 1.35rem 1.35rem 1.6rem; background: #f7e38a;
+  box-shadow: 0 1px 1px rgba(var(--tint), .16), 0 12px 18px -10px rgba(var(--tint), .45);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 28%, rgba(0,0,0,0) 80%, rgba(var(--tint), .06) 100%);
+}
+.sticky p { font-family: var(--hand); font-weight: 700; font-size: 1.75rem; line-height: 1.12; color: #2b2118; }
+.sticky.pink { background-color: #f5c6bd; }
+.sticky.mint { background-color: #cfe5c4; }
+.sticky.blue { background-color: #c8dced; }
+.sticky .small { font-family: var(--body); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+.sticky .who { display: block; margin-top: .6rem; font: 600 .78rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #5a4636; font-variant-numeric: slashed-zero; }
+
+@media (min-width: 760px) {
+  .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .portrait { grid-column: 1 / span 5; grid-row: 1 / span 2; justify-self: start; margin-top: 1.5rem; }
+  .intro { grid-column: 6 / span 7; grid-row: 1; }
+  .hero .sticky { grid-column: 8 / span 5; grid-row: 2; justify-self: end; margin-top: -1rem; }
+  .hero .hint { grid-column: 6 / span 3; grid-row: 2; align-self: start; margin-top: 1.25rem; }
+}
+@media (min-width: 1040px) {
+  .portrait { grid-column: 1 / span 4; width: 100%; max-width: 380px; }
+  .intro { grid-column: 5 / span 8; }
+  .hero .sticky { grid-column: 10 / span 3; margin-top: -2.5rem; margin-right: -.5rem; }
+  .hero .hint { grid-column: 5 / span 4; margin-top: 1.75rem; }
+}
+
+/* ---------- work ---------- */
+.work-grid { display: grid; grid-template-columns: 1fr; gap: 3rem 2rem; align-items: start; }
+.proj .ph { aspect-ratio: var(--ar, 4 / 3); }
+.proj .cap { font-family: var(--hand); font-weight: 700; font-size: 1.85rem; line-height: 1.05; padding: .75rem .2rem .2rem; }
+.proj .cap a { text-decoration: none; }
+.proj .cap a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.proj .cap a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.proj:has(.cap a:focus-visible) { outline: 3px solid #1f4f8f; outline-offset: 5px; }
+.proj .cap a:focus-visible { outline: none; }
+@supports not selector(:has(*)) { .proj .cap a:focus-visible { outline: 3px solid #1f4f8f; } }
+.proj .desc { font-size: .98rem; line-height: 1.55; color: var(--ink); padding: .35rem .2rem 0; }
+.proj .meta { padding: .7rem .2rem 1.1rem; font: 500 .74rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-variant-numeric: slashed-zero; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.proj .meta .go { color: var(--ink); white-space: nowrap; }
+.print { padding: 0; background: transparent; }
+.print .ph { border: 9px solid #fffefa; box-shadow: var(--sh-1); background: #fffefa; }
+.print .slip {
+  position: relative; margin: -.6rem 1.2rem 0 1.6rem; padding: .35rem 1rem .2rem; background: var(--card);
+  box-shadow: 0 1px 1px rgba(var(--tint), .14), 0 8px 14px -8px rgba(var(--tint), .35);
+}
+.print .slip .cap { padding-top: .6rem; }
+.stamp {
+  position: absolute; z-index: 2; right: 1rem; top: 1rem; pointer-events: none;
+  font: 600 .82rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap;
+  color: #fff6ec; background: rgba(161, 48, 31, .92); padding: .5rem .6rem; border-radius: 3px; rotate: 6deg;
+  box-shadow: 0 0 0 2px #fff6ec, 0 0 0 3.5px rgba(161, 48, 31, .92);
+}
+.work .sticky { justify-self: center; }
+.more { margin-top: 3rem; display: flex; justify-content: center; }
+
+@media (min-width: 640px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1040px) {
+  .work-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3.5rem 2.25rem; }
+  .s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; }
+  .work-grid > * { margin-top: var(--mt, 0); }
+}
+
+/* ---------- experience: index cards ---------- */
+.cards { display: grid; grid-template-columns: 1fr; gap: 2.5rem 1.75rem; align-items: start; }
+.card {
+  padding: 1.15rem 1.25rem 1.4rem; background: var(--card);
+  box-shadow: var(--sh-1);
+}
+.card .when {
+  display: inline-block; white-space: nowrap; font: 600 .76rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; font-variant-numeric: slashed-zero;
+  color: var(--red-ink); padding: .4rem .5rem .36rem; border: 1.5px solid currentColor; border-radius: 3px; rotate: -2deg;
+}
+.card h3 { margin: .75rem -1.25rem 0; padding: 0 1.25rem .7rem; border-bottom: 1.5px solid rgba(196, 72, 60, .55); }
+.card .role { display: block; font: 600 1.02rem/1.25 var(--body); }
+.card .role a { text-decoration-color: rgba(42, 33, 25, .45); }
+.card .org { display: block; font-family: var(--hand); font-weight: 700; font-size: 1.6rem; line-height: 1.1; color: #22467a; margin-top: .15rem; }
+.card .d {
+  margin-top: .55rem; font-size: .98rem; line-height: 1.6rem;
+  background-image: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) calc(1.6rem - 1px), rgba(84, 128, 186, .26) calc(1.6rem - 1px), rgba(84, 128, 186, .26) 1.6rem);
+}
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) {
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem 2rem; }
+  .cards > :nth-child(4n+2) { margin-top: 1.75rem; }
+  .cards > :nth-child(4n+3) { margin-top: .5rem; }
+  .cards > :nth-child(4n) { margin-top: 2.25rem; }
+}
+
+/* ---------- skills: label maker ---------- */
+.skills-grid { display: grid; grid-template-columns: 1fr; gap: 2.25rem 2.5rem; align-items: start; }
+.skills-grid .sticky { width: min(100%, 290px); }
+.sk h3 { font-family: var(--hand); font-weight: 700; font-size: 1.75rem; line-height: 1.1; margin-bottom: .7rem; }
+.sk ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem .55rem; }
+.sk li {
+  white-space: nowrap; font: 600 .8rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; font-variant-numeric: slashed-zero;
+  color: #fbf6ec; padding: .55rem .7rem .5rem; border-radius: 2px;
+  background: var(--tape-c, #1f1b18) linear-gradient(180deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.03) 35%, rgba(0,0,0,0) 55%, rgba(0,0,0,.16) 100%);
+  text-shadow: 0 1px 0 rgba(0,0,0,.55), 0 -1px 0 rgba(255,255,255,.16);
+  box-shadow: 0 1px 1px rgba(var(--tint), .3), 0 4px 8px -4px rgba(var(--tint), .45);
+}
+.sk li:nth-child(3n+2) { rotate: .8deg; }
+.sk li:nth-child(3n) { rotate: -.7deg; }
+.sk.c-red { --tape-c: #9e2f22; }
+.sk.c-blue { --tape-c: #1f3f68; }
+.sk.c-green { --tape-c: #2e5137; }
+.sk.c-ink { --tape-c: #1f1b18; }
+@media (min-width: 640px) { .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .skills-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem 2.25rem; } .skills-grid > :nth-child(2n) { margin-top: 1rem; } }
+
+/* ---------- awards (clippings) + education (tickets) ---------- */
+.along { display: grid; grid-template-columns: 1fr; gap: 2.5rem 2rem; align-items: start; }
+.clipping { filter: drop-shadow(0 6px 8px rgba(var(--tint), .28)) drop-shadow(0 1px 1px rgba(var(--tint), .2)); }
+.clipping .inner {
+  background: #f1ecdf; padding: 1.4rem 1.4rem 1.6rem;
+  clip-path: polygon(0 2%, 6% 0, 14% 1.5%, 23% 0, 34% 1.2%, 47% 0, 58% 1.6%, 70% .2%, 81% 1.4%, 92% 0, 100% 1.8%, 99.2% 30%, 100% 62%, 99.4% 98%, 90% 100%, 78% 98.6%, 64% 100%, 50% 98.4%, 37% 100%, 24% 98.8%, 11% 100%, 0 98.2%, .8% 66%, 0 34%);
+  background-image: linear-gradient(180deg, rgba(var(--tint), .05), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 75%, rgba(var(--tint), .06));
+}
+.clipping .kicker { font: 600 .74rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-variant-numeric: slashed-zero; border-bottom: 1px solid rgba(42,33,25,.35); padding-bottom: .5rem; }
+.clipping h3 { font: 650 1.45rem/1.12 var(--display); letter-spacing: -.01em; margin-top: .7rem; }
+.clipping p.body { margin-top: .6rem; font-size: .98rem; line-height: 1.55; text-align: left; hyphens: auto; }
+.ticket {
+  display: grid; grid-template-columns: 1fr auto; background: #e6ecd9; box-shadow: var(--sh-1);
+  -webkit-mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.ticket.t2 { background: #f0dccb; }
+.ticket.t3 { background: #dde6ee; }
+.ticket .main { padding: 1.1rem 1.1rem 1.2rem 1.5rem; }
+.ticket .kind { font: 600 .72rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #4f4338; font-variant-numeric: slashed-zero; }
+.ticket h3 { font: 650 1.25rem/1.15 var(--display); margin-top: .5rem; }
+.ticket .ln { font-size: .98rem; line-height: 1.45; margin-top: .3rem; }
+.ticket .stub { display: grid; place-items: center; padding: 0 .9rem; border-left: 2px dashed rgba(42, 33, 25, .35); }
+.ticket .stub span { writing-mode: vertical-rl; rotate: 180deg; font: 600 .72rem/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #4f4338; white-space: nowrap; }
+.tickets { display: grid; gap: 1.6rem; }
+@media (min-width: 760px) { .along { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) {
+  .along { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3rem 2.25rem; }
+  .along .c1 { grid-column: 1 / span 4; }
+  .along .c2 { grid-column: 5 / span 4; margin-top: 2.5rem; }
+  .along .tickets { grid-column: 9 / span 4; grid-row: 1 / span 2; }
+  .along .c3 { grid-column: 1 / span 5; grid-row: 2; margin-top: -.5rem; }
+  .along .sticky { grid-column: 6 / span 3; grid-row: 2; justify-self: center; margin-top: 1.5rem; }
+}
+
+/* ---------- writing ---------- */
+.notes { display: grid; grid-template-columns: 1fr; gap: 2.5rem 2rem; align-items: start; }
+.note {
+  padding: 1.5rem 1.4rem 1.5rem; background: #fffefa; box-shadow: var(--sh-1);
+  background-image: linear-gradient(90deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2.2rem, rgba(196, 72, 60, .35) 2.2rem, rgba(196, 72, 60, .35) calc(2.2rem + 1px), rgba(0,0,0,0) calc(2.2rem + 1px));
+  padding-left: 3rem;
+}
+.note .k { font: 500 .74rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-variant-numeric: slashed-zero; }
+.note h3 { font: 650 1.35rem/1.15 var(--display); letter-spacing: -.01em; margin-top: .5rem; }
+.note h3 a { text-decoration: none; }
+.note h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.note h3 a:hover { text-decoration: underline; }
+.note:has(h3 a:focus-visible) { outline: 3px solid #1f4f8f; outline-offset: 5px; }
+.note h3 a:focus-visible { outline: none; }
+@supports not selector(:has(*)) { .note h3 a:focus-visible { outline: 3px solid #1f4f8f; } }
+.note p.s { margin-top: .6rem; font-size: .98rem; line-height: 1.55; }
+.paperclip {
+  position: absolute; top: -14px; left: 1.1rem; width: 16px; height: 46px; z-index: 3; pointer-events: none;
+  border: 2.5px solid #8f8b85; border-radius: 9px;
+}
+.paperclip::after { content: ""; position: absolute; left: 2px; right: 2px; top: 7px; bottom: -7px; border: 2.5px solid #a19d96; border-top: 0; border-radius: 0 0 7px 7px; }
+.writing .sticky { justify-self: center; align-self: center; width: min(100%, 300px); }
+@media (min-width: 640px) { .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) {
+  .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 2.25rem; }
+  .notes > :nth-child(3n+2) { margin-top: 2rem; }
+  .notes > :nth-child(3n) { margin-top: .75rem; }
+}
+
+/* ---------- contact: postcard ---------- */
+.postcard {
+  max-width: 980px; margin: 0 auto; background: #fbf7ec; box-shadow: var(--sh-2);
+  display: grid; grid-template-columns: 1fr; gap: 0;
+  background-image: linear-gradient(180deg, rgba(var(--tint), .04), rgba(0,0,0,0) 40%);
+}
+.postcard .msg { padding: clamp(1.5rem, 4vw, 2.75rem); }
+.postcard .msg p { margin-top: 1.4rem; font: italic 400 clamp(1.3rem, 2.2vw, 1.65rem)/1.45 var(--body); max-width: 26ch; }
+.postcard .sig { display: block; margin-top: 1.2rem; font-size: 2.2rem; line-height: 1; color: var(--red-ink); rotate: -3deg; transform-origin: 0 50%; }
+.postcard .addr { padding: clamp(1.5rem, 4vw, 2.75rem); border-top: 1.5px solid rgba(42, 33, 25, .25); position: relative; }
+.stampbox { display: flex; justify-content: flex-end; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+.postmark { width: 92px; height: 92px; border-radius: 50%; border: 2px solid rgba(34, 70, 122, .7); display: grid; place-items: center; text-align: center; color: #22467a; font: 600 .64rem/1.25 var(--mono); letter-spacing: .14em; text-transform: uppercase; rotate: -14deg; margin-top: 1.2rem; }
+.pstamp {
+  width: 100px; padding: 9px; rotate: 3deg;
+  background: radial-gradient(circle, #fbf7ec 0, #fbf7ec 2.6px, rgba(251,247,236,0) 3.1px) -5px -5px / 10px 10px, #fffefa;
+  box-shadow: 0 1px 2px rgba(var(--tint), .25);
+}
+.pstamp img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 26%; width: 100%; }
+.addr ul { list-style: none; margin: 0; padding: 0; }
+.addr li { border-bottom: 1.5px solid rgba(42, 33, 25, .28); padding: .7rem 0 .45rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.addr li .k { font: 600 .74rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.addr li a { font-family: var(--hand); font-weight: 700; font-size: 1.6rem; line-height: 1.1; text-decoration-thickness: 1.5px; overflow-wrap: anywhere; }
+@media (min-width: 760px) {
+  .postcard { grid-template-columns: 1.1fr 1fr; }
+  .postcard .addr { border-top: 0; border-left: 1.5px solid rgba(42, 33, 25, .25); margin: 2rem 0; padding-top: .75rem; padding-bottom: .75rem; }
+}
+
+/* ---------- footer ---------- */
+footer { max-width: 1320px; margin: 0 auto; padding: clamp(4rem, 8vw, 6rem) clamp(1rem, 4vw, 2.5rem) 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; }
+footer .tag { font-size: 1.9rem; line-height: 1.1; rotate: -2deg; }
+footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+footer li a { font: 600 .8rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; display: inline-block; padding: .5rem 0; }
+
+/* tidy button */
+.tidy {
+  position: fixed; right: clamp(1rem, 2.5vw, 2rem); bottom: clamp(1rem, 2.5vw, 2rem); z-index: 90;
+  display: none; align-items: center; gap: .6rem; white-space: nowrap; cursor: pointer;
+  font: 600 .9rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase;
+  color: #fbf6ea; border: 0; border-radius: 3px; padding: .9rem 1.1rem .85rem;
+  background: #9e2f22 linear-gradient(180deg, rgba(255,255,255,.14), rgba(0,0,0,0) 45%, rgba(0,0,0,.18));
+  text-shadow: 0 1px 0 rgba(0,0,0,.55);
+  box-shadow: 0 2px 2px rgba(var(--tint), .25), 0 10px 22px -8px rgba(var(--tint), .6);
+  transition: translate .3s cubic-bezier(.3, 1.4, .5, 1), opacity .3s ease;
+}
+html.can-drag.has-moved .tidy { display: inline-flex; }
+.tidy:hover { translate: 0 -2px; }
+.tidy:focus-visible { outline: 3px solid #1f4f8f; outline-offset: 3px; }
+.tidy svg { width: 16px; height: 16px; flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .piece { transition: opacity .5s ease !important; }
+  html.drop .piece:not(.landed) { translate: none; rotate: none; scale: none; }
+  .tidy { transition: opacity .3s ease; }
+  .tidy:hover { translate: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#main">Rabiat Sadiq</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a class="tab" href="#work">Work</a></li>
+      <li><a class="tab" href="#experience">Experience</a></li>
+      <li><a class="tab" href="#writing">Writing</a></li>
+      <li><a class="tab" href="#contact">Contact</a></li>
+      <li><a class="tab" href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <figure class="piece polaroid portrait" style="--r:-4deg">
+      <span class="tape t-top" aria-hidden="true"></span>
+      <div class="ph"><img src="../assets/img/me%20portrait%20retro.png" width="1024" height="1536" alt="Illustrated portrait of Rabiat smiling, sunglasses pushed up on her head, in front of a retro sunset."></div>
+      <figcaption class="hand">Hey there! 👋🏾</figcaption>
+    </figure>
+
+    <div class="piece intro" style="--r:1.2deg">
+      <span class="clip" aria-hidden="true"></span>
+      <h1 id="hero-title"><span class="h1a">I'm Rabiat.</span> <span class="h1b">Professional mad scientist.</span></h1>
+      <p class="lead">I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn't.</p>
+      <p class="ctas">
+        <a class="btn btn-ink" href="../projects.html">Explore Projects</a>
+        <a class="btn btn-paper" href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a>
+      </p>
+    </div>
+
+    <p class="hint hand" aria-hidden="true">(everything on this board can be picked up)</p>
+
+    <aside class="piece sticky" style="--r:4deg" aria-hidden="true">
+      <p>The discipline changes, the curiosity doesn't.</p>
+    </aside>
+  </section>
+
+  <!-- work -->
+  <section id="work" class="zone work" aria-labelledby="work-h">
+    <div class="zone-head">
+      <h2 id="work-h" class="label">Selected work</h2>
+      <p class="aside hand">building things that sense and respond to people</p>
+    </div>
+
+    <div class="work-grid">
+      <article class="piece proj print s5" style="--r:-1.6deg; --ar: 1400 / 906">
+        <span class="tape t-tl" aria-hidden="true"></span>
+        <span class="tape t-tr sage" aria-hidden="true"></span>
+        <div class="ph"><img src="../assets/img/projects/visionpro/hero-pinch.jpg" width="1400" height="906" loading="lazy" alt="A hand pinching in a Vision Pro scene while an Apple Watch on the wrist lights up."></div>
+        <div class="slip">
+          <h3 class="cap"><a href="../case-studies/visionpro-wrist-haptics.html">VisionPro Wrist Spatial Feedback</a></h3>
+          <p class="desc">Spatial interfaces tell you what happened by showing you, which fails the moment you look away. Vision Pro sends semantic interaction events, an iPhone relays them, and the Apple Watch decides how each one should feel.</p>
+          <p class="meta"><span>XR · HCI · UX</span><span class="go">Case Study ↗</span></p>
+        </div>
+      </article>
+
+      <article class="piece proj polaroid s3" style="--r:2.6deg; --ar: 1 / 1; --mt: 1.5rem">
+        <span class="pin" aria-hidden="true"></span>
+        <div class="ph"><img src="../assets/img/mm.png" width="1280" height="1280" loading="lazy" alt="Four photos of the Magic Mitts haptic glove, gripping an apple and resting open."></div>
+        <span class="stamp" aria-hidden="true">1st Place</span>
+        <h3 class="cap"><a href="../case-studies/case-study.html">Magic Mitts</a></h3>
+        <p class="desc">1st Place UTSA Tech Symposium • Affordable haptic VR glove with electromagnetic braking. 18% latency reduction, 24% comfort improvement.</p>
+        <p class="meta"><span>XR · Hardware · Unity</span><span class="go">Case Study ↗</span></p>
+      </article>
+
+      <article class="piece proj polaroid s4" style="--r:-2.2deg; --ar: 16 / 10; --mt: .25rem">
+        <span class="tape t-top rose" aria-hidden="true"></span>
+        <div class="ph"><img src="../assets/img/projects/ai-music-identifier/hero.jpg" width="1400" height="788" loading="lazy" alt="Three probability curves on a dark ground with a dashed threshold line through them."></div>
+        <h3 class="cap"><a href="../case-studies/ai-music-identifier.html">AI Music Identifier</a></h3>
+        <p class="desc">Is this song made by a person? A classifier for AI-generated music from ten seconds of audio, running in Core ML on an iPhone with no network. Test AUC 0.984, and 80% recall on a generator it never saw in training.</p>
+        <p class="meta"><span>ML · Audio · iOS</span><span class="go">Case Study ↗</span></p>
+      </article>
+
+      <aside class="piece sticky pink s3" style="--r:-5deg; --mt: 2rem" aria-hidden="true">
+        <p>Translation is solved; the hard part is deciding what deserves 20 to 40 cells.</p>
+      </aside>
+
+      <article class="piece proj polaroid s4" style="--r:1.8deg; --ar: 4 / 3; --mt: -1rem">
+        <span class="pin navy" aria-hidden="true"></span>
+        <div class="ph"><img src="../assets/img/projects/xr-pain/laser-peak.jpg" width="1400" height="680" loading="lazy" alt="A virtual forearm in the headset, lit by a glowing red heat cue." style="object-position: 62% 50%"></div>
+        <h3 class="cap"><a href="../case-studies/case-study-pain-xr.html">XR Pain Perception</a></h3>
+        <p class="desc">The XR side of a CMU lab pain study: a body-tracked virtual arm, visual and sound cues timed to a medical thermode, and pain ratings inside the headset.</p>
+        <p class="meta"><span>XR · Research · HCI</span><span class="go">Case Study ↗</span></p>
+      </article>
+
+      <article class="piece proj print s5" style="--r:-1deg; --ar: 16 / 9; --mt: 1rem">
+        <span class="tape t-top blue" aria-hidden="true"></span>
+        <div class="ph"><img src="../assets/img/projects/amazon-music-superfan.jpg" width="1280" height="720" loading="lazy" alt="A phone showing a Superfan Card next to the words All new Superfan Card."></div>
+        <div class="slip">
+          <h3 class="cap"><a href="../case-studies/case-study-amazon-music.html">Amazon Music Adaptive UI</a></h3>
+          <p class="desc">CMU MHCI capstone with Amazon Music: Adaptive UI that recognizes listening loyalty across three fan tiers, without asking fans to broadcast.</p>
+          <p class="meta"><span>HCI · UX · Research</span><span class="go">Case Study ↗</span></p>
+        </div>
+      </article>
+
+      <article class="piece proj polaroid s4" style="--r:-2.8deg; --ar: 3 / 2">
+        <span class="tape t-top sage" aria-hidden="true"></span>
+        <div class="ph"><img src="../assets/img/ps.PNG" width="1536" height="1024" loading="lazy" alt="Ink-painted PlayStation symbols among blossoming trees and misty mountains."></div>
+        <h3 class="cap"><a href="../case-studies/case-study-ps.html">Gameplay Video Score Extraction Pipeline</a></h3>
+        <p class="desc">Applied ML internship at PlayStation: a pipeline that pulls on-screen scores out of long gameplay streams and aligns them to timestamps.</p>
+        <p class="meta"><span>ML · Data · Streaming</span><span class="go">Case Study ↗</span></p>
+      </article>
+
+      <article class="piece proj polaroid s4" style="--r:2deg; --ar: 1186 / 924; --mt: 2.25rem">
+        <span class="pin mustard" aria-hidden="true"></span>
+        <div class="ph"><img src="../assets/img/projects/watch-swipe-surface/hero.jpg" width="1186" height="924" loading="lazy" alt="An Apple Watch face reading Tangerine, 1 of 8, beside a phone showing a paired control screen."></div>
+        <h3 class="cap"><a href="../case-studies/watch-swipe-surface.html">watchOS Swipe Surface</a></h3>
+        <p class="desc">The Apple Watch as a palm-sized touch surface, with a haptic engine and a radio link to every other Apple device you carry.</p>
+        <p class="meta"><span>HCI · UX · Software</span><span class="go">Case Study ↗</span></p>
+      </article>
+
+      <article class="piece proj print s4" style="--r:-1.4deg; --ar: 16 / 9; --mt: .5rem">
+        <span class="tape t-tl rose" aria-hidden="true"></span>
+        <span class="tape t-br" aria-hidden="true"></span>
+        <div class="ph"><img src="../assets/img/projects/spotify-vs-ai-research.png" width="2080" height="1167" loading="lazy" alt="Spotify vs. AI research report cover: a listener in red headphones beside a waveform."></div>
+        <div class="slip">
+          <h3 class="cap"><a href="../case-studies/case-study-spotify.html">Spotify vs AI Research Study</a></h3>
+          <p class="desc">How Spotify listeners perceive AI-generated music, and how clearer labels and controls could build trust.</p>
+          <p class="meta"><span>HCI · Research · UX</span><span class="go">Case Study ↗</span></p>
+        </div>
+      </article>
+
+      <article class="piece proj polaroid s4" style="--r:1.2deg; --ar: 16 / 10; --mt: -.5rem">
+        <span class="tape t-top" aria-hidden="true"></span>
+        <div class="ph"><img src="../assets/img/projects/ethics-of-meta/card.jpg" width="1600" height="1000" loading="lazy" alt="Heat map of race bias harmfulness ratings by gender and racial background."></div>
+        <h3 class="cap"><a href="../case-studies/ethics-of-meta.html">The Ethics of Meta: Everyday AI Auditing</a></h3>
+        <p class="desc">Can everyday people spot harmful behaviour in generative AI? Research on Meta AI, plus a heuristic evaluation and 10 usability sessions on CMU's WeAudit tool.</p>
+        <p class="meta"><span>HCI · Research · UX</span><span class="go">Case Study ↗</span></p>
+      </article>
+
+      <article class="piece proj polaroid s4" style="--r:-2deg; --ar: 16 / 9; --mt: 1.75rem">
+        <span class="pin" aria-hidden="true"></span>
+        <div class="ph"><img src="../assets/img/projects/text-to-braille/hero-text.jpg" width="1400" height="787" loading="lazy" alt="A printed page with an arrow pointing to raised braille cells."></div>
+        <h3 class="cap"><a href="https://github.com/RabiatS/text-to-physical-adaptive-braille">Text to Braille</a></h3>
+        <p class="desc">An adaptive refreshable braille display. Translation is solved; the hard part is deciding what deserves 20 to 40 cells when speech outruns touch reading.</p>
+        <p class="meta"><span>Hardware · ML · Research</span><span class="go">GitHub ↗</span></p>
+      </article>
+
+      <article class="piece proj print s4" style="--r:1.6deg; --ar: 1024 / 547; --mt: .25rem">
+        <span class="tape t-top sage" aria-hidden="true"></span>
+        <div class="ph"><img src="../assets/img/projects/perspective.png" width="1024" height="547" loading="lazy" alt="A dataset rendered as a glowing 3D surface in orange and violet, with control panels around it."></div>
+        <div class="slip">
+          <h3 class="cap"><a href="https://github.com/RabiatS/PERSPECTIVE">Perspective</a></h3>
+          <p class="desc">Drag in any dataset (CSV, JSON, GeoJSON, or audio) and an AI agent maps it to the right 3D view. Orbit, explore, and get anomaly pins dropped directly into the scene.</p>
+          <p class="meta"><span>Web · Data · AI</span><span class="go">GitHub ↗</span></p>
+        </div>
+      </article>
+    </div>
+    <p class="more"><a class="btn btn-paper" href="../projects.html">Explore Projects</a></p>
+  </section>
+
+  <!-- experience -->
+  <section id="experience" class="zone" aria-labelledby="exp-h">
+    <div class="zone-head">
+      <h2 id="exp-h" class="label">Experience</h2>
+    </div>
+    <div class="cards">
+      <article class="piece card" style="--r:-1.5deg">
+        <span class="pin" aria-hidden="true"></span>
+        <p class="when">Jan 2026 – Jul 2026</p>
+        <h3><span class="role"><a href="../case-studies/case-study-amazon-music.html">Project Manager &amp; Engineer</a></span><span class="org">Amazon Music Capstone</span></h3>
+        <p class="d">Led Adaptive UI research and product vision for Amazon Music: recognizing long-term fan loyalty across three listening tiers without requiring public performance.</p>
+      </article>
+      <article class="piece card" style="--r:1.4deg">
+        <span class="tape t-top sage" aria-hidden="true"></span>
+        <p class="when">Spring 2026 – Apr 2026</p>
+        <h3><span class="role">AI Research Engineer</span><span class="org">Xbox</span></h3>
+        <p class="d">Xbox x CMU Measuring Social: Research collaboration with Xbox exploring AI-driven approaches to measure and understand social interactions in gaming environments.</p>
+      </article>
+      <article class="piece card" style="--r:-.8deg">
+        <span class="pin navy" aria-hidden="true"></span>
+        <p class="when">Sep 2025 – Aug 2026</p>
+        <h3><span class="role">Research Assistant</span><span class="org">CMU Augmented Perception Lab</span></h3>
+        <p class="d">Building multimodal XR prototypes to study pain perception. Unity/C# development with structured logging for future ML-driven personalization.</p>
+      </article>
+      <article class="piece card" style="--r:2deg">
+        <span class="tape t-top rose" aria-hidden="true"></span>
+        <p class="when">Summer 2025</p>
+        <h3><span class="role">Applied ML Intern</span><span class="org">PlayStation (SIE)</span></h3>
+        <p class="d">Built end-to-end pipeline for gameplay score extraction from streaming videos. Parallel cloud ingestion (Ray), FFmpeg clipping, OpenCV processing, Databricks workflows (PySpark, MLflow). 60%+ faster processing.</p>
+      </article>
+      <article class="piece card" style="--r:1.2deg">
+        <span class="tape t-top blue" aria-hidden="true"></span>
+        <p class="when">2024</p>
+        <h3><span class="role">Co-founder / AI &amp; Full-Stack Engineer</span><span class="org">Applied STEM</span></h3>
+        <p class="d">Built AI-powered technical interview platform with React/TypeScript canvas and FastAPI backend. Integrated LLMs with circuit topology for adaptive technical interviewer.</p>
+      </article>
+      <article class="piece card" style="--r:-1.8deg">
+        <span class="pin mustard" aria-hidden="true"></span>
+        <p class="when">Aug 2023 – Dec 2024</p>
+        <h3><span class="role">AI/VR Research Assistant</span><span class="org">UTSA</span></h3>
+        <p class="d">Research on AI-empowered VR content analysis addressing harassment and safety issues. Built Unity/C# prototypes and explored supervised learning/LLM methods for behavior classification.</p>
+      </article>
+      <article class="piece card" style="--r:1deg">
+        <span class="pin" aria-hidden="true"></span>
+        <p class="when">Jun – Aug 2024</p>
+        <h3><span class="role">Apple NACME AIML Intensive</span><span class="org">USC</span></h3>
+        <p class="d">8-week intensive covering EDA, feature engineering, model training/evaluation, deployment. Completed 35 projects including Health ML (Assuage), image classification, and CoreML deployment.</p>
+      </article>
+      <article class="piece card" style="--r:-1.3deg">
+        <span class="tape t-top" aria-hidden="true"></span>
+        <p class="when">Summer 2022</p>
+        <h3><span class="role">Software Product Sprint</span><span class="org">Google</span></h3>
+        <p class="d">Co-built Talky Talky, an audio-responsive web app supporting non-verbal children. Integrated Google Cloud Text-to-Speech APIs.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- skills -->
+  <section id="skills" class="zone" aria-labelledby="skills-h">
+    <div class="zone-head">
+      <h2 id="skills-h" class="label">Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="piece sk c-ink" style="--r:-.6deg">
+        <h3>Machine Learning / CV</h3>
+        <ul><li>Python</li><li>PyTorch</li><li>scikit-learn</li><li>OpenCV</li><li>TensorFlow</li></ul>
+      </div>
+      <div class="piece sk c-red" style="--r:.8deg">
+        <h3>Data Pipelines</h3>
+        <ul><li>Ray</li><li>Databricks</li><li>PySpark</li><li>MLflow</li><li>FFmpeg</li></ul>
+      </div>
+      <div class="piece sk c-blue" style="--r:-1deg">
+        <h3>XR / Unity</h3>
+        <ul><li>Unity (C#)</li><li>Meta XR SDK</li><li>VR Prototyping</li><li>AR</li></ul>
+      </div>
+      <div class="piece sk c-green" style="--r:.6deg">
+        <h3>Mobile / Cloud</h3>
+        <ul><li>Swift (iOS)</li><li>Core ML</li><li>HealthKit</li><li>AWS</li><li>GCP</li></ul>
+      </div>
+      <div class="piece sk c-ink" style="--r:-.8deg">
+        <h3>Web / Full-Stack</h3>
+        <ul><li>React</li><li>TypeScript</li><li>FastAPI</li><li>JavaScript</li></ul>
+      </div>
+      <div class="piece sk c-red" style="--r:1deg">
+        <h3>Hardware / Embedded</h3>
+        <ul><li>Microcontroller</li><li>Sensor &amp; Signal Processing</li><li>ESP32</li><li>Sensors</li></ul>
+      </div>
+      <div class="piece sk c-blue" style="--r:-.5deg">
+        <h3>Research Methods</h3>
+        <ul><li>User-Centered Research</li><li>UX Evaluation</li><li>HCI Research</li><li>Experimental Design</li><li>Data Collection</li><li>Qualitative Analysis</li></ul>
+      </div>
+      <aside class="piece sticky" style="--r:3deg">
+        <p>Models that run where they are used: on an iPhone, in a video pipeline, on health data.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- awards + education -->
+  <section id="along" class="zone" aria-labelledby="along-h">
+    <div class="zone-head">
+      <h2 id="along-h" class="label">Awards &amp; education</h2>
+    </div>
+    <div class="along">
+      <article class="piece clipping c1" style="--r:-2deg">
+        <span class="tape t-top" aria-hidden="true"></span>
+        <div class="inner">
+          <p class="kicker">Award</p>
+          <h3>1st Place · UTSA Tech Symposium</h3>
+          <p class="body">Magic Mitts haptic VR glove project won top prize out of 89 teams. Recognized for innovation in affordable haptics and human-centered design.</p>
+        </div>
+      </article>
+      <article class="piece clipping c2" style="--r:1.5deg">
+        <span class="pin navy" aria-hidden="true"></span>
+        <div class="inner">
+          <p class="kicker">Award</p>
+          <h3>Apple NACME AIML Intensive</h3>
+          <p class="body">Selected for intensive 8-week program at USC. Completed 35 projects covering ML fundamentals, deep learning, and iOS deployment.</p>
+        </div>
+      </article>
+      <div class="tickets">
+        <article class="piece ticket" style="--r:2deg">
+          <div class="main"><p class="kind">Education</p><h3>Carnegie Mellon University</h3><p class="ln">Master of Human-Computer Interaction</p><p class="ln">Graduated Aug 2026</p></div>
+          <div class="stub" aria-hidden="true"><span>MHCI</span></div>
+        </article>
+        <article class="piece ticket t2" style="--r:-1.5deg">
+          <div class="main"><p class="kind">Education</p><h3>University of Texas, San Antonio</h3><p class="ln">B.S. Computer Engineering</p><p class="ln">Minor in Computer Science</p></div>
+          <div class="stub" aria-hidden="true"><span>B.S.</span></div>
+        </article>
+        <article class="piece ticket t3" style="--r:1deg">
+          <div class="main"><p class="kind">Education</p><h3>Alief Early College High School</h3></div>
+          <div class="stub" aria-hidden="true"><span>Edu</span></div>
+        </article>
+      </div>
+      <article class="piece clipping c3" style="--r:-1deg">
+        <span class="tape t-tr sage" aria-hidden="true"></span>
+        <div class="inner">
+          <p class="kicker">Award</p>
+          <h3>Scholarships</h3>
+          <p class="body">Michael and Susan Dell Scholar, Horatio Alger Association Texas Scholarship, Apple Scholar Program, UTSA ECE scholarships.</p>
+        </div>
+      </article>
+      <aside class="piece sticky mint" style="--r:3.5deg" aria-hidden="true">
+        <p>won top prize out of 89 teams</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- writing -->
+  <section id="writing" class="zone writing" aria-labelledby="writing-h">
+    <div class="zone-head">
+      <h2 id="writing-h" class="label">Writing</h2>
+      <p class="aside hand">Things I thought about long enough to write down</p>
+    </div>
+    <div class="notes">
+      <article class="piece note" style="--r:-1.2deg">
+        <span class="paperclip" aria-hidden="true"></span>
+        <p class="k">Essay · Oct 2026 · 16 min read</p>
+        <h3><a href="../case-studies/the-point-was-to-learn.html">The Point Was to Learn</a></h3>
+        <p class="s">We train AI by rewarding the finished task and hoping the learning comes along, and most of us grew up under the same deal. From a boat that never finished its race to OpenAI's agents this summer, with the code behind the reward, and what it might look like to reward the learning instead.</p>
+      </article>
+      <article class="piece note" style="--r:1.4deg">
+        <span class="paperclip" aria-hidden="true"></span>
+        <p class="k">Essay · Sep 2026 · 8 min read</p>
+        <h3><a href="../case-studies/watch-swipe-surface.html">Hands in Your Pockets</a></h3>
+        <p class="s">Take the strap off an Apple Watch and what is left is a small bright puck with a haptic engine and a radio to every other screen you own. The day I stopped seeing it as a watch, and what Apple left on the table.</p>
+      </article>
+      <article class="piece note" style="--r:-.6deg">
+        <span class="paperclip" aria-hidden="true"></span>
+        <p class="k">Essay · Sep 2026 · 7 min read</p>
+        <h3><a href="../case-studies/lantern.html">If AI Goes Dark</a></h3>
+        <p class="s">Why I built a language model that lives entirely on the phone. On power, on keeping small tasks small, on having no signal, and on the lantern that always worked when the light went out.</p>
+      </article>
+      <article class="piece note" style="--r:1deg">
+        <span class="paperclip" aria-hidden="true"></span>
+        <p class="k">Case study · Sep 2026 · 14 min read</p>
+        <h3><a href="../case-studies/ember.html">Ember: a week, then gone</a></h3>
+        <p class="s">A private photo app for a small circle of friends. The storage problem nobody talks about, a design system built to feel like coming home, and an architecture where deletion is a technical promise rather than a setting.</p>
+      </article>
+      <aside class="piece sticky blue" style="--r:-2.5deg">
+        <p class="small">For the record, I still do not like writing. The thinking is mine. The proofreading, luckily, is something AI turned out to be good at.</p>
+        <span class="who">Rabiat</span>
+      </aside>
+      <article class="piece note" style="--r:-1.6deg">
+        <span class="paperclip" aria-hidden="true"></span>
+        <p class="k">Field note · Aug 2026 · 14 min read</p>
+        <h3><a href="../case-studies/ai-music-identifier.html">What the Detector Actually Learned</a></h3>
+        <p class="s">An on-device detector for AI-generated music. The leaky first attempt, the rebuild, and a robustness sweep that showed filtering moves the operating point rather than destroying the signal. Assumes some ML.</p>
+      </article>
+      <article class="piece note" style="--r:.8deg">
+        <span class="paperclip" aria-hidden="true"></span>
+        <p class="k">Essay · Aug 2026 · 10 min read</p>
+        <h3><a href="../case-studies/sillage.html">Sillage</a></h3>
+        <p class="s">The perfume word for the trail you leave after you have walked past. What software would look like if a perfumer designed it: layered from small things, shaped in time, and made to fade on purpose.</p>
+      </article>
+      <article class="piece note" style="--r:1.3deg">
+        <span class="paperclip" aria-hidden="true"></span>
+        <p class="k">Case study · Sep 2026 · 9 min read</p>
+        <h3><a href="../case-studies/visionpro-wrist-haptics.html">Feeling the Interface</a></h3>
+        <p class="s">Spatial interfaces tell you what happened by showing you, which fails the moment you look away. Putting the confirmation on the wrist instead, with hardware somebody is already wearing.</p>
+      </article>
+      <article class="piece note" style="--r:-.9deg">
+        <span class="paperclip" aria-hidden="true"></span>
+        <p class="k">Case study · Aug 2026 · 10 min read</p>
+        <h3><a href="../case-studies/case-study-amazon-music.html">Amazon Music Adaptive UI</a></h3>
+        <p class="s">Eight months with Amazon Music through the CMU MHCI capstone. Listeners want social, human-feeling discovery, but many refuse to broadcast their taste. Resolving that contradiction became the design.</p>
+      </article>
+    </div>
+    <p class="more"><a class="btn btn-paper" href="../writing.html">All writing</a></p>
+  </section>
+
+  <!-- contact -->
+  <section id="contact" class="zone" aria-labelledby="contact-h">
+    <div class="piece postcard" style="--r:-1deg">
+      <span class="tape t-tl" aria-hidden="true"></span>
+      <span class="tape t-br rose" aria-hidden="true"></span>
+      <div class="msg">
+        <h2 id="contact-h" class="label">Contact</h2>
+        <p>Whether you want to collaborate, learn more about my work, or just say hi. I would love to hear from you!</p>
+        <span class="sig hand" aria-hidden="true">Rabiat</span>
+      </div>
+      <div class="addr">
+        <div class="stampbox" aria-hidden="true">
+          <div class="postmark">rabiat<br>sadiq<br>.com</div>
+          <div class="pstamp"><img src="../assets/img/me%20portrait%20retro.png" width="1024" height="1536" alt="" loading="lazy"></div>
+        </div>
+        <ul>
+          <li><span class="k">Email</span><a href="mailto:robbiahsadiq@gmail.com">robbiahsadiq@gmail.com</a></li>
+          <li><span class="k">GitHub</span><a href="https://github.com/RabiatS">RabiatS</a></li>
+          <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/rabiat-sadiq/">rabiat-sadiq</a></li>
+          <li><span class="k">Resume</span><a href="../assets/Rabiat_Sadiq_Resume.pdf">Resume (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="tag hand">Can't believe this is not a portfolio.</p>
+  <nav aria-label="Site">
+    <ul>
+      <li><a href="../projects.html">Projects</a></li>
+      <li><a href="../coursework.html">Coursework</a></li>
+      <li><a href="../lab/">Lab</a></li>
+      <li><a href="../cool.html">Cool</a></li>
+      <li><a href="../writing.html">Writing</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</footer>
+
+<button class="tidy" type="button" aria-disabled="true">
+  <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+  Tidy up
+</button>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var pieces = Array.prototype.slice.call(document.querySelectorAll('.piece'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var tidyBtn = document.querySelector('.tidy');
+
+  /* entry: each piece drops onto the board with its own extra twist */
+  pieces.forEach(function (p, i) {
+    var sign = i % 2 ? 1 : -1;
+    p.style.setProperty('--er', (sign * (4 + (i * 37) % 6)) + 'deg');
+    p.dx = 0; p.dy = 0;
+    Array.prototype.forEach.call(p.querySelectorAll('a, img'), function (el) { el.setAttribute('draggable', 'false'); });
+  });
+
+  if ('IntersectionObserver' in window) {
+    root.classList.add(reduce.matches ? 'fade' : 'drop');
+    var io = new IntersectionObserver(function (entries) {
+      var k = 0;
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        el.style.transitionDelay = (k++ * 90) + 'ms';
+        el.classList.add('landed');
+        io.unobserve(el);
+        setTimeout(function () { el.style.transitionDelay = ''; }, 1500);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+    pieces.forEach(function (p) { io.observe(p); });
+    /* anything focused by keyboard lands at once */
+    document.addEventListener('focusin', function (e) {
+      var p = e.target.closest && e.target.closest('.piece');
+      if (p && !p.classList.contains('landed')) { p.classList.add('landed'); io.unobserve(p); }
+    });
+  }
+
+  /* pick up and drag, desktop pointers only */
+  var fine = window.matchMedia('(pointer: fine) and (min-width: 1040px)');
+  var z = 10;
+  function setOffset(p, x, y) {
+    p.dx = x; p.dy = y;
+    p.style.setProperty('--dx', x + 'px');
+    p.style.setProperty('--dy', y + 'px');
+  }
+  function anyMoved() { return pieces.some(function (p) { return p.dx || p.dy; }); }
+  function tidy() {
+    root.classList.add('tidying');
+    pieces.forEach(function (p) { setOffset(p, 0, 0); });
+    setTimeout(function () {
+      root.classList.remove('tidying');
+      pieces.forEach(function (p) { p.style.zIndex = ''; });
+    }, 760);
+    tidyBtn.setAttribute('aria-disabled', 'true');
+  }
+  function syncDrag() {
+    root.classList.toggle('can-drag', fine.matches);
+    if (!fine.matches && anyMoved()) tidy();
+  }
+  syncDrag();
+  if (fine.addEventListener) fine.addEventListener('change', syncDrag);
+  tidyBtn.addEventListener('click', tidy);
+
+  pieces.forEach(function (p) {
+    p.addEventListener('click', function (e) {
+      if (p.justDragged) { e.preventDefault(); e.stopPropagation(); p.justDragged = false; }
+    }, true);
+
+    p.addEventListener('pointerdown', function (e) {
+      if (!fine.matches || e.button !== 0 || e.pointerType === 'touch') return;
+      p.justDragged = false;
+      var sx = e.clientX, sy = e.clientY, ox = p.dx, oy = p.dy, dragging = false;
+      var r = p.getBoundingClientRect();
+      var vw = root.clientWidth;
+      var docH = root.scrollHeight;
+      var top = r.top + window.scrollY;
+
+      function move(ev) {
+        var mx = ev.clientX - sx, my = ev.clientY - sy;
+        if (!dragging) {
+          if (Math.abs(mx) + Math.abs(my) < 7) return;
+          dragging = true;
+          try { p.setPointerCapture(e.pointerId); } catch (err) {}
+          if (window.getSelection) window.getSelection().removeAllRanges();
+          p.classList.add('lifted');
+          p.style.zIndex = ++z;
+          root.classList.add('is-dragging');
+        }
+        ev.preventDefault();
+        mx = Math.max(12 - r.left, Math.min(vw - 12 - r.right, mx));
+        my = Math.max(12 - top, Math.min(docH - 12 - (top + r.height), my));
+        setOffset(p, ox + mx, oy + my);
+      }
+      function up() {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        if (dragging) {
+          p.justDragged = true;
+          p.classList.remove('lifted');
+          root.classList.remove('is-dragging');
+          tidyBtn.setAttribute('aria-disabled', anyMoved() ? 'false' : 'true');
+          if (anyMoved()) root.classList.add('has-moved');
+        }
+      }
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    });
+  });
+})();
+</script>
+</body>
+</html>

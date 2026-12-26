@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabiat Sadiq</title>
+<meta name="description" content="Rabiat Sadiq works in the space between engineering, research, and design, building things that sense and respond to people.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Rabiat Sadiq">
+<meta property="og:description" content="I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn't.">
+<meta property="og:image" content="https://www.rabiatsadiq.com/assets/img/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F1EEE8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    d.classList.add(reduce ? 'rm' : 'pre');
+    /* failsafe: never leave tiles hidden if the main script does not run */
+    setTimeout(function () { if (!d.classList.contains('ready')) d.classList.remove('pre'); }, 2500);
+  })();
+</script>
+<style>
+  :root {
+    --ground: #F1EEE8;
+    --ground-2: #E9E4DB;
+    --tile: #FCFBF8;
+    --tile-2: #F6F3EE;
+    --ink: #1B1915;
+    --ink-2: #49443B;
+    --ink-3: #635D53;
+    --line: hsl(36 20% 84%);
+    --line-2: hsl(36 18% 76%);
+    --acc: #CC4A1F;
+    --acc-ink: #9E3812;
+    --acc-tint: hsl(18 80% 94%);
+    --r: 22px;
+    --r-s: 14px;
+    --gap: 14px;
+    --sans: "Geist", "Inter Display", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "Geist Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sh: 0 1px 1px hsl(32 30% 30% / .04), 0 2px 6px -2px hsl(32 30% 30% / .07), 0 18px 36px -20px hsl(28 35% 28% / .18);
+    --sh-h: 0 1px 1px hsl(32 30% 30% / .05), 0 8px 18px -8px hsl(32 30% 30% / .14), 0 34px 54px -26px hsl(28 40% 26% / .30);
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 84px; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    background:
+      radial-gradient(120% 70% at 18% -10%, hsl(36 40% 97%) 0%, hsl(36 34% 96% / .85) 22%, hsl(36 30% 95% / .5) 45%, hsl(36 26% 94% / .18) 68%, hsl(36 24% 93% / 0) 100%),
+      var(--ground);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3, p, ul, ol { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  .mono { font-family: var(--mono); font-variant-numeric: slashed-zero tabular-nums; font-feature-settings: "zero" 1, "tnum" 1; }
+  .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  :focus-visible { outline: 3px solid var(--acc-ink); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+  .skip:focus { top: 12px; }
+
+  /* ---------- header ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: hsl(38 30% 94% / .82);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid hsl(36 20% 84% / .7);
+  }
+  .top-in { max-width: 1320px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 4px hsl(18 80% 50% / .14); }
+  .nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+  .nav a { text-decoration: none; color: var(--ink-2); font-weight: 500; font-size: 15px; padding: 8px 12px; border-radius: 999px; white-space: nowrap; transition: background-color .2s, color .2s; }
+  .nav a:hover { background: hsl(36 20% 86% / .7); color: var(--ink); }
+  .nav a.nav-cta { background: var(--ink); color: #FBF8F3; margin-left: 6px; }
+  .nav a.nav-cta:hover { background: #3A352D; }
+
+  /* ---------- bento ---------- */
+  main { max-width: 1320px; margin: 0 auto; padding: 22px 24px 36px; }
+  .bento {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      "hero hero hero hero port port"
+      "hero hero hero hero port port"
+      "auc  auc  rcl  rcl  port port"
+      "work work work work n89  n89"
+      "work work work work n35  n35"
+      "work work work work n60  n60"
+      "recent recent recent earlier earlier earlier"
+      "n18  n18  skills skills skills skills"
+      "write write write write awards awards"
+      "write write write write edu edu"
+      "contact contact contact contact contact contact";
+  }
+  .tile {
+    position: relative;
+    min-width: 0;
+    background: var(--tile);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--sh);
+    padding: 26px;
+    transition: box-shadow .45s var(--ease-out), border-color .45s var(--ease-out);
+  }
+  .tile:hover { box-shadow: var(--sh-h); border-color: var(--line-2); }
+  .pre [data-anim] { opacity: 0; }
+  .pre [data-anim].in { opacity: 1; }
+  .label {
+    font-family: var(--mono);
+    font-variant-numeric: slashed-zero;
+    font-feature-settings: "zero" 1;
+    font-size: 12.5px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink-3);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .label::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--acc); flex: none; }
+  .ne { display: inline-block; margin-left: .28em; transition: transform .35s var(--ease-out); }
+  a:hover > .ne { transform: translate(2px, -2px); }
+
+  /* hero */
+  .t-hero { grid-area: hero; padding: clamp(26px, 3.6vw, 52px); display: flex; flex-direction: column; justify-content: space-between; gap: 30px; overflow: hidden; }
+  .eyebrow { font-size: 17px; color: var(--ink-2); font-weight: 500; }
+  .t-hero h1 {
+    margin-top: 14px;
+    font-size: clamp(44px, 6.6vw, 98px);
+    line-height: .94;
+    letter-spacing: -.045em;
+    font-weight: 700;
+  }
+  .t-hero h1 .b { display: block; color: var(--ink-3); font-weight: 600; }
+  .t-hero h1 .b em { font-style: normal; color: var(--acc); }
+  .lead { font-size: clamp(18px, 1.55vw, 21px); line-height: 1.5; color: var(--ink-2); max-width: 36ch; letter-spacing: -.005em; }
+  .hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 28px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+    min-height: 46px; padding: 0 18px 0 20px; border-radius: 999px;
+    font-weight: 600; font-size: 15.5px; text-decoration: none; letter-spacing: -.005em;
+    transition: background-color .25s, color .25s, border-color .25s, box-shadow .3s;
+  }
+  .btn svg { width: 16px; height: 16px; transition: transform .35s var(--ease-out); }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn-solid { background: var(--ink); color: #FBF8F3; box-shadow: 0 1px 0 hsl(0 0% 100% / .12) inset, 0 6px 16px -8px hsl(30 40% 20% / .5); }
+  .btn-solid:hover { background: #38332B; }
+  .btn-line { border: 1px solid var(--line-2); color: var(--ink); background: hsl(0 0% 100% / .5); }
+  .btn-line:hover { border-color: var(--ink-3); background: #fff; }
+  .tracks-mini { display: grid; gap: 2px; min-width: 0; }
+  .tracks-mini .label { margin-bottom: 8px; }
+  .jump {
+    font: inherit; font-size: 15px; font-weight: 500; color: var(--ink-2);
+    background: none; border: 0; padding: 4px 0; cursor: pointer; text-align: left; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .jump::before { content: ""; width: 14px; height: 1.5px; background: var(--line-2); transition: width .35s var(--ease-out), background-color .3s; }
+  .jump:hover { color: var(--ink); }
+  .jump:hover::before { width: 24px; background: var(--acc); }
+
+  /* portrait */
+  .t-port { grid-area: port; padding: 0; overflow: hidden; min-height: 420px; background: #2A1846; isolation: isolate; }
+  .t-port img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform: scale(1.02); transition: transform 2.4s var(--ease-out); }
+  .t-port:hover img { transform: scale(1.075) translate(-1.2%, -1.6%); }
+  .port-cap {
+    position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 1;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; border-radius: 14px;
+    background: hsl(38 30% 97% / .9);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    font-size: 14px; color: var(--ink);
+  }
+  .port-cap b { font-weight: 650; white-space: nowrap; }
+  .port-cap span { color: var(--ink-3); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* numbers */
+  .t-num { display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  .big {
+    font-size: clamp(56px, 6.4vw, 92px); line-height: .9; font-weight: 700; letter-spacing: -.05em;
+    color: var(--acc);
+    font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+    display: flex; align-items: baseline; flex-wrap: wrap; margin-top: 8px;
+  }
+  .big .suf { font-size: .52em; letter-spacing: -.02em; margin-left: .04em; }
+  .line { color: var(--ink-2); font-size: 15px; line-height: 1.5; max-width: 40ch; }
+  .line mark { background: linear-gradient(transparent 58%, var(--acc-tint) 58%, var(--acc-tint) 92%, transparent 92%); color: var(--ink); font-weight: 600; padding: 0 1px; }
+  .from { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  a.from { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  a.from:hover { text-decoration-color: var(--acc); }
+  p.from { color: var(--ink-2); font-weight: 600; }
+  .t-num.counting .big { color: var(--acc); }
+  .t-dual .duo { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 18px 36px; align-items: end; }
+  .t-dual .big { flex-direction: row; }
+  .t-dual .big-2 { color: var(--ink); font-size: clamp(40px, 4vw, 58px); }
+  .big .unit { flex-basis: 100%; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--ink-2); margin-top: 10px; line-height: 1.2; }
+
+  /* work carousel */
+  .t-work { grid-area: work; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .work-head { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; padding: 4px 4px 0; }
+  .work-head .label { margin-right: 6px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--tile-2); border: 1px solid var(--line); border-radius: 999px; }
+  .tab {
+    font: inherit; font-size: 14px; font-weight: 550; color: var(--ink-2); white-space: nowrap;
+    background: none; border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer;
+    transition: background-color .3s, color .3s, box-shadow .3s;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-current="true"] { background: var(--tile); color: var(--ink); box-shadow: 0 1px 2px hsl(32 30% 30% / .12), 0 0 0 1px var(--line); }
+  .ctrls { display: flex; gap: 6px; flex: none; }
+  .work-foot { display: flex; align-items: center; gap: 14px; margin-top: auto; }
+  .ib {
+    width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%;
+    border: 1px solid var(--line-2); background: var(--tile); color: var(--ink); cursor: pointer;
+    transition: background-color .25s, border-color .25s;
+  }
+  .ib:hover { background: #fff; border-color: var(--ink-3); }
+  .ib svg { width: 16px; height: 16px; }
+  .ib .i-play { display: none; }
+  .ib[aria-pressed="true"] .i-play { display: block; }
+  .ib[aria-pressed="true"] .i-pause { display: none; }
+  .ctrls, .thumbs { display: none; }
+  .js .ctrls { display: flex; }
+  .js .thumbs { display: flex; }
+
+  .stage { display: grid; gap: 20px; }
+  .slide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .js .stage { gap: 0; }
+  .js .slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .55s var(--ease-out), visibility 0s linear .55s; }
+  .js .slide.is-active { opacity: 1; visibility: visible; transition: opacity .6s var(--ease-out) .05s, visibility 0s; z-index: 1; }
+  .shot { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-s); overflow: hidden; background: var(--ground-2); box-shadow: 0 0 0 1px hsl(32 20% 30% / .06) inset; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.0); transition: transform 1.8s var(--ease-out); }
+  .js .slide .shot img { transform: scale(1.05); }
+  .js .slide.is-active .shot img { transform: scale(1); }
+  .t-work:hover .slide.is-active .shot img { transform: scale(1.04) translate(-1%, -.6%); }
+  .js .slide .cap > * { transform: translateY(8px); transition: transform .7s var(--ease-out); }
+  .js .slide.is-active .cap > * { transform: none; }
+  .js .slide.is-active .cap > :nth-child(2) { transition-delay: .04s; }
+  .js .slide.is-active .cap > :nth-child(3) { transition-delay: .08s; }
+  .js .slide.is-active .cap > :nth-child(4) { transition-delay: .12s; }
+  .cap { display: grid; gap: 8px; padding: 0 4px; }
+  .kicker { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-3); font-weight: 500; }
+  .slide-h { font-size: clamp(22px, 2.1vw, 28px); line-height: 1.15; letter-spacing: -.025em; font-weight: 650; }
+  .slide-h a { text-decoration: none; background: linear-gradient(var(--acc), var(--acc)) 0 100% / 0 2px no-repeat; transition: background-size .45s var(--ease-out); }
+  .slide-h a:hover { background-size: 100% 2px; }
+  .desc { color: var(--ink-2); font-size: 15.5px; max-width: 62ch; }
+  .cap-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--ink-2); padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--tile-2); white-space: nowrap; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .lnk { font-weight: 600; font-size: 14.5px; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; text-decoration-thickness: 1.5px; white-space: nowrap; }
+  .lnk:hover { text-decoration-color: var(--acc); }
+  .thumbs { gap: 8px; padding: 0 2px; flex: 1 1 auto; min-width: 0; }
+  .thumb {
+    position: relative; flex: 1 1 0; min-width: 0; height: 54px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; cursor: pointer;
+    background: var(--ground-2); opacity: .55; transition: opacity .35s, box-shadow .35s;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .thumb[hidden] { display: none; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+  .thumb:hover { opacity: .9; }
+  .thumb:hover img { transform: scale(1.06); }
+  .thumb[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 1px var(--ink-3); }
+  .thumb .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--acc); transform: scaleX(0); transform-origin: left; }
+  .thumb[aria-current="true"] .bar { transform: scaleX(1); }
+  .autoplay .thumb[aria-current="true"] .bar { animation: prog 6.5s linear forwards; }
+  .autoplay.held .thumb[aria-current="true"] .bar,
+  .autoplay .t-work:hover .thumb[aria-current="true"] .bar,
+  .autoplay .t-work:focus-within .thumb[aria-current="true"] .bar { animation-play-state: paused; }
+  @keyframes prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* experience */
+  .t-recent { grid-area: recent; }
+  .t-earlier { grid-area: earlier; }
+  .roles { margin-top: 18px; display: grid; }
+  .role { padding: 16px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; position: relative; }
+  .role:first-child { border-top: 0; padding-top: 4px; }
+  .when { font-size: 13px; color: var(--ink-3); }
+  .role-h { font-size: 17px; line-height: 1.3; font-weight: 650; letter-spacing: -.012em; }
+  .role-h a { text-decoration: none; }
+  .role-h a:hover { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 4px; }
+  .role-d { font-size: 15px; color: var(--ink-2); max-width: 60ch; }
+  .role::before { content: ""; position: absolute; left: -26px; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--acc); transform: scaleY(0); transform-origin: top; transition: transform .45s var(--ease-out); }
+  .role:first-child::before { top: 6px; }
+  .role:hover::before { transform: scaleY(1); }
+  .t-recent .shot-banner { margin: -8px -8px 18px; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 7; background: #7ACBD6; }
+  .t-recent .shot-banner img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; transition: transform 1.8s var(--ease-out); }
+  .t-recent:hover .shot-banner img { transform: scale(1.05) translateX(1.5%); }
+  .t-earlier .role-d { font-size: 14.5px; }
+
+  /* skills */
+  .t-skills { grid-area: skills; }
+  .skills { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; }
+  .sk:last-child { grid-column: 1 / -1; }
+  .sk-h { font-size: 15px; font-weight: 650; margin-bottom: 8px; letter-spacing: -.01em; }
+  .sk ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sk li { font-size: 13.5px; font-weight: 500; color: var(--ink-2); padding: 4px 10px; border-radius: 8px; background: var(--tile-2); border: 1px solid var(--line); white-space: nowrap; transition: background-color .3s, border-color .3s, color .3s; }
+  .sk:hover li { background: var(--acc-tint); border-color: hsl(18 60% 82%); color: var(--ink); }
+  .sk li:nth-child(2) { transition-delay: .03s; } .sk li:nth-child(3) { transition-delay: .06s; } .sk li:nth-child(4) { transition-delay: .09s; } .sk li:nth-child(5) { transition-delay: .12s; } .sk li:nth-child(6) { transition-delay: .15s; }
+
+  /* awards + edu */
+  .t-awards { grid-area: awards; }
+  .t-edu { grid-area: edu; }
+  .stack { margin-top: 18px; display: grid; gap: 16px; counter-reset: n; }
+  .stack li { counter-increment: n; display: grid; gap: 3px; padding-left: 34px; position: relative; }
+  .stack li::before {
+    content: counter(n, decimal-leading-zero); position: absolute; left: 0; top: 2px;
+    font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--ink-3);
+    font-variant-numeric: slashed-zero tabular-nums; font-feature-settings: "zero" 1;
+    transition: color .3s;
+  }
+  .stack li:hover::before { color: var(--acc-ink); }
+  .aw-h, .edu-h { font-size: 16px; font-weight: 650; letter-spacing: -.01em; line-height: 1.3; }
+  .stack p { font-size: 14.5px; color: var(--ink-2); }
+
+  /* writing */
+  .t-write { grid-area: write; }
+  .w-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; }
+  .w-intro { font-size: clamp(22px, 2vw, 28px); font-weight: 650; letter-spacing: -.03em; line-height: 1.15; margin-top: 14px; max-width: 24ch; }
+  .wl { margin-top: 18px; display: grid; }
+  .w a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 3px; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; }
+  .w-meta { grid-column: 1; font-size: 12.5px; color: var(--ink-3); }
+  .w-t { grid-column: 1; font-size: 18px; font-weight: 650; letter-spacing: -.015em; line-height: 1.3; }
+  .w-lead .w-t { font-size: 22px; }
+  .w-s { grid-column: 1; color: var(--ink-2); font-size: 15px; max-width: 64ch; margin-top: 2px; }
+  .w-go { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--ink-2); transition: transform .4s var(--ease-out), background-color .3s, color .3s, border-color .3s; }
+  .w-go svg { width: 15px; height: 15px; }
+  .w a:hover .w-go { transform: translateX(4px); background: var(--ink); color: #FBF8F3; border-color: var(--ink); }
+  .w a:hover .w-t { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  .aside { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line-2); font-size: 14px; color: var(--ink-3); font-style: italic; max-width: 66ch; }
+  .mini-link { font-size: 14px; font-weight: 600; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  .mini-link:hover { text-decoration-color: var(--acc); }
+
+  /* contact */
+  .t-contact {
+    grid-area: contact; background: #1E1B17; color: #F6F1E9; border-color: #1E1B17;
+    padding: clamp(28px, 4vw, 56px);
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px 48px; align-items: end;
+    overflow: hidden;
+    box-shadow: 0 2px 6px -2px hsl(28 30% 20% / .25), 0 30px 60px -30px hsl(24 40% 18% / .5);
+  }
+  .t-contact::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(80% 120% at 100% 0%, hsl(18 70% 45% / .32) 0%, hsl(18 70% 42% / .2) 22%, hsl(18 70% 38% / .09) 45%, hsl(18 70% 35% / .03) 65%, hsl(18 70% 30% / 0) 85%);
+  }
+  .t-contact > * { position: relative; }
+  .t-contact .label { color: #CFC6B8; }
+  .t-contact h2.big-line { font-size: clamp(26px, 2.9vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 650; margin-top: 18px; max-width: 26ch; }
+  .t-contact .btns { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px; justify-content: end; }
+  .t-contact .btn { justify-content: space-between; }
+  .t-contact .btn-solid { background: #F6F1E9; color: #1E1B17; }
+  .t-contact .btn-solid:hover { background: #fff; }
+  .t-contact .btn-line { background: transparent; color: #F6F1E9; border-color: hsl(36 15% 100% / .28); }
+  .t-contact .btn-line:hover { border-color: #F6F1E9; background: hsl(0 0% 100% / .06); }
+  .t-contact :focus-visible { outline-color: #FFB08F; }
+
+  footer { max-width: 1320px; margin: 0 auto; padding: 8px 24px 40px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; color: var(--ink-3); font-size: 14px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  footer a { color: var(--ink-2); text-decoration: none; font-weight: 500; white-space: nowrap; }
+  footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .ftag { font-style: italic; }
+
+  /* ---------- tablet: 2 columns ---------- */
+  @media (max-width: 1099px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        "hero hero"
+        "port auc"
+        "port rcl"
+        "work work"
+        "n89 n35"
+        "n60 n18"
+        "recent recent"
+        "earlier earlier"
+        "skills skills"
+        "awards edu"
+        "write write"
+        "contact contact";
+    }
+    .t-port { min-height: 0; }
+    .t-recent .shot-banner { aspect-ratio: 16 / 5; }
+    .t-contact { grid-template-columns: 1fr; }
+    .t-contact .btns { justify-content: start; grid-template-columns: repeat(4, max-content); }
+    .role::before { left: -26px; }
+  }
+  @media (max-width: 1099px) and (min-width: 761px) {
+    .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .nav a:not(.nav-cta):not(.keep) { display: none; }
+    .skills { grid-template-columns: 1fr; }
+  }
+  /* ---------- phone: 1 column ---------- */
+  @media (max-width: 600px) {
+    :root { --gap: 12px; --r: 20px; }
+    main { padding: 14px 14px 28px; }
+    .top-in { padding: 10px 14px; }
+    footer { padding: 4px 16px 32px; }
+    .tile { padding: 22px; }
+    .bento {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "hero" "port" "auc" "rcl" "work" "n89" "n35" "n60" "n18" "recent" "earlier" "write" "skills" "awards" "edu" "contact";
+    }
+    .t-port { aspect-ratio: 4 / 5; }
+    .t-recent .shot-banner { aspect-ratio: 16 / 8; }
+    .t-work { padding: 14px; }
+    .work-head { padding: 4px 4px 0; }
+    .tabs { width: 100%; }
+    .work-foot { flex-wrap: wrap; }
+    .thumbs { flex-basis: 100%; }
+    .ctrls { margin-left: auto; }
+    .thumb { height: 44px; }
+    .role::before { left: -22px; }
+    .t-recent .shot-banner { margin: -6px -6px 16px; }
+    .w-lead .w-t { font-size: 20px; }
+    .w-go { display: none; }
+    .w a { grid-template-columns: minmax(0, 1fr); }
+    .t-contact .btns { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  }
+  @media (max-width: 380px) {
+    .tile { padding: 18px; }
+    .t-hero h1 { font-size: 40px; }
+    .btn { padding: 0 14px 0 16px; font-size: 15px; }
+    .tab { padding: 7px 10px; font-size: 13.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+    .js .slide { transition: opacity .3s linear, visibility 0s linear .3s !important; }
+    .js .slide.is-active { transition: opacity .3s linear, visibility 0s !important; }
+    .js .slide .cap > *, .js .slide .shot img, .t-port img, .t-port:hover img, .t-work:hover .slide.is-active .shot img, .t-recent:hover .shot-banner img { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#main" aria-label="Rabiat Sadiq, back to top"><span class="brand-dot" aria-hidden="true"></span>Rabiat Sadiq</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#writing">Writing</a>
+      <a class="keep" href="#contact">Contact</a>
+      <a class="nav-cta" href="../assets/Rabiat_Sadiq_Resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="bento">
+    <section class="tile t-hero" aria-labelledby="hero-h" data-anim>
+      <div>
+        <p class="eyebrow">Hey there! 👋🏾</p>
+        <h1 id="hero-h">I&#x27;m Rabiat. <span class="b">Professional mad scientist.</span></h1>
+      </div>
+      <div class="hero-foot">
+        <div>
+          <p class="lead">I work in the space between engineering, research, and design, building things that sense and respond to people. The discipline changes, the curiosity doesn&#x27;t.</p>
+          <div class="ctas">
+            <a class="btn btn-solid" href="../projects.html">Explore Projects<span aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="btn btn-line" href="../assets/Rabiat_Sadiq_Resume.pdf">Resume<span aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </div>
+        <div class="tracks-mini">
+          <h2 class="label">Tracks</h2>
+          <ul><li><button type="button" class="jump" data-track="0">XR &amp; Spatial</button></li><li><button type="button" class="jump" data-track="1">Applied AI</button></li><li><button type="button" class="jump" data-track="2">Design &amp; Research</button></li><li><button type="button" class="jump" data-track="3">Products &amp; Hardware</button></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <figure class="tile t-port" style="margin:0" data-anim>
+      <img src="../assets/img/me%20portrait%20retro.png" alt="Illustrated portrait of Rabiat smiling, sunglasses pushed up on her head, in a striped shirt against a retro sunset" width="1024" height="1536" fetchpriority="high">
+      <figcaption class="port-cap"><b>Rabiat Sadiq</b><span>Carnegie Mellon · MHCI</span></figcaption>
+    </figure>
+
+    <article class="tile t-num" style="grid-area:auc" data-anim>
+        <h2 class="label">Test AUC</h2>
+        <p class="big" aria-label="0.984"><span class="count" aria-hidden="true" data-to="0.984" data-dec="3">0.984</span><span class="suf" aria-hidden="true"></span></p>
+        <p class="line">A classifier for AI-generated music from ten seconds of audio, running in Core ML on an iPhone with no network. Test AUC <mark>0.984</mark>.</p>
+        <a class="from" href="../case-studies/ai-music-identifier.html">AI Music Identifier<span class="ne" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="tile t-num" style="grid-area:rcl" data-anim>
+        <h2 class="label">Recall, unseen generator</h2>
+        <p class="big" aria-label="80%"><span class="count" aria-hidden="true" data-to="80" data-dec="0">80</span><span class="suf" aria-hidden="true">%</span></p>
+        <p class="line">…and <mark>80% recall</mark> on a generator it never saw in training.</p>
+        <a class="from" href="../case-studies/ai-music-identifier.html">AI Music Identifier<span class="ne" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="tile t-num" style="grid-area:n89" data-anim>
+        <h2 class="label">Teams</h2>
+        <p class="big" aria-label="89"><span class="count" aria-hidden="true" data-to="89" data-dec="0">89</span><span class="suf" aria-hidden="true"></span></p>
+        <p class="line">Magic Mitts haptic VR glove project won top prize out of <mark>89 teams</mark>.</p>
+        <a class="from" href="../case-studies/case-study.html">1st Place · UTSA Tech Symposium<span class="ne" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="tile t-num" style="grid-area:n35" data-anim>
+        <h2 class="label">Projects in 8 weeks</h2>
+        <p class="big" aria-label="35"><span class="count" aria-hidden="true" data-to="35" data-dec="0">35</span><span class="suf" aria-hidden="true"></span></p>
+        <p class="line">Completed <mark>35 projects</mark> including Health ML (Assuage), image classification, and CoreML deployment.</p>
+        <p class="from">Apple NACME AIML Intensive · USC</p>
+      </article>
+      <article class="tile t-num" style="grid-area:n60" data-anim>
+        <h2 class="label">Faster processing</h2>
+        <p class="big" aria-label="60%+"><span class="count" aria-hidden="true" data-to="60" data-dec="0">60</span><span class="suf" aria-hidden="true">%+</span></p>
+        <p class="line">Built end-to-end pipeline for gameplay score extraction from streaming videos. <mark>60%+ faster processing.</mark></p>
+        <a class="from" href="../case-studies/case-study-ps.html">Applied ML Intern · PlayStation (SIE)<span class="ne" aria-hidden="true">↗</span></a>
+      </article>
+
+    <section class="tile t-work" id="work" aria-labelledby="work-h" data-anim>
+      <div class="work-head">
+        <h2 class="label" id="work-h">Selected work</h2>
+        <div class="tabs" role="group" aria-label="Choose a track"><button type="button" class="tab" data-track="0" aria-current="true">XR &amp; Spatial</button><button type="button" class="tab" data-track="1">Applied AI</button><button type="button" class="tab" data-track="2">Design &amp; Research</button><button type="button" class="tab" data-track="3">Products &amp; Hardware</button></div>
+      </div>
+      <div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Selected work, use left and right arrow keys to move between projects" tabindex="0">
+        <div class="sr" aria-live="polite" aria-atomic="true" id="live"></div>
+        <article class="slide is-active" data-track="0" data-i="0" role="group" aria-roledescription="slide" aria-label="1 of 16: VisionPro Wrist Spatial Feedback">
+          <div class="shot"><img src="../assets/img/projects/visionpro/hero-pinch.jpg" alt="A hand mid-pinch in a Vision Pro living-room scene, an Apple Watch glowing on the wrist" style="object-position:center" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>XR &amp; Spatial</span><span class="mono">01/04</span></p>
+            <h3 class="slide-h"><a href="../case-studies/visionpro-wrist-haptics.html">VisionPro Wrist Spatial Feedback</a></h3>
+            <p class="desc">Spatial interfaces tell you what happened by showing you, which fails the moment you look away. Vision Pro sends semantic interaction events, an iPhone relays them, and the Apple Watch decides how each one should feel.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>XR</li><li>HCI</li><li>UX</li></ul><p class="links"><a class="lnk" href="../case-studies/visionpro-wrist-haptics.html">Case Study<span class="ne" aria-hidden="true">↗</span></a><a class="lnk" href="https://github.com/RabiatS/VisionProWristSpatialFeedback">GitHub<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="0" data-i="1" role="group" aria-roledescription="slide" aria-label="2 of 16: XR Pain Perception">
+          <div class="shot"><img src="../assets/img/projects/xr-pain/laser-peak.jpg" alt="A virtual arm in a headset scene with a red heat cue on the forearm" style="object-position:center" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>XR &amp; Spatial</span><span class="mono">02/04</span></p>
+            <h3 class="slide-h"><a href="../case-studies/case-study-pain-xr.html">XR Pain Perception</a></h3>
+            <p class="desc">The XR side of a CMU lab pain study: a body-tracked virtual arm, visual and sound cues timed to a medical thermode, and pain ratings inside the headset.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>XR</li><li>Research</li><li>HCI</li></ul><p class="links"><a class="lnk" href="../case-studies/case-study-pain-xr.html">Case Study<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="0" data-i="2" role="group" aria-roledescription="slide" aria-label="3 of 16: Magic Mitts">
+          <div class="shot"><img src="../assets/img/mm.png" alt="Four views of the Magic Mitts glove gripping an apple" style="object-position:center 30%" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>XR &amp; Spatial</span><span class="mono">03/04</span></p>
+            <h3 class="slide-h"><a href="../case-studies/case-study.html">Magic Mitts</a></h3>
+            <p class="desc">1st Place UTSA Tech Symposium • Affordable haptic VR glove with electromagnetic braking. 18% latency reduction, 24% comfort improvement.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>XR</li><li>Hardware</li><li>Unity</li></ul><p class="links"><a class="lnk" href="../case-studies/case-study.html">Case Study<span class="ne" aria-hidden="true">↗</span></a><a class="lnk" href="https://github.com/RabiatS/MagicMitts---Smart-VR-Gloves">GitHub<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="0" data-i="3" role="group" aria-roledescription="slide" aria-label="4 of 16: GazeFlow – Mosaic of Attention">
+          <div class="shot"><img src="../assets/img/projects/gazeflow%20image.png" alt="A VR headset projecting a mosaic of glowing tiles" style="object-position:center" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>XR &amp; Spatial</span><span class="mono">04/04</span></p>
+            <h3 class="slide-h"><a href="https://github.com/RabiatS/GazeFlow">GazeFlow – Mosaic of Attention</a></h3>
+            <p class="desc">Tartan Hacks 2025: an XR eye-tracking experience that turns scattered glances into a living mosaic of light.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>XR</li><li>VR</li><li>Research</li></ul><p class="links"><a class="lnk" href="https://github.com/RabiatS/GazeFlow">GitHub<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="1" data-i="4" role="group" aria-roledescription="slide" aria-label="5 of 16: AI Music Identifier">
+          <div class="shot"><img src="../assets/img/projects/ai-music-identifier/hero.jpg" alt="Two probability curves on a dark chart with a threshold line" style="object-position:center" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>Applied AI</span><span class="mono">01/04</span></p>
+            <h3 class="slide-h"><a href="../case-studies/ai-music-identifier.html">AI Music Identifier</a></h3>
+            <p class="desc">Is this song made by a person? A classifier for AI-generated music from ten seconds of audio, running in Core ML on an iPhone with no network. Test AUC 0.984, and 80% recall on a generator it never saw in training.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>ML</li><li>Audio</li><li>iOS</li></ul><p class="links"><a class="lnk" href="../case-studies/ai-music-identifier.html">Case Study<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="1" data-i="5" role="group" aria-roledescription="slide" aria-label="6 of 16: Gameplay Video Score Extraction Pipeline">
+          <div class="shot"><img src="../assets/img/ps.PNG" alt="PlayStation symbols painted into an ink landscape with red blossoms" style="object-position:center 40%" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>Applied AI</span><span class="mono">02/04</span></p>
+            <h3 class="slide-h"><a href="../case-studies/case-study-ps.html">Gameplay Video Score Extraction Pipeline</a></h3>
+            <p class="desc">Applied ML internship at PlayStation: a pipeline that pulls on-screen scores out of long gameplay streams and aligns them to timestamps.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>ML</li><li>Data</li><li>Streaming</li></ul><p class="links"><a class="lnk" href="../case-studies/case-study-ps.html">Case Study<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="1" data-i="6" role="group" aria-roledescription="slide" aria-label="7 of 16: Assuage · Health ML">
+          <div class="shot"><img src="../assets/img/projects/assuage-logo.png" alt="A glowing Apple logo on black" style="object-position:center" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>Applied AI</span><span class="mono">03/04</span></p>
+            <h3 class="slide-h"><a href="../case-studies/case-study-assuage.html">Assuage · Health ML</a></h3>
+            <p class="desc">Distress prediction from HealthKit biometrics using logistic regression. 82% test accuracy with CoreML on-device inference.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>ML</li><li>iOS</li><li>Health</li></ul><p class="links"><a class="lnk" href="../case-studies/case-study-assuage.html">Case Study<span class="ne" aria-hidden="true">↗</span></a><a class="lnk" href="https://github.com/RabiatS/final-project-aimleaders">GitHub<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="1" data-i="7" role="group" aria-roledescription="slide" aria-label="8 of 16: EyeSwipe">
+          <div class="shot"><img src="../assets/img/projects/eyeswipe/hero.jpg" alt="A phone outline with a gaze trail ending in a dwell indicator" style="object-position:center" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>Applied AI</span><span class="mono">04/04</span></p>
+            <h3 class="slide-h"><a href="https://github.com/RabiatS/Eye_tracking_auto_Scroll_navigation">EyeSwipe</a></h3>
+            <p class="desc">On-device gaze navigation for short-form video: a short gaze hold on a screen region triggers the next action, hands free.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>CV</li><li>HCI</li><li>Software</li></ul><p class="links"><a class="lnk" href="https://github.com/RabiatS/Eye_tracking_auto_Scroll_navigation">GitHub<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="2" data-i="8" role="group" aria-roledescription="slide" aria-label="9 of 16: Amazon Music Adaptive UI">
+          <div class="shot"><img src="../assets/img/projects/amazon-music-superfan.jpg" alt="A phone showing the Amazon Music Superfan Card, beside the words All new Superfan Card" style="object-position:center" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>Design &amp; Research</span><span class="mono">01/04</span></p>
+            <h3 class="slide-h"><a href="../case-studies/case-study-amazon-music.html">Amazon Music Adaptive UI</a></h3>
+            <p class="desc">CMU MHCI capstone with Amazon Music: Adaptive UI that recognizes listening loyalty across three fan tiers, without asking fans to broadcast.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>HCI</li><li>UX</li><li>Research</li></ul><p class="links"><a class="lnk" href="../case-studies/case-study-amazon-music.html">Case Study<span class="ne" aria-hidden="true">↗</span></a><a class="lnk" href="../files/amazon-music/amazon-music-case-study.pdf">PDF<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="2" data-i="9" role="group" aria-roledescription="slide" aria-label="10 of 16: watchOS Swipe Surface">
+          <div class="shot"><img src="../assets/img/projects/watch-swipe-surface/hero.jpg" alt="An Apple Watch screen with a swipe arrow next to an iPhone showing a connected card" style="object-position:center" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>Design &amp; Research</span><span class="mono">02/04</span></p>
+            <h3 class="slide-h"><a href="../case-studies/watch-swipe-surface.html">watchOS Swipe Surface</a></h3>
+            <p class="desc">The Apple Watch as a palm-sized touch surface, with a haptic engine and a radio link to every other Apple device you carry.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>HCI</li><li>UX</li><li>Software</li></ul><p class="links"><a class="lnk" href="../case-studies/watch-swipe-surface.html">Case Study<span class="ne" aria-hidden="true">↗</span></a><a class="lnk" href="https://github.com/RabiatS/watchos-swipe-surface">GitHub<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="2" data-i="10" role="group" aria-roledescription="slide" aria-label="11 of 16: Spotify vs AI Research Study">
+          <div class="shot"><img src="../assets/img/projects/spotify-vs-ai-research.png" alt="Spotify vs. AI research report cover with a listener in red headphones" style="object-position:center" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>Design &amp; Research</span><span class="mono">03/04</span></p>
+            <h3 class="slide-h"><a href="../case-studies/case-study-spotify.html">Spotify vs AI Research Study</a></h3>
+            <p class="desc">How Spotify listeners perceive AI-generated music, and how clearer labels and controls could build trust.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>HCI</li><li>Research</li><li>UX</li></ul><p class="links"><a class="lnk" href="../case-studies/case-study-spotify.html">Case Study<span class="ne" aria-hidden="true">↗</span></a><a class="lnk" href="https://spotify-vs-ai-research-study.vercel.app/">Launch<span class="ne" aria-hidden="true">↗</span></a><a class="lnk" href="https://github.com/RabiatS/spotify-vs-ai-research-study">GitHub<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="2" data-i="11" role="group" aria-roledescription="slide" aria-label="12 of 16: The Ethics of Meta: Everyday AI Auditing">
+          <div class="shot"><img src="../assets/img/projects/ethics-of-meta/card.jpg" alt="Heatmap of race bias harmfulness ratings by gender and racial background" style="object-position:center" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>Design &amp; Research</span><span class="mono">04/04</span></p>
+            <h3 class="slide-h"><a href="../case-studies/ethics-of-meta.html">The Ethics of Meta: Everyday AI Auditing</a></h3>
+            <p class="desc">Can everyday people spot harmful behaviour in generative AI? Research on Meta AI, plus a heuristic evaluation and 10 usability sessions on CMU&#x27;s WeAudit tool.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>HCI</li><li>Research</li><li>UX</li></ul><p class="links"><a class="lnk" href="../case-studies/ethics-of-meta.html">Case Study<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="3" data-i="12" role="group" aria-roledescription="slide" aria-label="13 of 16: Perspective">
+          <div class="shot"><img src="../assets/img/projects/perspective.png" alt="A 3D surface plot inside the Perspective interface" style="object-position:center" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>Products &amp; Hardware</span><span class="mono">01/04</span></p>
+            <h3 class="slide-h"><a href="https://github.com/RabiatS/PERSPECTIVE">Perspective</a></h3>
+            <p class="desc">Drag in any dataset (CSV, JSON, GeoJSON, or audio) and an AI agent maps it to the right 3D view. Orbit, explore, and get anomaly pins dropped directly into the scene.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>Web</li><li>Data</li><li>AI</li></ul><p class="links"><a class="lnk" href="https://github.com/RabiatS/PERSPECTIVE">GitHub<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="3" data-i="13" role="group" aria-roledescription="slide" aria-label="14 of 16: True to Hue">
+          <div class="shot"><img src="../assets/img/projects/truetohue.png" alt="The True to Hue color system with red and teal swatches" style="object-position:left top" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>Products &amp; Hardware</span><span class="mono">02/04</span></p>
+            <h3 class="slide-h"><a href="https://rabiats.github.io/True-to-hue/">True to Hue</a></h3>
+            <p class="desc">Turns product context, color preferences and reference images into a brand color system, with live CSS variables, handoff exports and accessibility checks.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>Web</li><li>Software</li><li>HCI</li></ul><p class="links"><a class="lnk" href="https://rabiats.github.io/True-to-hue/">Launch<span class="ne" aria-hidden="true">↗</span></a><a class="lnk" href="https://github.com/RabiatS/True-to-hue">GitHub<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+        <article class="slide" data-track="3" data-i="14" role="group" aria-roledescription="slide" aria-label="15 of 16: Applied STEM Platform">
+          <div class="shot"><img src="../assets/img/projects/appliedSTEM_img.png" alt="The Applied STEM landing screen with Start Session and Mock Interview buttons" style="object-position:center 40%" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>Products &amp; Hardware</span><span class="mono">03/04</span></p>
+            <h3 class="slide-h">Applied STEM Platform</h3>
+            <p class="desc">Co-founded an AI technical interview platform where candidates design circuits on a React/TypeScript canvas backed by a FastAPI simulator.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>Web</li><li>ML</li><li>Product</li></ul></div>
+          </div>
+        </article>
+        <article class="slide" data-track="3" data-i="15" role="group" aria-roledescription="slide" aria-label="16 of 16: Text to Braille">
+          <div class="shot"><img src="../assets/img/projects/text-to-braille/hero-text.jpg" alt="A printed page with an arrow pointing to raised braille cells" style="object-position:center" loading="lazy" decoding="async" width="1400" height="875"></div>
+          <div class="cap">
+            <p class="kicker"><span>Products &amp; Hardware</span><span class="mono">04/04</span></p>
+            <h3 class="slide-h"><a href="https://github.com/RabiatS/text-to-physical-adaptive-braille">Text to Braille</a></h3>
+            <p class="desc">An adaptive refreshable braille display. Translation is solved; the hard part is deciding what deserves 20 to 40 cells when speech outruns touch reading.</p>
+            <div class="cap-foot"><ul class="tags" aria-label="Tags"><li>Hardware</li><li>ML</li><li>Research</li></ul><p class="links"><a class="lnk" href="https://github.com/RabiatS/text-to-physical-adaptive-braille">GitHub<span class="ne" aria-hidden="true">↗</span></a></p></div>
+          </div>
+        </article>
+      </div>
+      <div class="work-foot">
+        <div class="thumbs" role="group" aria-label="Projects in this track"><button type="button" class="thumb" data-i="0" data-track="0" aria-label="Show VisionPro Wrist Spatial Feedback" aria-current="true"><img src="../assets/img/projects/visionpro/hero-pinch.jpg" alt="" loading="lazy" decoding="async" style="object-position:center"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="1" data-track="0" aria-label="Show XR Pain Perception"><img src="../assets/img/projects/xr-pain/laser-peak.jpg" alt="" loading="lazy" decoding="async" style="object-position:center"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="2" data-track="0" aria-label="Show Magic Mitts"><img src="../assets/img/mm.png" alt="" loading="lazy" decoding="async" style="object-position:center 30%"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="3" data-track="0" aria-label="Show GazeFlow – Mosaic of Attention"><img src="../assets/img/projects/gazeflow%20image.png" alt="" loading="lazy" decoding="async" style="object-position:center"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="4" data-track="1" aria-label="Show AI Music Identifier"><img src="../assets/img/projects/ai-music-identifier/hero.jpg" alt="" loading="lazy" decoding="async" style="object-position:center"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="5" data-track="1" aria-label="Show Gameplay Video Score Extraction Pipeline"><img src="../assets/img/ps.PNG" alt="" loading="lazy" decoding="async" style="object-position:center 40%"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="6" data-track="1" aria-label="Show Assuage · Health ML"><img src="../assets/img/projects/assuage-logo.png" alt="" loading="lazy" decoding="async" style="object-position:center"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="7" data-track="1" aria-label="Show EyeSwipe"><img src="../assets/img/projects/eyeswipe/hero.jpg" alt="" loading="lazy" decoding="async" style="object-position:center"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="8" data-track="2" aria-label="Show Amazon Music Adaptive UI"><img src="../assets/img/projects/amazon-music-superfan.jpg" alt="" loading="lazy" decoding="async" style="object-position:center"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="9" data-track="2" aria-label="Show watchOS Swipe Surface"><img src="../assets/img/projects/watch-swipe-surface/hero.jpg" alt="" loading="lazy" decoding="async" style="object-position:center"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="10" data-track="2" aria-label="Show Spotify vs AI Research Study"><img src="../assets/img/projects/spotify-vs-ai-research.png" alt="" loading="lazy" decoding="async" style="object-position:center"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="11" data-track="2" aria-label="Show The Ethics of Meta: Everyday AI Auditing"><img src="../assets/img/projects/ethics-of-meta/card.jpg" alt="" loading="lazy" decoding="async" style="object-position:center"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="12" data-track="3" aria-label="Show Perspective"><img src="../assets/img/projects/perspective.png" alt="" loading="lazy" decoding="async" style="object-position:center"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="13" data-track="3" aria-label="Show True to Hue"><img src="../assets/img/projects/truetohue.png" alt="" loading="lazy" decoding="async" style="object-position:left top"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="14" data-track="3" aria-label="Show Applied STEM Platform"><img src="../assets/img/projects/appliedSTEM_img.png" alt="" loading="lazy" decoding="async" style="object-position:center 40%"><span class="bar" aria-hidden="true"></span></button><button type="button" class="thumb" data-i="15" data-track="3" aria-label="Show Text to Braille"><img src="../assets/img/projects/text-to-braille/hero-text.jpg" alt="" loading="lazy" decoding="async" style="object-position:center"><span class="bar" aria-hidden="true"></span></button></div>
+        <div class="ctrls">
+          <button type="button" class="ib" data-act="prev" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H4M7.5 4.5 4 8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="ib" data-act="toggle" aria-pressed="false" aria-label="Pause rotation"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.6v8.8a.5.5 0 0 0 .76.43l7-4.4a.5.5 0 0 0 0-.86l-7-4.4A.5.5 0 0 0 5 3.6Z" fill="currentColor"/></svg></button>
+          <button type="button" class="ib" data-act="next" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <article class="tile t-num t-dual" style="grid-area:n18" data-anim>
+        <h2 class="label">Haptic glove, measured</h2>
+        <div class="duo">
+          <p class="big" aria-label="18% latency reduction"><span class="count" aria-hidden="true" data-to="18" data-dec="0">18</span><span class="suf" aria-hidden="true">%</span><span class="unit">latency reduction</span></p>
+          <p class="big big-2" aria-label="24% comfort improvement"><span class="count" aria-hidden="true" data-to="24" data-dec="0">24</span><span class="suf" aria-hidden="true">%</span><span class="unit">comfort improvement</span></p>
+        </div>
+        <p class="line">Affordable haptic VR glove with electromagnetic braking. <mark>18% latency reduction, 24% comfort improvement.</mark></p>
+        <a class="from" href="../case-studies/case-study.html">Magic Mitts<span class="ne" aria-hidden="true">↗</span></a>
+      </article>
+
+    <section class="tile t-recent" id="experience" aria-labelledby="recent-h" data-anim>
+      <div class="shot-banner"><img src="../assets/img/projects/amazon-music-superfan.jpg" alt="A phone showing the Amazon Music Superfan Card, beside the words All new Superfan Card" loading="lazy" decoding="async" width="1280" height="720"></div>
+      <h2 class="label" id="recent-h">Most recent</h2>
+      <ol class="roles"><li class="role">
+            <p class="when mono">Jan 2026 – Jul 2026</p>
+            <h3 class="role-h"><a href="../case-studies/case-study-amazon-music.html">Project Manager &amp; Engineer · Amazon Music Capstone<span class="ne" aria-hidden="true">↗</span></a></h3>
+            <p class="role-d">Led Adaptive UI research and product vision for Amazon Music: recognizing long-term fan loyalty across three listening tiers without requiring public performance.</p>
+          </li><li class="role">
+            <p class="when mono">Spring 2026 – Apr 2026</p>
+            <h3 class="role-h">AI Research Engineer · Xbox</h3>
+            <p class="role-d">Xbox x CMU Measuring Social: Research collaboration with Xbox exploring AI-driven approaches to measure and understand social interactions in gaming environments.</p>
+          </li><li class="role">
+            <p class="when mono">Sep 2025 – Aug 2026</p>
+            <h3 class="role-h">Research Assistant · CMU Augmented Perception Lab</h3>
+            <p class="role-d">Building multimodal XR prototypes to study pain perception. Unity/C# development with structured logging for future ML-driven personalization.</p>
+          </li></ol>
+    </section>
+
+    <section class="tile t-earlier" aria-labelledby="earlier-h" data-anim>
+      <h2 class="label" id="earlier-h">Before that</h2>
+      <ol class="roles"><li class="role">
+            <p class="when mono">Summer 2025</p>
+            <h3 class="role-h">Applied ML Intern · PlayStation (SIE)</h3>
+            <p class="role-d">Built end-to-end pipeline for gameplay score extraction from streaming videos. Parallel cloud ingestion (Ray), FFmpeg clipping, OpenCV processing, Databricks workflows (PySpark, MLflow). 60%+ faster processing.</p>
+          </li><li class="role">
+            <p class="when mono">2024</p>
+            <h3 class="role-h">Co-founder / AI &amp; Full-Stack Engineer · Applied STEM</h3>
+            <p class="role-d">Built AI-powered technical interview platform with React/TypeScript canvas and FastAPI backend. Integrated LLMs with circuit topology for adaptive technical interviewer.</p>
+          </li><li class="role">
+            <p class="when mono">Aug 2023 – Dec 2024</p>
+            <h3 class="role-h">AI/VR Research Assistant · UTSA</h3>
+            <p class="role-d">Research on AI-empowered VR content analysis addressing harassment and safety issues. Built Unity/C# prototypes and explored supervised learning/LLM methods for behavior classification.</p>
+          </li><li class="role">
+            <p class="when mono">Jun – Aug 2024</p>
+            <h3 class="role-h">Apple NACME AIML Intensive · USC</h3>
+            <p class="role-d">8-week intensive covering EDA, feature engineering, model training/evaluation, deployment. Completed 35 projects including Health ML (Assuage), image classification, and CoreML deployment.</p>
+          </li><li class="role">
+            <p class="when mono">Summer 2022</p>
+            <h3 class="role-h">Google Software Product Sprint</h3>
+            <p class="role-d">Co-built Talky Talky, an audio-responsive web app supporting non-verbal children. Integrated Google Cloud Text-to-Speech APIs.</p>
+          </li></ol>
+    </section>
+
+    <section class="tile t-skills" aria-labelledby="skills-h" data-anim>
+      <h2 class="label" id="skills-h">Skills</h2>
+      <div class="skills"><div class="sk"><h3 class="sk-h">Machine Learning / CV</h3><ul><li>Python</li><li>PyTorch</li><li>scikit-learn</li><li>OpenCV</li><li>TensorFlow</li></ul></div><div class="sk"><h3 class="sk-h">Data Pipelines</h3><ul><li>Ray</li><li>Databricks</li><li>PySpark</li><li>MLflow</li><li>FFmpeg</li></ul></div><div class="sk"><h3 class="sk-h">XR / Unity</h3><ul><li>Unity (C#)</li><li>Meta XR SDK</li><li>VR Prototyping</li><li>AR</li></ul></div><div class="sk"><h3 class="sk-h">Mobile / Cloud</h3><ul><li>Swift (iOS)</li><li>Core ML</li><li>HealthKit</li><li>AWS</li><li>GCP</li></ul></div><div class="sk"><h3 class="sk-h">Web / Full-Stack</h3><ul><li>React</li><li>TypeScript</li><li>FastAPI</li><li>JavaScript</li></ul></div><div class="sk"><h3 class="sk-h">Hardware / Embedded</h3><ul><li>Microcontroller</li><li>Sensor &amp; Signal Processing</li><li>ESP32</li><li>Sensors</li></ul></div><div class="sk"><h3 class="sk-h">Research Methods</h3><ul><li>User-Centered Research</li><li>UX Evaluation</li><li>HCI Research</li><li>Experimental Design</li><li>Data Collection</li><li>Qualitative Analysis</li></ul></div></div>
+    </section>
+
+    <section class="tile t-awards" aria-labelledby="awards-h" data-anim>
+      <h2 class="label" id="awards-h">Awards</h2>
+      <ol class="stack"><li><h3 class="aw-h">1st Place · UTSA Tech Symposium</h3><p>Magic Mitts haptic VR glove project won top prize out of 89 teams. Recognized for innovation in affordable haptics and human-centered design.</p></li><li><h3 class="aw-h">Apple NACME AIML Intensive</h3><p>Selected for intensive 8-week program at USC. Completed 35 projects covering ML fundamentals, deep learning, and iOS deployment.</p></li><li><h3 class="aw-h">Scholarships</h3><p>Michael and Susan Dell Scholar, Horatio Alger Association Texas Scholarship, Apple Scholar Program, UTSA ECE scholarships.</p></li></ol>
+    </section>
+
+    <section class="tile t-write" id="writing" aria-labelledby="write-h" data-anim>
+      <div class="w-head">
+        <h2 class="label" id="write-h">Writing</h2>
+        <a class="mini-link" href="../writing.html">All writing<span class="ne" aria-hidden="true">↗</span></a>
+      </div>
+      <p class="w-intro">Things I thought about long enough to write down</p>
+      <ul class="wl"><li class="w w-lead"><a href="../case-studies/the-point-was-to-learn.html">
+            <span class="w-meta mono">Essay · Oct 2026 · 16 min read</span>
+            <span class="w-t">The Point Was to Learn</span>
+            <span class="w-s">We train AI by rewarding the finished task and hoping the learning comes along, and most of us grew up under the same deal. From a boat that never finished its race to OpenAI&#x27;s agents this summer, with the code behind the reward, and what it might look like to reward the learning instead.</span>
+            <span class="w-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a></li><li class="w"><a href="../case-studies/watch-swipe-surface.html">
+            <span class="w-meta mono">Essay · Sep 2026 · 8 min read</span>
+            <span class="w-t">Hands in Your Pockets</span>
+            
+            <span class="w-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a></li><li class="w"><a href="../case-studies/lantern.html">
+            <span class="w-meta mono">Essay · Sep 2026 · 7 min read</span>
+            <span class="w-t">If AI Goes Dark</span>
+            
+            <span class="w-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a></li><li class="w"><a href="../case-studies/visionpro-wrist-haptics.html">
+            <span class="w-meta mono">Case study · Sep 2026 · 9 min read</span>
+            <span class="w-t">Feeling the Interface</span>
+            
+            <span class="w-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a></li></ul>
+      <p class="aside">For the record, I still do not like writing. The thinking is mine. The proofreading, luckily, is something AI turned out to be good at.</p>
+    </section>
+
+    <section class="tile t-edu" aria-labelledby="edu-h" data-anim>
+      <h2 class="label" id="edu-h">Education</h2>
+      <ol class="stack"><li><h3 class="edu-h">Carnegie Mellon University</h3><p>Master of Human-Computer Interaction</p><p>Graduated Aug 2026</p></li><li><h3 class="edu-h">University of Texas, San Antonio</h3><p>B.S. Computer Engineering</p><p>Minor in Computer Science</p></li><li><h3 class="edu-h">Alief Early College High School</h3></li></ol>
+    </section>
+
+    <section class="tile t-contact" id="contact" aria-labelledby="contact-h" data-anim>
+      <div>
+        <p class="label">Contact</p>
+        <h2 class="big-line" id="contact-h">Whether you want to collaborate, learn more about my work, or just say hi. I would love to hear from you!</h2>
+      </div>
+      <div class="btns"><a class="btn btn-solid" href="mailto:robbiahsadiq@gmail.com">Email<span class="ar" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn btn-line" href="https://github.com/RabiatS">GitHub<span class="ar" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn btn-line" href="https://www.linkedin.com/in/rabiat-sadiq/">LinkedIn<span class="ar" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn btn-line" href="../assets/Rabiat_Sadiq_Resume.pdf">Resume<span class="ar" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p class="ftag">Can&#x27;t believe this is not a portfolio.</p>
+  <nav aria-label="More pages">
+    <a href="../projects.html">Projects</a>
+    <a href="../coursework.html">Coursework</a>
+    <a href="../lab/">Lab</a>
+    <a href="../cool.html">Cool</a>
+    <a href="../writing.html">Writing</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var doc = document.documentElement;
+  var reduce = doc.classList.contains('rm');
+
+  /* ---------- spring easing (damped harmonic oscillator sampled into linear()) ---------- */
+  function springEasing(zeta, omega, n) {
+    var wd = omega * Math.sqrt(1 - zeta * zeta), pts = [];
+    for (var i = 0; i <= n; i++) {
+      var t = i / n;
+      var x = 1 - Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + (zeta * omega / wd) * Math.sin(wd * t));
+      pts.push(i === n ? 1 : +x.toFixed(4));
+    }
+    return 'linear(' + pts.join(', ') + ')';
+  }
+  var SPRING = 'cubic-bezier(.2, 1.3, .35, 1)';
+  try { if (CSS.supports('transition-timing-function', 'linear(0, 1)')) SPRING = springEasing(0.62, 11.5, 48); } catch (err) {}
+
+  /* ---------- number counting ---------- */
+  function fmt(v, dec) { return dec ? v.toFixed(dec) : String(Math.round(v)); }
+  function count(el, dur) {
+    var to = parseFloat(el.getAttribute('data-to')), dec = +el.getAttribute('data-dec') || 0;
+    if (reduce) { el.textContent = fmt(to, dec); return; }
+    if (el._raf) cancelAnimationFrame(el._raf);
+    var t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(to * eased, dec);
+      if (p < 1) el._raf = requestAnimationFrame(step); else el._raf = null;
+    }
+    el._raf = requestAnimationFrame(step);
+  }
+  function countTile(tile, dur) {
+    var els = tile.querySelectorAll('.count');
+    for (var i = 0; i < els.length; i++) count(els[i], dur + i * 180);
+  }
+  var nums = document.querySelectorAll('.t-num');
+  Array.prototype.forEach.call(nums, function (tile) {
+    var last = 0;
+    function again() {
+      var now = Date.now();
+      if (now - last < 1200) return;
+      last = now;
+      countTile(tile, 900);
+    }
+    tile.addEventListener('pointerenter', function (ev) { if (ev.pointerType !== 'touch') again(); });
+    tile.addEventListener('focusin', again);
+  });
+
+  /* ---------- assemble on load ---------- */
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('[data-anim]'));
+  var grid = document.querySelector('.bento');
+  function assemble(batch) {
+    var g = grid.getBoundingClientRect();
+    var gx = g.left + g.width / 2, gy = Math.max(g.top, 0) + Math.min(g.height, window.innerHeight) / 2;
+    batch.sort(function (a, b) {
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      return (ra.top + ra.left * 0.35) - (rb.top + rb.left * 0.35);
+    });
+    batch.forEach(function (el, i) {
+      var r = el.getBoundingClientRect();
+      var dx = (r.left + r.width / 2) - gx, dy = (r.top + r.height / 2) - gy;
+      var len = Math.hypot(dx, dy) || 1;
+      var ox = dx / len * 56, oy = dy / len * 48 + 26;
+      var delay = 60 + i * 85;
+      el.classList.add('in');
+      if (el.classList.contains('t-num')) setTimeout(function () { countTile(el, 1100); }, delay + 120);
+      if (reduce || !el.animate) { el.style.opacity = ''; if (el.animate) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, delay: i * 30, easing: 'linear', fill: 'backwards' }); return; }
+      el.animate([
+        { transform: 'translate(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px) scale(.9)' },
+        { transform: 'none' }
+      ], { duration: 1250, delay: delay, easing: SPRING, fill: 'backwards' });
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: delay, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'backwards' });
+    });
+  }
+  var first = tiles.filter(function (t) { var r = t.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; });
+  var rest = tiles.filter(function (t) { return first.indexOf(t) < 0; });
+  assemble(first);
+  if ('IntersectionObserver' in window) {
+    var queue = [], qt = null;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { queue.push(en.target); io.unobserve(en.target); }
+      });
+      if (queue.length && !qt) qt = requestAnimationFrame(function () { assemble(queue.splice(0)); qt = null; });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    rest.forEach(function (t) { io.observe(t); });
+    /* tiles taller than the viewport or skipped by fast scrolling still appear */
+    window.addEventListener('scroll', function () {
+      rest.forEach(function (t) { if (!t.classList.contains('in') && t.getBoundingClientRect().bottom < 0) { t.classList.add('in'); io.unobserve(t); } });
+    }, { passive: true });
+  } else {
+    rest.forEach(function (t) { t.classList.add('in'); });
+  }
+  doc.classList.add('ready');
+
+  /* ---------- work carousel ---------- */
+  var work = document.querySelector('.t-work');
+  var slides = Array.prototype.slice.call(work.querySelectorAll('.slide'));
+  var thumbs = Array.prototype.slice.call(work.querySelectorAll('.thumb'));
+  var tabs = Array.prototype.slice.call(work.querySelectorAll('.tab'));
+  var toggle = work.querySelector('[data-act="toggle"]');
+  var stage = document.getElementById('stage');
+  var live = document.getElementById('live');
+  var cur = 0, playing = !reduce, held = false;
+
+  function show(i, announce) {
+    cur = (i + slides.length) % slides.length;
+    var tr = slides[cur].getAttribute('data-track');
+    slides.forEach(function (s, k) { s.classList.toggle('is-active', k === cur); s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
+    thumbs.forEach(function (t, k) {
+      t.hidden = t.getAttribute('data-track') !== tr;
+      if (k === cur) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+      var b = t.querySelector('.bar');
+      if (k === cur && b) { b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; }
+    });
+    tabs.forEach(function (t) { if (t.getAttribute('data-track') === tr) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+    if (announce) live.textContent = slides[cur].getAttribute('aria-label');
+  }
+  function setPlaying(p) {
+    playing = p;
+    doc.classList.toggle('autoplay', p);
+    toggle.setAttribute('aria-pressed', p ? 'false' : 'true');
+    toggle.setAttribute('aria-label', p ? 'Pause rotation' : 'Play rotation');
+  }
+  thumbs.forEach(function (t) {
+    t.querySelector('.bar').addEventListener('animationend', function () { if (playing) show(cur + 1, false); });
+    t.addEventListener('click', function () { show(+t.getAttribute('data-i'), true); });
+  });
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var tr = t.getAttribute('data-track');
+      for (var k = 0; k < slides.length; k++) if (slides[k].getAttribute('data-track') === tr) { show(k, true); break; }
+    });
+  });
+  work.querySelector('[data-act="prev"]').addEventListener('click', function () { show(cur - 1, true); });
+  work.querySelector('[data-act="next"]').addEventListener('click', function () { show(cur + 1, true); });
+  toggle.addEventListener('click', function () { setPlaying(!playing); });
+  work.addEventListener('keydown', function (ev) {
+    var t = ev.target;
+    if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'A') return;
+    if (ev.key === 'ArrowRight') { ev.preventDefault(); show(cur + 1, true); }
+    else if (ev.key === 'ArrowLeft') { ev.preventDefault(); show(cur - 1, true); }
+    else if (ev.key === 'Home' && t === stage) { ev.preventDefault(); show(0, true); }
+    else if (ev.key === 'End' && t === stage) { ev.preventDefault(); show(slides.length - 1, true); }
+    else if ((ev.key === ' ' || ev.key === 'k') && t === stage) { ev.preventDefault(); setPlaying(!playing); }
+  });
+  /* hold rotation while the tile is off screen */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { doc.classList.toggle('held', !en[0].isIntersecting); }, { threshold: 0.25 }).observe(work);
+  }
+  show(0, false);
+  setPlaying(playing);
+
+  /* hero track links jump into the carousel */
+  Array.prototype.forEach.call(document.querySelectorAll('.jump'), function (b) {
+    b.addEventListener('click', function () {
+      tabs[+b.getAttribute('data-track')].click();
+      setPlaying(false);
+      work.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      stage.focus({ preventScroll: true });
+    });
+  });
+})();
+</script>
+</body>
+</html>
