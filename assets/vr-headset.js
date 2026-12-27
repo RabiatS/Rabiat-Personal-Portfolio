@@ -182,7 +182,10 @@ function init() {
   function placeStage() {
     const p = Math.min(1, Math.max(0, (window.vrRig && window.vrRig.p) || 0));
     const e = p;
-    const frac = camera.aspect < 0.8 ? 0.6 : camera.aspect < 1.3 ? 0.4 : 0.27;
+    // The page can say how wide (share of the viewport) and where the headset should sit,
+    // measured from the free space above the hero words; otherwise fall back by aspect.
+    const rig = window.vrRig || {};
+    const frac = rig.frac || (camera.aspect < 0.8 ? 0.6 : camera.aspect < 1.3 ? 0.4 : 0.27);
     const k = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const zFar = 3.4 / (frac * k * camera.aspect);
     camera.position.z = zFar + (0.55 - zFar) * e;

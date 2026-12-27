@@ -52,12 +52,30 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="ctrl">
-      <button type="button" class="round" id="palBtn" aria-label="Change colours" title="Change colours">
+      <button type="button" class="round" id="setBtn" aria-label="Settings" aria-expanded="false" aria-controls="setPanel" title="Settings">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
       </button>
       <button type="button" class="round" id="themeBtn" aria-label="Dark mode" aria-pressed="false" title="Dark mode">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
       </button>
+      <div class="set-panel" id="setPanel" role="dialog" aria-label="Settings" hidden>
+        <span class="set-label" id="palLabel">Colour</span>
+        <div class="swatches" id="swatches" role="group" aria-labelledby="palLabel"></div>
+        <span class="set-label" id="thLabel">Theme</span>
+        <div class="seg" role="group" aria-labelledby="thLabel">
+          <button type="button" data-theme="light">Light</button>
+          <button type="button" data-theme="dark">Dark</button>
+          <button type="button" data-theme="auto">Auto</button>
+        </div>
+        <span class="set-label" id="fLabel">Field (inside the visor)</span>
+        <div class="seg seg--4" role="group" aria-labelledby="fLabel">
+          <button type="button" data-field="stars">Stars</button>
+          <button type="button" data-field="room">Room</button>
+          <button type="button" data-field="constellation">Constellation</button>
+          <button type="button" data-field="aurora">Aurora</button>
+        </div>
+        <a class="set-link" href="index.html">Original homepage →</a>
+      </div>
     </div>
   </header>
 
