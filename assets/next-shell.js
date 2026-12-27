@@ -3,6 +3,61 @@
 (function () {
   const root = document.documentElement;
   const P = window.__PALETTES || [];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Text states swap (Transitions.dev): out up with blur, new text in from below ----------
+  function swapText(el, text) {
+    if (!el || el.textContent === text) return;
+    if (reduceMotion || !el.textContent) { el.textContent = text; return; }
+    el.classList.add('is-exit');
+    setTimeout(() => {
+      el.textContent = text; el.classList.remove('is-exit'); el.classList.add('is-enter-start');
+      void el.offsetWidth; el.classList.remove('is-enter-start');
+    }, 150);
+  }
+  window.__swapText = swapText;
+
+  // ---------- Tabs sliding (Transitions.dev): one pill glides to the chosen option ----------
+  function placePill(group, snap) {
+    const on = group.querySelector('button[aria-pressed="true"]');
+    let pill = group.querySelector(':scope > .t-tabs-pill');
+    if (!pill) { pill = document.createElement('span'); pill.className = 't-tabs-pill'; pill.setAttribute('aria-hidden', 'true'); group.prepend(pill); group.classList.add('has-pill'); snap = true; }
+    if (!on || !on.offsetWidth) { pill.style.opacity = '0'; return; }
+    if (snap) pill.classList.add('snap');
+    pill.style.opacity = '1';
+    pill.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)';
+    pill.style.width = on.offsetWidth + 'px'; pill.style.height = on.offsetHeight + 'px';
+    if (snap) { void pill.offsetWidth; pill.classList.remove('snap'); }
+  }
+  function placePills(scope, snap) { (scope || document).querySelectorAll('.seg, .pfilters').forEach((g) => placePill(g, snap)); }
+  window.__placePills = placePills;
+  new MutationObserver((ms) => ms.forEach((m) => { const g = m.target.parentElement; if (g && g.matches('.seg, .pfilters')) placePill(g); }))
+    .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+  addEventListener('resize', () => placePills(document, true));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placePills(document, true));
+
+  // ---------- Film grain layers ----------
+  document.querySelectorAll('.inside-pin, .glow').forEach((el) => {
+    const g = document.createElement('span'); g.className = 'grain'; g.setAttribute('aria-hidden', 'true'); el.prepend(g);
+  });
+
+  // ---------- Number pop-in (Transitions.dev): digits rise and settle when the card arrives ----------
+  document.querySelectorAll('.count').forEach((el) => {
+    const v = el.dataset.to; if (!v) return;
+    const shown = (+v).toFixed(+el.dataset.dp || 0);
+    el.textContent = '';
+    const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = shown;
+    const grp = document.createElement('span'); grp.className = 't-digit-group is-waiting'; grp.setAttribute('aria-hidden', 'true');
+    [...shown].forEach((ch, i) => { const d = document.createElement('span'); d.className = 't-digit'; d.style.setProperty('--digit-i', i); d.textContent = ch; grp.appendChild(d); });
+    el.append(sr, grp);
+    if (reduceMotion || !('IntersectionObserver' in window)) { grp.classList.remove('is-waiting'); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      grp.classList.remove('is-waiting'); grp.classList.add('is-animating'); io.disconnect();
+    }), { threshold: 0.6 });
+    io.observe(el);
+  });
+
   const year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear();
 
   // ---------- Theme and palette (same keys as the rest of the site) ----------
@@ -41,13 +96,21 @@
     b.setAttribute('aria-pressed', String(b.dataset.theme === (saved || 'auto')));
     b.addEventListener('click', () => setTheme(b.dataset.theme));
   });
+  // Panel reveal (Transitions.dev): unhide, then animate in; animate out, then hide.
+  let closeT = 0;
   const openPanel = (open) => {
-    panel.hidden = !open; setBtn.setAttribute('aria-expanded', String(open));
-    if (open) panel.querySelector('button').focus();
+    clearTimeout(closeT); setBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      panel.hidden = false; void panel.offsetWidth; panel.dataset.open = 'true';
+      placePills(panel); panel.querySelector('button').focus();
+    } else {
+      panel.dataset.open = 'false';
+      closeT = setTimeout(() => { panel.hidden = true; }, 360);
+    }
   };
-  setBtn.addEventListener('click', () => openPanel(panel.hidden));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { openPanel(false); setBtn.focus(); } });
-  addEventListener('pointerdown', (e) => { if (!panel.hidden && !panel.contains(e.target) && !setBtn.contains(e.target)) openPanel(false); });
+  setBtn.addEventListener('click', () => openPanel(panel.dataset.open !== 'true'));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.dataset.open === 'true') { openPanel(false); setBtn.focus(); } });
+  addEventListener('pointerdown', (e) => { if (panel.dataset.open === 'true' && !panel.contains(e.target) && !setBtn.contains(e.target)) openPanel(false); });
   themeBtn && themeBtn.addEventListener('click', () => {
     const v = root.classList.contains('dark') ? 'dark' : 'light';
     panel.querySelectorAll('[data-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === v)));
@@ -55,11 +118,19 @@
 
   // ---------- Field: the world you land in inside the visor ----------
   const FIELDS = ['stars', 'room', 'constellation', 'aurora'];
+  const HINTS = {
+    stars: 'A dark sky with slow drifting stars.',
+    room: 'A bright room with a floor grid, like passthrough.',
+    constellation: 'Each track joined by a line, like stars.',
+    aurora: 'Slow northern lights in your palette.',
+  };
   function setField(f, store) {
     if (!FIELDS.includes(f)) f = 'stars';
     FIELDS.forEach((k) => root.classList.toggle('f-' + k, k === f));
     if (store) try { localStorage.setItem('field', f); } catch (e) {}
     panel.querySelectorAll('[data-field]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.field === f)));
+    swapText(document.getElementById('fHint'), HINTS[f]);
+    placePills(panel);
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     drawLines();
   }
@@ -106,4 +177,5 @@
     (function f(now) { n++; if (now - t0 < 1500) return requestAnimationFrame(f); if (n / ((now - t0) / 1000) < 24) root.classList.add('calm'); })(t0);
   })();
 
+  placePills(document, true);
 })();

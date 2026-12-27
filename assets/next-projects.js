@@ -23,7 +23,7 @@
       if (t.dataset.track === 'early') { const d = t.querySelector('details'); if (terms.length && n) d.open = true; }
       if (t.dataset.track !== 'early') shown += n;
     });
-    count.textContent = shown;
+    if (window.__swapText) window.__swapText(count, String(shown)); else count.textContent = shown;
     empty.hidden = tracks.some((t) => !t.classList.contains('is-empty'));
   }
   q.addEventListener('input', apply);

@@ -121,11 +121,7 @@
     gsap.utils.toArray('.glow').forEach((g, i) => {
       gsap.from(g, { y: 48, opacity: 0, duration: 1.1, ease: spring, delay: i * 0.06, scrollTrigger: { trigger: '.num-grid', start: 'top 85%', once: true } });
     });
-    gsap.utils.toArray('.count').forEach((el) => {
-      const to = parseFloat(el.dataset.to); const dp = +el.dataset.dp || 0; const o = { v: 0 };
-      el.textContent = (0).toFixed(dp);
-      gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true }, onUpdate: () => { el.textContent = o.v.toFixed(dp); } });
-    });
+    // Numbers pop in digit by digit (next-shell.js).
 
     // Experience: the line draws as you read; each role rises in.
     gsap.to('.xp-line span', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.xp-list', start: 'top 70%', end: 'bottom 70%', scrub: true } });
