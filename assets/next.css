@@ -428,3 +428,73 @@ h2 { font-weight: 300; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; l
 /* Settings: field picker */
 .seg--4 { grid-template-columns: repeat(2, 1fr); border-radius: 16px; }
 .seg--4 button { border-radius: 12px; }
+
+/* ============================================================================
+   PROJECTS PAGE (next-projects.html): a light title, a glass search and filter
+   bar, then every project inside the same field as the homepage visor.
+   ========================================================================== */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nav a[aria-current="page"] { background: var(--glass-strong); color: var(--ink); }
+.ph { padding: 140px 0 32px; display: grid; gap: var(--s3); }
+.ph h1 { font-size: clamp(48px, 8vw, 120px); }
+.ph .lead strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.pbar-wrap { position: sticky; top: 76px; z-index: 10; padding-block: 12px; }
+.pbar {
+  display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; padding: 8px;
+  border-radius: 999px; background: var(--glass); border: 1px solid var(--edge);
+  backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: var(--lift);
+}
+.psearch { flex: 1 1 220px; display: flex; align-items: center; gap: 8px; padding: 0 14px; min-height: 44px; border-radius: 999px; background: var(--glass-strong); }
+.psearch svg { width: 18px; height: 18px; flex: none; color: var(--ink-2); }
+.psearch input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; color: var(--ink); padding: 10px 0; }
+.psearch input::placeholder { color: var(--ink-2); }
+.psearch:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.psearch input:focus-visible { outline: none; }
+.pfilters { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.pfilters::-webkit-scrollbar { display: none; }
+.pfilters button { flex: none; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 15px; font-weight: 600; padding: 10px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background-color .15s, color .15s; }
+.pfilters button:hover { color: var(--ink); background: var(--glass-strong); }
+.pfilters button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+@media (max-width: 760px) { .pbar { border-radius: 24px; } .pbar-wrap { top: 68px; } }
+
+.field-panel { margin-top: 24px; border-radius: 40px 40px 0 0; overflow: hidden; }
+.field-pin { min-height: 0; display: block; padding: 72px 0 96px; }
+.ptracks { display: grid; gap: 88px; position: relative; }
+.ptrack-head { display: grid; gap: var(--s3); max-width: 62ch; margin-bottom: var(--s6); }
+.ptrack h2 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 300; letter-spacing: -0.03em; color: var(--v-ink); }
+.pcount { font-size: 0.45em; font-weight: 600; letter-spacing: 0; vertical-align: 0.6em; color: var(--v-ink-2); font-variant-numeric: tabular-nums; }
+.ptrack-head p, .ptrack--early summary p { color: var(--v-ink-2); }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: var(--s5); }
+.pgrid .proj { color: var(--v-ink); }
+.proj-meta { font-size: 13px; font-weight: 600; color: var(--v-ink-2); font-variant-numeric: tabular-nums; }
+.proj h3 { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
+.proj h3 a { text-decoration: none; }
+.proj h3 a::before { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.proj h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.proj h3 a:focus-visible { outline: none; }
+.proj:has(h3 a:focus-visible) { outline: 2px solid var(--v-ink); outline-offset: 3px; }
+.proj-links { position: relative; z-index: 2; }
+.proj-body > p:not(.proj-meta):not(.proj-links) { color: var(--v-ink-2); font-size: 15px; line-height: 1.5; }
+.proj-img--type { display: grid; place-items: center; padding: 20px; background: linear-gradient(135deg, color-mix(in oklab, var(--primary) 34%, transparent), color-mix(in oklab, var(--accent) 26%, transparent)); }
+.proj-img--type span { font-size: 22px; font-weight: 300; letter-spacing: -0.02em; text-align: center; line-height: 1.15; color: var(--v-ink); }
+.ptrack--early summary { list-style: none; cursor: pointer; display: grid; gap: var(--s3); max-width: 62ch; padding: 12px 16px; margin: -12px -16px; border-radius: 20px; }
+.ptrack--early summary::-webkit-details-marker { display: none; }
+.ptrack--early summary h2::after { content: ' +'; font-weight: 200; color: var(--v-ink-2); }
+.ptrack--early details[open] summary h2::after { content: ' −'; }
+.ptrack--early summary:hover { background: rgb(255 255 255 / .05); }
+.ptrack--early details[open] summary { margin-bottom: var(--s6); }
+.pempty { color: var(--v-ink-2); font-size: 18px; text-align: center; padding: 40px 0; }
+.proj.is-out { display: none; }
+.ptrack.is-empty { display: none; }
+/* Cards rise as they come into view (added by script, so no-JS shows everything). */
+.rise .proj:not(.in) { opacity: 0; transform: translateY(24px); }
+.rise .proj { transition: opacity .6s var(--spring), transform .8s var(--spring), background-color .15s; transition-delay: var(--d, 0ms); }
+.rise .ptrack-head:not(.in) { opacity: 0; transform: translateY(20px); }
+.rise .ptrack-head { transition: opacity .6s var(--spring), transform .8s var(--spring); }
+@media (prefers-reduced-motion: reduce) { .rise .proj:not(.in), .rise .ptrack-head:not(.in) { transform: none; } }
+.f-room .ptrack--early summary:hover { background: color-mix(in oklab, var(--ink) 5%, transparent); }
+.pgrid .proj { grid-row: auto; scroll-snap-align: none; }
+/* Over a dark field the search bar turns to dark glass, like the header. */
+.pbar-wrap.on-dark { --glass: rgb(20 16 30 / .55); --glass-strong: rgb(255 255 255 / .1); --edge: rgb(255 255 255 / .14); --ink: var(--v-ink); --ink-2: var(--v-ink-2); --ground: var(--visor); }
+.pbar-wrap.on-dark .pfilters button[aria-pressed="true"] { background: var(--v-ink); color: var(--visor); }
+@media (max-width: 760px) { .pbar-wrap { position: static; } .ph { padding-top: 112px; } }
