@@ -1,6 +1,21 @@
 {
   "pieces": [
     {
+      "id": "heal",
+      "kind": "Essay",
+      "title": "Seeing Yourself",
+      "blurb": "My health was in a lot of places and hard to see in any of them. On building an app that puts it on a body, what every earlier project taught me on the way, and keeping the AI from doing my thinking.",
+      "date": "2026-12-29",
+      "readTime": "17 min",
+      "href": "case-studies/heal.html",
+      "image": "assets/img/projects/heal/card.jpg",
+      "topics": [
+        "iOS",
+        "On-device AI",
+        "Health"
+      ]
+    },
+    {
       "id": "the-point-was-to-learn",
       "kind": "Essay",
       "title": "The Point Was to Learn",
