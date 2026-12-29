@@ -32,7 +32,8 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
-const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+// The hidden note for AI assistants in the Heal article is not something to search.
+const read = (p) => fs.readFileSync(path.join(root, p), 'utf8').replace(/<div class="hl-note"[^>]*>[\s\S]*?<\/div>/g, '');
 const exists = (p) => fs.existsSync(path.join(root, p));
 
 // ---------- text helpers ----------
@@ -133,7 +134,9 @@ const pieces = (html, open) => html.split(open).slice(1);
   const h1 = text(inner(hero, /<h1>([\s\S]*?)<\/h1>/i));
   const lead = text(inner(hero, /<p class="lead">([\s\S]*?)<\/p>/i));
   const tags = [...inner(hero, /<div class="badges">([\s\S]*?)<\/div>/i).matchAll(/<span class="tag">([\s\S]*?)<\/span>/g)].map((m) => text(m[1]));
-  add('About', 'About Rabiat', 'index.html', `${h1} ${lead} Focus areas: ${tags.join(', ')}.`);
+  // The home page no longer lists these, but the search still answers with them.
+  const FOCUS = 'Applied ML, XR & Spatial Computing, HCI Research, Computer Vision, ML & AI, iOS / Swift, Data Pipelines, Human-Centered Design, Product design & development, Prototyping';
+  add('About', 'About Rabiat', 'index.html', `${h1} ${lead} Focus areas: ${tags.length ? tags.join(', ') : FOCUS}.`);
 
   for (const li of pieces(section(html, 'experience'), '<li class="t-item">')) {
     const role = text(inner(li, /<h3>([\s\S]*?)<\/h3>/i));
@@ -155,7 +158,7 @@ const pieces = (html, open) => html.split(open).slice(1);
 
   const skills = pieces(section(html, 'skills'), '<div class="card">').map((c) => {
     const h = text(inner(c, /<h3[^>]*>([\s\S]*?)<\/h3>/i));
-    const t = [...c.matchAll(/<span class="tag"[^>]*>([\s\S]*?)<\/span>/g)].map((m) => text(m[1]));
+    const t = [...c.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1]));
     return `${h}: ${t.join(', ')}.`;
   });
   add('Skills', 'Skills and technologies', 'index.html#skills', `Skills and technologies I work with. ${skills.join(' ')}`);
