@@ -213,4 +213,19 @@
       ['pointerenter', 'pointerleave'].forEach((t) => b.addEventListener(t, (e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--fx', (e.clientX - r.left) + 'px'); b.style.setProperty('--fy', (e.clientY - r.top) + 'px'); }));
     }
   });
+
+  // Phones: the nav capsule folds into a menu button, the same as on the inner pages.
+  (function () {
+    const bar = document.querySelector('.bar'); const nav = bar && bar.querySelector('.nav'); const ctrl = bar && bar.querySelector('.ctrl');
+    if (!nav || !ctrl) return;
+    nav.id = nav.id || 'siteNav';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'round menu-btn'; b.setAttribute('aria-label', 'Menu'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', nav.id);
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 16h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    ctrl.appendChild(b);
+    const set = (o) => { bar.classList.toggle('nav-open', o); b.setAttribute('aria-expanded', String(o)); };
+    b.addEventListener('click', () => set(!bar.classList.contains('nav-open')));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('nav-open')) { set(false); b.focus(); } });
+    document.addEventListener('click', (e) => { if (!bar.contains(e.target)) set(false); });
+  })();
 })();

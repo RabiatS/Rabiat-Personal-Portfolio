@@ -114,7 +114,13 @@ code, kbd, samp, pre { font-variant-numeric: slashed-zero; font-feature-settings
 .round:active, .btn:active { transform: scale(0.97); }
 /* Inside the visor the header turns to dark glass. */
 .bar.on-dark { --glass: rgba(255, 255, 255, 0.08); --glass-strong: rgba(255, 255, 255, 0.16); --edge: rgba(255, 255, 255, 0.14); --ink: var(--v-ink); --ink-2: var(--v-ink-2); }
-@media (max-width: 760px) { .nav { display: none; } }
+.menu-btn { display: none; }
+@media (max-width: 760px) {
+  .nav { display: none; }
+  .menu-btn { display: grid; }
+  .bar.nav-open .nav { display: flex; flex-direction: column; position: absolute; top: calc(100% + 8px); right: 0; left: 0; padding: 8px; border-radius: 24px; background: var(--glass-strong); }
+  .bar.nav-open .nav a { padding: 12px 16px; }
+}
 
 /* ---------- Buttons ---------- */
 .btn {
