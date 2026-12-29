@@ -1,11 +1,12 @@
-/* Easter egg: click "Rabiat Sadiq" (top left) 10 times on the homepage and the page has an earthquake.
+/* Easter egg: click "Rabiat Sadiq" (top left) 10 times on the homepage (old or new layout) and the page has an earthquake.
    The header pieces tip off, then everything on screen drops one by one, some swinging on a hinge first,
    and piles up on the floor. The galaxy background stays. Drag the pieces around, then "Put it back".
    Physics: Matter.js (MIT), loaded only when the egg is close to triggering. */
 (function () {
   'use strict';
-  const brand = document.querySelector('.header .brand');
-  if (!brand || !document.body.classList.contains('page-home')) return;
+  const brand = document.querySelector('.header .brand, .bar .brand');
+  const isHome = document.body.classList.contains('page-home') || !!document.getElementById('hero-title');
+  if (!brand || !isHome) return;
 
   // Self-hosted copy of matter-js 0.19.0 (MIT), resolved next to this script.
   const MATTER_URL = new URL('vendor/matter.min.js', (document.currentScript && document.currentScript.src) || location.href.replace(/[^/]*$/, 'assets/')).href;
@@ -82,7 +83,8 @@
 
   // ---------- Which pieces fall ----------
   const PIECES = [
-    '.header .brand', '.header .nav', '.header-controls > *',
+    '.header .brand', '.header .nav', '.header-controls > *', '.bar .brand', '.bar .nav', '.bar .ctrl > .round',
+    '.hero-copy .eyebrow', '#hero-title .w', '.hero-copy .lead', '.cta .btn', '.cue', 'main .glow', 'main .proj',
     '#vrEye', '.hero .eyebrow', '.hero h1 .qk-line', '.hero h1 .grad', '.hero .lead', '.hero .badges .tag', '.hero .cta-row .btn', '.scroll-cue',
     'main .section-head h2', 'main .section-head p', 'main .card', 'main .t-dot', 'main .t-card', 'main h2', 'main h3', 'main p', 'main .tag', 'main .btn', 'main img',
     'footer .container > *', 'footer p', 'footer a',
@@ -155,12 +157,12 @@
       it.el.style.transition = 'none'; it.el.style.willChange = 'transform';
       if (getComputedStyle(it.el).position === 'static') it.el.style.position = 'relative';
       // Fallen pieces paint above the sections below the hero (the header keeps its own stacking)
-      if (!it.el.closest('.header')) it.el.style.zIndex = '60';
+      if (!it.el.closest('.header, .bar')) it.el.style.zIndex = '60';
     }
     fallen = { items, opened, lifted, lock, engine: null, runner: null, raf: 0, grab: null, back: null };
 
     // The header's glass bar goes away so its pieces fall out of it
-    const header = document.querySelector('.header');
+    const header = document.querySelector('.header, .bar');
     if (header) setTimeout(() => header.classList.add('qk-bare'), reduce ? 0 : 300);
     // Shake first, the whole page including the sky
     if (!reduce) {
@@ -197,7 +199,7 @@
       Bodies.rectangle(vw + T / 2, vh / 2, T, vh * 4, { isStatic: true }),
     ]);
     // Order: header first, then top to bottom, with a little randomness so it feels like a cascade
-    const order = items.map((it, i) => ({ it, i, k: (it.el.closest('.header') ? -1000 : it.r.top) + Math.random() * 60 })).sort((a, b) => a.k - b.k);
+    const order = items.map((it, i) => ({ it, i, k: (it.el.closest('.header, .bar') ? -1000 : it.r.top) + Math.random() * 60 })).sort((a, b) => a.k - b.k);
     for (const it of items) {
       const w = Math.max(8, it.r.width * 0.96 - 2); const h = Math.max(8, it.r.height * 0.92 - 2);
       const radius = Math.min(h / 2, parseFloat(getComputedStyle(it.el).borderTopLeftRadius) || 0, 24);
@@ -284,7 +286,7 @@
       }
       for (const [a, s] of f.opened) { a.style.overflow = s.o; a.style.contain = s.c; }
       for (const [a, s] of f.lifted) { a.style.zIndex = s.z; a.style.position = s.p; }
-      document.querySelector('.header')?.classList.remove('qk-bare');
+      document.querySelector('.header, .bar')?.classList.remove('qk-bare');
       document.documentElement.style.overflow = f.lock.html; document.body.style.overflow = f.lock.body;
       busy = false;
     }, reduce ? 250 : 800 + n * 14);

@@ -1,0 +1,56 @@
+/* Site-wide skin: makes every inner page match the scroll homepage.
+   Loaded after style.css and luminous.css. Same header, type and glass as index.html. */
+html.luminous:not(.plain-mode) {
+  --sn-ink: var(--lum-ink); --sn-ink-2: var(--lum-ink-2);
+  font-family: 'Urbanist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+html.luminous:not(.plain-mode) body { font-family: inherit; }
+/* Header: brand pill, one glass capsule of text links, round controls. No bar. */
+html.luminous:not(.plain-mode) .header {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: auto; min-height: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px clamp(12px, 2vw, 24px); max-width: none; pointer-events: none;
+}
+html.luminous:not(.plain-mode) .header > * { pointer-events: auto; }
+html.luminous:not(.plain-mode) .header .brand { padding: 10px 18px; border-radius: 999px; font-size: 1rem; font-family: inherit; text-decoration: none; }
+@media (min-width: 861px) {
+  html.luminous:not(.plain-mode) .header .nav { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 5px; border-radius: 999px; }
+}
+html.luminous:not(.plain-mode) .header .nav-icon,
+html.luminous:not(.plain-mode) .header .nav-pill:has(.nav-icon[data-icon="home"]),
+html.luminous:not(.plain-mode) .header-controls .social-link,
+html.luminous:not(.plain-mode) .header-controls #funToggle,
+html.luminous:not(.plain-mode) .nav-glider { display: none !important; }
+html.luminous:not(.plain-mode) .header .nav-pill { padding: 8px 14px !important; border-radius: 999px; font-size: 1rem; font-family: inherit; gap: 0; background: transparent; transition: background-color .15s, color .15s; }
+html.luminous:not(.plain-mode) .header .nav-pill .nav-text { display: inline !important; }
+html.luminous:not(.plain-mode) .header .nav-pill:hover,
+html.luminous:not(.plain-mode) .header .nav-pill[aria-current="page"] { background: var(--lum-glass-strong) !important; color: var(--lum-ink) !important; }
+html.luminous:not(.plain-mode) .header-controls { display: flex; gap: 8px; margin-left: auto; }
+html.luminous:not(.plain-mode) .header-controls :is(.toggle, .settings-btn) { width: 44px; height: 44px; border-radius: 50%; padding: 0; display: grid; place-items: center; }
+html.luminous:not(.plain-mode) .header-controls :is(.toggle, .settings-btn):active { transform: scale(.97); }
+html.luminous:not(.plain-mode) .settings-group[data-style-group] { display: none !important; }
+/* Phones: the capsule gives way to the existing menu button. */
+@media (max-width: 860px) {
+  html.luminous:not(.plain-mode) .header .brand { flex: 0 0 auto; width: auto; }
+}
+/* Type: thin, large headings; readable body. */
+html.luminous:not(.plain-mode) :is(h1, h2, h3, .section-title) { font-family: inherit; letter-spacing: -0.02em; }
+html.luminous:not(.plain-mode) h1 { font-weight: 250; }
+html.luminous:not(.plain-mode) :is(h2, .section-title) { font-weight: 300; }
+html.luminous:not(.plain-mode) :is(p, li, label, input, textarea, button, .btn) { font-family: inherit; }
+html.luminous:not(.plain-mode) main { padding-top: max(110px, var(--sn-top, 0px)); }
+/* Footer: same closing line as the homepage. */
+html.luminous:not(.plain-mode) .footer .footer-tagline { font-weight: 250; font-size: clamp(1.6rem, 4vw, 2.6rem); letter-spacing: -0.02em; color: var(--lum-ink); }
+/* Buttons: press response everywhere. */
+html.luminous:not(.plain-mode) .btn:active { transform: scale(.97); }
+
+/* Same two icons as the homepage: half circle for Settings, moon for dark mode. */
+html.luminous:not(.plain-mode) .header-controls :is(#themeToggle, .settings-btn) > * { display: none !important; }
+html.luminous:not(.plain-mode) .header-controls :is(#themeToggle, .settings-btn)::before { content: ''; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--sn-ico) center / contain no-repeat; mask: var(--sn-ico) center / contain no-repeat; }
+html.luminous:not(.plain-mode) .header-controls #themeToggle { --sn-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); order: 2; }
+html.luminous:not(.plain-mode) .header-controls .settings-btn { --sn-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3Cpath d='M12 3.5a8.5 8.5 0 0 1 0 17z'/%3E%3C/svg%3E"); order: 1; }
+html.luminous:not(.plain-mode) .header-controls .nav-toggle { order: 3; }
+
+/* No bar behind the floating pieces on phones either. */
+html.luminous:not(.plain-mode) .header, html.luminous:not(.plain-mode) .header::before { background: transparent !important; box-shadow: none !important; border: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.luminous:not(.plain-mode) .header-controls .nav-toggle { width: 44px; height: 44px; border-radius: 50%; }
