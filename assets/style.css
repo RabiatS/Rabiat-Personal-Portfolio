@@ -28,22 +28,26 @@
   --fill-from: var(--primary);
   --fill-to: var(--accent);
   
+  /* Every neutral (text, greys, borders, shadows) shares one hue: the lilac of the page ground */
+  --neutral-hue: 260;
+  --shadow-ink: hsl(var(--neutral-hue) 25% 10%);
+
   /* Light mode - warmer, more personal */
   --bg: #fefefe;
   --bg-elevated: #ffffff;
   --surface: #ffffff;
-  --text: #1a1a1a;
-  --text-muted: #6b7280;
-  --text-light: #9ca3af;
-  --border: #e5e7eb;
-  --border-strong: #d1d5db;
+  --text: hsl(var(--neutral-hue) 7.7% 10.2%);
+  --text-muted: hsl(var(--neutral-hue) 8.9% 46.1%);
+  --text-light: hsl(var(--neutral-hue) 10.6% 64.9%);
+  --border: hsl(var(--neutral-hue) 13% 91%);
+  --border-strong: hsl(var(--neutral-hue) 12.2% 83.9%);
   
   /* Shadows - subtle and modern */
-  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-xs: 0 1px 2px 0 hsl(var(--neutral-hue) 25% 10% / 0.05);
+  --shadow-sm: 0 1px 3px 0 hsl(var(--neutral-hue) 25% 10% / 0.1), 0 1px 2px 0 hsl(var(--neutral-hue) 25% 10% / 0.06);
+  --shadow-md: 0 4px 6px -1px hsl(var(--neutral-hue) 25% 10% / 0.1), 0 2px 4px -1px hsl(var(--neutral-hue) 25% 10% / 0.06);
+  --shadow-lg: 0 10px 15px -3px hsl(var(--neutral-hue) 25% 10% / 0.1), 0 4px 6px -2px hsl(var(--neutral-hue) 25% 10% / 0.05);
+  --shadow-xl: 0 20px 25px -5px hsl(var(--neutral-hue) 25% 10% / 0.1), 0 10px 10px -5px hsl(var(--neutral-hue) 25% 10% / 0.04);
   
   --header-height: 80px;
   --radius: 16px;
@@ -68,7 +72,7 @@
   --glass-border: color-mix(in srgb, var(--border) 40%, rgba(255, 255, 255, 0.5));
   --glass-shine: rgba(255, 255, 255, 0.72);
   --glass-shine-soft: rgba(255, 255, 255, 0.2);
-  --glass-shadow: rgba(0, 0, 0, 0.07);
+  --glass-shadow: hsl(var(--neutral-hue) 25% 10% / 0.07);
   --glass-pill: rgba(255, 255, 255, 0.45);
 }
 
@@ -80,20 +84,20 @@ html:not(.plain-mode) {
 /* Dark mode: true black, so OLED and XDR screens switch the pixels off; cards lift off it slightly */
 .dark {
   --flow-base: #000000;
-  --flow-mid: #060607;
+  --flow-mid: hsl(var(--neutral-hue) 7.7% 2.5%);
   --bg: var(--flow-base);
-  --bg-elevated: #0e0e10;
-  --surface: #18181b;
-  --text: #f3f2f4;
-  --text-muted: #a8a6ad;
-  --text-light: #6f6d74;
+  --bg-elevated: hsl(var(--neutral-hue) 6.7% 5.9%);
+  --surface: hsl(var(--neutral-hue) 5.9% 10%);
+  --text: hsl(var(--neutral-hue) 8.3% 95.3%);
+  --text-muted: hsl(var(--neutral-hue) 4.1% 66.5%);
+  --text-light: hsl(var(--neutral-hue) 3.1% 44.1%);
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.14);
   --glass-bg: rgba(255, 255, 255, 0.07);
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-shine: rgba(255, 255, 255, 0.16);
   --glass-shine-soft: rgba(255, 255, 255, 0.06);
-  --glass-shadow: rgba(0, 0, 0, 0.32);
+  --glass-shadow: hsl(var(--neutral-hue) 25% 10% / 0.32);
   --glass-pill: rgba(255, 255, 255, 0.05);
   --primary-readable: #a78bfa;
   --accent-readable: #f472b6;
@@ -943,7 +947,7 @@ html.dark {
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   color: var(--text);
-  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5), 0 24px 60px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 100vmax hsl(var(--neutral-hue) 25% 10% / 0.5), 0 24px 60px hsl(var(--neutral-hue) 25% 10% / 0.4);
 }
 
 .plain-popup-title {
@@ -1706,7 +1710,7 @@ img {
   border: 1px solid var(--glass-border);
   box-shadow:
     inset 0 1px 1px var(--glass-shine),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+    inset 0 -1px 0 hsl(var(--neutral-hue) 25% 10% / 0.04),
     0 10px 36px var(--glass-shadow);
 }
 
@@ -1910,7 +1914,7 @@ img {
   position: fixed;
   inset: 0;
   z-index: 999;
-  background: rgba(0, 0, 0, 0.45);
+  background: hsl(var(--neutral-hue) 25% 10% / 0.45);
   border: 0;
   padding: 0;
   cursor: pointer;
@@ -2187,7 +2191,7 @@ body:not(.on-hero) .btn-view-vr {
   border-radius: 50%;
   background: var(--bg-elevated);
   border: 2px solid var(--primary);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 4px hsl(var(--neutral-hue) 25% 10% / 0.3);
 }
 
 .glass-slider::-moz-range-thumb {
@@ -2245,7 +2249,7 @@ body:not(.on-hero) .btn-view-vr {
   color: #000000;
   font: 600 13px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   cursor: pointer;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 12px hsl(var(--neutral-hue) 25% 10% / 0.12);
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -2266,7 +2270,7 @@ body:not(.on-hero) .btn-view-vr {
   font-family: 'Rajdhani', system-ui, sans-serif;
   font-size: 14px;
   letter-spacing: 0.04em;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 12px hsl(var(--neutral-hue) 25% 10% / 0.5);
 }
 
 .plain-mode--rabiat .plain-exit-chip:hover {
@@ -2617,7 +2621,7 @@ h3 {
   align-items: center;
   gap: 15px;
   box-shadow: 
-    0 10px 40px rgba(0, 0, 0, 0.5),
+    0 10px 40px hsl(var(--neutral-hue) 25% 10% / 0.5),
     inset 0 2px 10px rgba(255, 255, 255, 0.1),
     0 0 30px rgba(124, 58, 237, 0.3);
   border: 2px solid rgba(124, 58, 237, 0.4);
@@ -2663,7 +2667,7 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+  box-shadow: inset 0 0 20px hsl(var(--neutral-hue) 25% 10% / 0.8);
   border: 2px solid rgba(124, 58, 237, 0.3);
 }
 
@@ -2674,7 +2678,7 @@ h3 {
   border-radius: 50%;
   position: relative;
   overflow: hidden;
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 0 10px hsl(var(--neutral-hue) 25% 10% / 0.2);
 }
 
 .pupil {
@@ -2748,7 +2752,7 @@ h3 {
 .hero--fullscreen .lead,
 .hero--fullscreen .eyebrow {
   color: #ffffff;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 20px hsl(var(--neutral-hue) 25% 10% / 0.3);
 }
 
 .hero--fullscreen .lead {
@@ -2840,7 +2844,7 @@ h3 {
   border: 1px solid var(--glass-border);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 4px 14px rgba(0, 0, 0, 0.08);
+    0 4px 14px hsl(var(--neutral-hue) 25% 10% / 0.08);
   color: rgba(255, 255, 255, 0.94);
 }
 
@@ -3027,7 +3031,7 @@ body:not(.on-hero) main .btn.secondary:hover {
   border: none !important;
   outline: none !important;
   border-radius: var(--radius);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 30px hsl(var(--neutral-hue) 25% 10% / 0.4);
 }
 
 /* Image/gradient at the top of the card */
@@ -3122,7 +3126,7 @@ body:not(.on-hero) main .btn.secondary:hover {
   transition:
     transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1),
     filter 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
-  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.04));
+  filter: drop-shadow(0 1px 0 hsl(var(--neutral-hue) 25% 10% / 0.04));
   pointer-events: none;
   user-select: none;
   will-change: transform, filter;
@@ -3139,7 +3143,7 @@ body:not(.on-hero) main .btn.secondary:hover {
     scale(1.08)
     rotateX(10deg)
     rotateY(-8deg);
-  filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.38));
+  filter: drop-shadow(0 22px 28px hsl(var(--neutral-hue) 25% 10% / 0.38));
 }
 
 .plain-mode #work .img-card--brand-stack[style*="--img:"]::before,
@@ -3416,7 +3420,7 @@ body:not(.on-hero) main .btn.secondary:hover {
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 16px 38px hsl(var(--neutral-hue) 25% 10% / 0.55);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px) scale(0.97);
@@ -3653,7 +3657,7 @@ body:not(.on-hero) main .btn.secondary:hover {
   background:
     radial-gradient(circle at 50% 50%, #2a2a2e 0 17%, transparent 17.5%),
     repeating-radial-gradient(circle at 50% 50%, #17171a 0 2px, #101013 2px 4px);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 10px 26px hsl(var(--neutral-hue) 25% 10% / 0.55);
   transition: transform 0.55s cubic-bezier(0.34, 1.15, 0.64, 1);
   transform: translateX(0) rotate(0deg);
   will-change: transform;
@@ -3686,7 +3690,7 @@ body:not(.on-hero) main .btn.secondary:hover {
   bottom: 0;
   width: 76%;
   border-radius: 6px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 22px hsl(var(--neutral-hue) 25% 10% / 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3721,7 +3725,7 @@ body:not(.on-hero) main .btn.secondary:hover {
 
 .vinyl.is-out .vinyl-sleeve {
   transform: rotate(-1.5deg);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 14px 30px hsl(var(--neutral-hue) 25% 10% / 0.5);
 }
 
 .vinyl-meta {
@@ -4096,8 +4100,8 @@ body:not(.on-hero) main .btn.secondary:hover {
 }
 
 .dark .code {
-  background: #0f172a;
-  color: #e2e8f0;
+  background: hsl(var(--neutral-hue) 20% 11%);
+  color: hsl(var(--neutral-hue) 25% 91%);
 }
 
 /* Footer */
@@ -4146,7 +4150,7 @@ body:not(.on-hero) main .btn.secondary:hover {
 }
 
 html.dark body.on-hero .header {
-  --glass-bg: rgba(22, 21, 24, calc(0.32 + var(--hero-scroll) * 0.22 + var(--glass-alpha-boost)));
+  --glass-bg: hsl(var(--neutral-hue) 6.7% 8.8% / calc(0.32 + var(--hero-scroll) * 0.22 + var(--glass-alpha-boost)));
   --glass-border: rgba(255, 255, 255, calc(0.08 + var(--hero-scroll) * 0.08));
   --glass-shine: rgba(255, 255, 255, calc(0.1 + var(--hero-scroll) * 0.08));
   --glass-pill: rgba(255, 255, 255, calc(0.05 + var(--hero-scroll) * 0.05));
@@ -4186,7 +4190,7 @@ body:not(.on-hero) .header {
 }
 
 html.dark body:not(.on-hero) .header {
-  --glass-bg: rgba(22, 21, 24, 0.82);
+  --glass-bg: hsl(var(--neutral-hue) 6.7% 8.8% / 0.82);
 }
 
 body:not(.on-hero) .header .nav-pill {
@@ -4412,7 +4416,7 @@ body:not(.on-hero) .header .brand {
   -webkit-backdrop-filter: blur(max(14px, calc(var(--glass-blur) * 0.7))) saturate(1.9);
   animation: stainedGlassDrift 14s linear infinite;
   border-bottom: 2px solid rgba(10, 8, 20, 0.6);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 32px rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 32px hsl(var(--neutral-hue) 25% 10% / 0.3);
 }
 
 /* The nav pill strip is its own smaller window, offset so the panes do not
@@ -4785,7 +4789,7 @@ input[type="search"]:focus {
 
 .rainbow-mode .eye {
   background: radial-gradient(circle at 30% 30%, #ffffff 0%, #e8e8e8 50%, #d0d0d0 100%);
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2), 0 0 20px rgba(255,0,110,0.3);
+  box-shadow: inset 0 0 10px hsl(var(--neutral-hue) 25% 10% / 0.2), 0 0 20px rgba(255,0,110,0.3);
 }
 
 .rainbow-mode .pupil {
@@ -5364,7 +5368,7 @@ html.builder-cube-fallen .builder-cube-host {
   --glass-bend: 0.45;
   --glass-dispersion: 0.4;
   --glass-rim: 0.3;
-  --glass-edge: rgba(0, 0, 0, 0.08);
+  --glass-edge: hsl(var(--neutral-hue) 25% 10% / 0.08);
 }
 
 .dark {
@@ -5428,7 +5432,7 @@ html.builder-cube-fallen .builder-cube-host {
   }
 
   html.dark:not(.plain-mode):not(.rainbow-mode) body:not(.on-hero) .header {
-    --glass-bg: rgba(30, 29, 33, calc(0.575 + var(--glass-alpha-boost)));
+    --glass-bg: hsl(var(--neutral-hue) 6.5% 12.2% / calc(0.575 + var(--glass-alpha-boost)));
   }
 
   html:not(.plain-mode):not(.rainbow-mode) body .header .nav,
@@ -5588,7 +5592,7 @@ html.builder-cube-fallen .builder-cube-host {
   }
 
   html.dark:not(.plain-mode):not(.rainbow-mode) body :is(.project-search, .filters .pill, .btn.secondary, .scroll-cue) {
-    --glass-bg: rgba(30, 29, 33, calc(0.575 + var(--glass-alpha-boost)));
+    --glass-bg: hsl(var(--neutral-hue) 6.5% 12.2% / calc(0.575 + var(--glass-alpha-boost)));
   }
 
   /* The hero is always dark, whatever the theme. */

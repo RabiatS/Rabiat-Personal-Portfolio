@@ -2,154 +2,451 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-<script>/* Storage guard: if this browser blocks storage, use an in-memory stand-in so the site still works */(function(){function m(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}['localStorage','sessionStorage'].forEach(function(n){try{var s=window[n];s.setItem('__t','1');s.removeItem('__t')}catch(e){try{Object.defineProperty(window,n,{configurable:true,value:m()})}catch(_){}}})})();</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Projects | Rabiat Sadiq</title>
-  <meta name="description" content="Every project in one place: Applied ML, XR, HCI research, hardware and web, filterable by tag and searchable." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Projects · Rabiat Sadiq</title>
+  <meta name="description" content="Rabiat Sadiq builds systems that sense and respond to people: ML pipelines, XR interactions, and human-centered research. CMU MHCI." />
+  <!-- Prototype of the next homepage: kept out of search until it replaces index.html. -->
+  <meta name="author" content="Rabiat Sadiq" />
+  <meta name="color-scheme" content="light dark" />
   <link rel="canonical" href="https://www.rabiatsadiq.com/projects.html" />
+  <meta property="og:url" content="https://www.rabiatsadiq.com/projects.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Rabiat Sadiq" />
-  <meta property="og:title" content="Projects | Rabiat Sadiq" />
-  <meta property="og:description" content="Every project in one place: Applied ML, XR, HCI research, hardware and web, filterable by tag and searchable." />
-  <meta property="og:url" content="https://www.rabiatsadiq.com/projects.html" />
-  <meta property="og:image" content="https://www.rabiatsadiq.com/assets/img/projects/perspective.png" />
+  <meta property="og:title" content="Rabiat Sadiq · Applied ML, XR &amp; HCI" />
+  <meta property="og:description" content="Rabiat Sadiq builds systems that sense and respond to people: ML pipelines, XR interactions, and human-centered research. CMU MHCI." />
+  <meta property="og:image" content="https://www.rabiatsadiq.com/assets/img/og-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Projects | Rabiat Sadiq" />
-  <meta name="twitter:description" content="Every project in one place: Applied ML, XR, HCI research, hardware and web, filterable by tag and searchable." />
-  <meta name="twitter:image" content="https://www.rabiatsadiq.com/assets/img/projects/perspective.png" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-
-  <!-- Prevent theme flash & minimalist Rabiat -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <script>
-    (function(){
-      var g = localStorage.getItem('glassLevel');
-      var legacy = { clear: 0, 'default': 50, frosted: 100 };
-      var t = (g in legacy ? legacy[g] : parseInt(g, 10));
-      if (!isFinite(t)) t = 0;
-      t = Math.min(100, Math.max(0, t)) / 100;
-      var st = document.documentElement.style;
-      st.setProperty('--glass-blur', (40 * Math.pow(t, 3.75)).toFixed(2) + 'px');
-      st.setProperty('--glass-saturate', (1.05 + t * 1.05).toFixed(3));
-      st.setProperty('--glass-alpha-boost', (-0.055 + t * 0.2).toFixed(4));
-      st.setProperty('--glass-lens', (1 - t).toFixed(3));
-      var plain = localStorage.getItem('plainMode') === 'true';
-      var rabiat = localStorage.getItem('plainModeVariant') === 'rabiat';
-      if (plain && rabiat) {
-        document.documentElement.classList.add('plain-mode', 'plain-mode--rabiat', 'dark');
-        document.documentElement.style.colorScheme = 'dark';
-        return;
-      }
-      if (plain) {
-        document.documentElement.classList.add('plain-mode');
-        document.documentElement.style.colorScheme = 'light';
-        return;
-      }
-      var saved = localStorage.getItem('theme');
-      var dark = !saved || saved === 'dark';
-      if (dark) { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; }
+    /* Before first paint: the same theme and palette keys the rest of the site uses. */
+    (function () {
+      var P = [{"p": "#7c3aed", "a": "#ec4899"}, {"p": "#9b4d7d", "a": "#d4a5c9"}, {"p": "#b87333", "a": "#d4a574"}, {"p": "#4169a1", "a": "#a8b5d9"}, {"p": "#3d9a8b", "a": "#98d9cd"}, {"p": "#722f37", "a": "#c9a5a5"}, {"p": "#40a4b8", "a": "#8fd4e0"}, {"p": "#7b5d8e", "a": "#c9b3d4"}, {"p": "#c9a227", "a": "#e8d590"}, {"p": "#4a6d8c", "a": "#a8c0d4"}, {"p": "#5b9a6f", "a": "#a8d4b4"}, {"p": "#6b4d3a", "a": "#d4a5a5"}, {"p": "#4a7dc4", "a": "#a8c8e8"}, {"p": "#3d6b4f", "a": "#6ba87d"}, {"p": "#cc8844", "a": "#f5d4b3"}, {"p": "#7b68c4", "a": "#c4b3e8"}, {"p": "#c94444", "a": "#e8a8a8"}, {"p": "#2d4466", "a": "#7a99bb"}, {"p": "#5a9a6f", "a": "#b3d9c4"}, {"p": "#b8756d", "a": "#e8c8b3"}, {"p": "#4a5568", "a": "#a0aec0"}, {"p": "#2d8a8a", "a": "#7dd4d4"}, {"p": "#8b4a8b", "a": "#d4a5d4"}, {"p": "#cc9944", "a": "#f5e0b3"}, {"p": "#4a8acc", "a": "#b3d4f5"}, {"p": "#5a9a44", "a": "#a8d990"}, {"p": "#b83030", "a": "#e8a0a0"}, {"p": "#6b5acd", "a": "#b3a8e8"}, {"p": "#cc7744", "a": "#f5d0b3"}, {"p": "#3d3d3d", "a": "#8a8a8a"}, {"p": "#3d9a6b", "a": "#7dd4a8"}];
+      var r = document.documentElement, t = null, i = 0;
+      try { t = localStorage.getItem('theme'); i = parseInt(localStorage.getItem('colorScheme'), 10) || 0; } catch (e) {}
+      var dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) r.classList.add('dark');
+      var p = P[i] || P[0];
+      r.style.setProperty('--primary', p.p); r.style.setProperty('--accent', p.a);
+      window.__PALETTES = P; window.__PAL = P[i] ? i : 0;
     })();
   </script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=Rajdhani:wght@500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" />
-  <link rel="stylesheet" href="assets/style.css" />
-  <script src="assets/script.js" defer></script>
-  <script src="assets/music.js" defer></script>
-  <script src="assets/night-shift.js" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@200..700&amp;display=swap" />
+  <link rel="stylesheet" href="assets/next.css" />
+  <script src="assets/next-shell.js" defer></script>
+  <script src="assets/next-projects.js" defer></script>
   <!-- Privacy friendly visit counts (no cookies): https://rabiatsadiq.goatcounter.com -->
   <script data-goatcounter="https://rabiatsadiq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body data-tilt-mode="desktop">
-  <header class="header">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="field" aria-hidden="true"></div>
+
+  <header class="bar">
     <a class="brand" href="index.html">Rabiat Sadiq</a>
     <nav class="nav" aria-label="Primary">
-      <a href="index.html" class="nav-pill">
-        <span class="nav-icon ico" data-icon="home" aria-hidden="true"></span>
-        <span class="nav-text">Home</span>
-      </a>
-      <a href="projects.html" class="nav-pill" aria-current="page">
-        <span class="nav-icon ico" data-icon="rocket" aria-hidden="true"></span>
-        <span class="nav-text">Projects</span>
-      </a>
-      <a href="coursework.html" class="nav-pill">
-        <span class="nav-icon ico" data-icon="cap" aria-hidden="true"></span>
-        <span class="nav-text">Coursework</span>
-      </a>
-      <a href="lab/" class="nav-pill">
-        <span class="nav-icon ico" data-icon="flask" aria-hidden="true"></span>
-        <span class="nav-text">Lab</span>
-      </a>
-      <a href="cool.html" class="nav-pill">
-        <span class="nav-icon ico" data-icon="sparkle" aria-hidden="true"></span>
-        <span class="nav-text">Cool</span>
-      </a>
-      <a href="contact.html" class="nav-pill">
-        <span class="nav-icon ico" data-icon="mail" aria-hidden="true"></span>
-        <span class="nav-text">Contact</span>
-      </a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="coursework.html">Coursework</a>
+      <a href="lab/">Lab</a>
+      <a href="cool.html">Cool</a>
+      <a href="contact.html">Contact</a>
     </nav>
-    <div class="header-controls">
-      <a class="toggle social-link" href="https://www.linkedin.com/in/rabiat-sadiq/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><span class="ico" data-icon="linkedin" aria-hidden="true"></span></a>
-      <button class="toggle" id="funToggle" title="Fun colors" aria-label="Fun colors"><span class="ico" data-icon="palette" aria-hidden="true"></span></button>
-      <button class="toggle" id="themeToggle" aria-label="Toggle theme"><span class="ico" data-icon="theme" aria-hidden="true"></span></button>
+    <div class="ctrl">
+      <button type="button" class="round" id="setBtn" aria-label="Settings" aria-expanded="false" aria-controls="setPanel" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="round" id="themeBtn" aria-label="Dark mode" aria-pressed="false" title="Dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="set-panel" id="setPanel" role="dialog" aria-label="Settings" hidden>
+        <span class="set-label" id="palLabel">Colour</span>
+        <div class="swatches" id="swatches" role="group" aria-labelledby="palLabel"></div>
+        <span class="set-label" id="thLabel">Theme</span>
+        <div class="seg" role="group" aria-labelledby="thLabel">
+          <button type="button" data-theme="light">Light</button>
+          <button type="button" data-theme="dark">Dark</button>
+          <button type="button" data-theme="auto">Auto</button>
+        </div>
+        <a class="set-link" href="classic.html">Classic homepage →</a>
+      </div>
     </div>
   </header>
 
-  <main style="padding-top: var(--header-height);">
-    <section class="container" style="padding-top: 80px; padding-bottom: 40px;">
-      <div class="section-head">
-        <div>
-          <h1>Projects</h1>
-          <p class="lead" style="margin-top: 16px;">
-            <strong id="projectCount" style="color: var(--primary-readable);"><span class="skeleton sk-num" aria-hidden="true"></span></strong> projects in four tracks
-          </p>
-        </div>
-      </div>
-
-      <div class="project-controls">
-        <input type="search" id="projectSearch" class="project-search" placeholder="Search projects..." 
-               aria-label="Search projects"
-               >
-        <div class="filters" role="tablist" aria-label="Project filters" style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="pill is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="pill" data-filter="XR" role="tab">XR</button>
-          <button class="pill" data-filter="ML" role="tab">ML</button>
-          <button class="pill" data-filter="Research" role="tab">Research</button>
-          <button class="pill" data-filter="HCI" role="tab">HCI</button>
-          <button class="pill" data-filter="Hardware" role="tab">Hardware</button>
-          <button class="pill" data-filter="Software" role="tab">Software</button>
-          <button class="pill" data-filter="Industry" role="tab">Industry</button>
-        </div>
-      </div>
-
-      <div id="projectsContainer">
-        <div id="projectsLoading" class="grid cards-3" role="status" aria-label="Loading projects">
-          <div class="sk-card"><div class="sk-img skeleton"></div><div class="sk-line skeleton"></div><div class="sk-line skeleton short"></div></div>
-          <div class="sk-card"><div class="sk-img skeleton"></div><div class="sk-line skeleton"></div><div class="sk-line skeleton short"></div></div>
-          <div class="sk-card"><div class="sk-img skeleton"></div><div class="sk-line skeleton"></div><div class="sk-line skeleton short"></div></div>
-          <div class="sk-card"><div class="sk-img skeleton"></div><div class="sk-line skeleton"></div><div class="sk-line skeleton short"></div></div>
-          <div class="sk-card"><div class="sk-img skeleton"></div><div class="sk-line skeleton"></div><div class="sk-line skeleton short"></div></div>
-          <div class="sk-card"><div class="sk-img skeleton"></div><div class="sk-line skeleton"></div><div class="sk-line skeleton short"></div></div>
-        </div>
-        <div id="projectsGrid" style="display:none">
-          <!-- Track groups rendered from assets/projects.json -->
-        </div>
-        <div id="noProjects" style="display:none;text-align:center;padding:60px 20px;color:var(--text-muted)">
-          <p style="font-size:18px;margin-bottom:8px">No projects found</p>
-          <p style="font-size:14px;color:var(--text-light)">Try another filter or search term</p>
+  <main id="main">
+    <section class="ph wrap" aria-labelledby="p-title">
+      <h1 id="p-title">Projects</h1>
+      <p class="lead"><strong id="pc" class="t-text-swap">34</strong> projects in four tracks</p>
+    </section>
+    <div class="pbar-wrap"><div class="pbar wrap" role="search">
+      <label class="psearch"><span class="sr">Search projects</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input type="search" id="q" placeholder="Search projects..." autocomplete="off"></label>
+      <div class="pfilters" role="group" aria-label="Filter by track"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="xr" aria-pressed="false">XR &amp; Spatial</button><button type="button" data-f="ai" aria-pressed="false">Applied AI</button><button type="button" data-f="design" aria-pressed="false">Design &amp; Research</button><button type="button" data-f="products" aria-pressed="false">Products &amp; Hardware</button></div>
+    </div></div>
+    <section class="inside field-panel" aria-label="All projects">
+      <div class="inside-pin field-pin">
+        <div class="wrap ptracks"><section class="ptrack" data-track="xr" id="xr" aria-labelledby="h-xr">
+        <div class="ptrack-head"><span class="track-n" aria-hidden="true">01</span><h2 id="h-xr">XR &amp; Spatial <span class="pcount">10</span></h2><p>Vision Pro, Quest and Unity: haptics, eye tracking and perception research.</p></div>
+        <div class="pgrid"><article class="proj" data-search="visionpro wrist spatial feedback apple watch haptics for vision pro interactions spatial interfaces tell you what happened by showing you. that fails the moment you are looking somewhere else. this turns vision pro interaction events into brief, semantic apple watch haptics, so you can feel selection, progress, success and failure instead of having to watch for them. xr hci ux spatial intelligence research software visionos watchos ios swiftui haptics">
+          <div class="proj-img"><img src="assets/img/projects/visionpro/hero-pinch.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · Apple Watch haptics for Vision Pro interactions</p>
+            <h3><a href="case-studies/visionpro-wrist-haptics.html">VisionPro Wrist Spatial Feedback</a></h3>
+            <p>Spatial interfaces tell you what happened by showing you. That fails the moment you are looking somewhere else. This turns Vision Pro interaction events into brief, semantic Apple Watch haptics, so you can feel selection, progress, success and failure instead of having to watch for them.</p>
+            <ul class="tags" aria-label="Tags"><li>XR</li><li>HCI</li><li>UX</li><li>Spatial Intelligence</li><li>Research</li><li>Software</li></ul>
+            <p class="proj-links"><a href="case-studies/visionpro-wrist-haptics.html">Case Study ↗</a><a href="https://github.com/RabiatS/VisionProWristSpatialFeedback" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="xr pain augmentation research cmu augmented perception lab · sep 2025 to aug 2026 the xr side of a lab pain study: a body-tracked virtual arm, visual and sound cues timed to a medical thermode, and pain ratings inside the headset, from independent study to participant pilots. xr research hci perception unity c# meta quest medoc tsa 2 research">
+          <div class="proj-img"><img src="assets/img/projects/xr-pain/laser-peak.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2025-2026 · CMU Augmented Perception Lab · Sep 2025 to Aug 2026</p>
+            <h3><a href="case-studies/case-study-pain-xr.html">XR Pain Augmentation Research</a></h3>
+            <p>The XR side of a lab pain study: a body-tracked virtual arm, visual and sound cues timed to a medical thermode, and pain ratings inside the headset, from independent study to participant pilots.</p>
+            <ul class="tags" aria-label="Tags"><li>XR</li><li>Research</li><li>HCI</li><li>Perception</li></ul>
+            <p class="proj-links"><a href="case-studies/case-study-pain-xr.html">Case Study ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="gazeflow – mosaic of attention tartan hacks 2025 · xr eye-tracking experience xr eye-tracking experience that turns scattered glances into a living mosaic of light. explores how fragmented visual moments can be measured and re-shaped into clearer pictures in virtual space. xr vr research hci hackathon unity c# eye tracking xr shader graph">
+          <div class="proj-img"><img src="assets/img/projects/gazeflow image.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2025 · Tartan Hacks 2025 · XR Eye-Tracking Experience</p>
+            <h3><a href="https://github.com/RabiatS/GazeFlow" target="_blank" rel="noopener">GazeFlow – Mosaic of Attention</a></h3>
+            <p>XR eye-tracking experience that turns scattered glances into a living mosaic of light. Explores how fragmented visual moments can be measured and re-shaped into clearer pictures in virtual space.</p>
+            <ul class="tags" aria-label="Tags"><li>XR</li><li>VR</li><li>Research</li><li>HCI</li><li>Hackathon</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/GazeFlow" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="magic mitts affordable haptic vr gloves led cross-functional team to build affordable haptic glove with flex sensors and electromagnetic braking; integrated real-time interaction in unity/c#. xr hardware unity research unity c# arduino sensors embedded hardware electromagnetic braking">
+          <div class="proj-img"><img src="assets/img/mm.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · Affordable Haptic VR Gloves</p>
+            <h3><a href="case-studies/case-study.html">Magic Mitts</a></h3>
+            <p>Led cross-functional team to build affordable haptic glove with flex sensors and electromagnetic braking; integrated real-time interaction in Unity/C#.</p>
+            <ul class="tags" aria-label="Tags"><li>XR</li><li>Hardware</li><li>Unity</li><li>Research</li></ul>
+            <p class="proj-links"><a href="case-studies/case-study.html">Case Study ↗</a><a href="https://github.com/RabiatS/MagicMitts---Smart-VR-Gloves" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="vr music visualizer audio-reactive 3d environments reactive 3d visuals that respond to audio (bass/treble/mid/vocals) with planned hand tracking interactions. xr unity vr personal unity meta xr sdk c# audio analysis">
+          <div class="proj-img"><img src="assets/img/projects/VR Mussic Viz.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · Audio-Reactive 3D Environments</p>
+            <h3><a href="https://github.com/RabiatS/VR-music-visualizer" target="_blank" rel="noopener">VR Music Visualizer</a></h3>
+            <p>Reactive 3D visuals that respond to audio (bass/treble/mid/vocals) with planned hand tracking interactions.</p>
+            <ul class="tags" aria-label="Tags"><li>XR</li><li>Unity</li><li>VR</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/VR-music-visualizer" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="weeping angel vr don&#x27;t blink experience vr experience where objects/characters move closer when not directly observed, implementing the &#x27;weeping angel&#x27; mechanic. xr unity vr personal unity c# vr">
+          <div class="proj-img proj-img--type" aria-hidden="true"><span>Weeping Angel VR</span></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · Don&#x27;t Blink Experience</p>
+            <h3><a href="https://github.com/RabiatS/Weeping_angel_VR" target="_blank" rel="noopener">Weeping Angel VR</a></h3>
+            <p>VR experience where objects/characters move closer when not directly observed, implementing the &#x27;weeping angel&#x27; mechanic.</p>
+            <ul class="tags" aria-label="Tags"><li>XR</li><li>Unity</li><li>VR</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/Weeping_angel_VR" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="ar guided journeys quest 3 mixed reality navigation quest 3 mixed reality indoor navigation and learning app where users follow ar paths and get informative content along the way. xr ar unity personal unity meta xr sdk c# ar">
+          <div class="proj-img proj-img--type" aria-hidden="true"><span>AR Guided Journeys</span></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · Quest 3 Mixed Reality Navigation</p>
+            <h3><a href="https://github.com/RabiatS/AR-Guided-Journeys-Interactive-Learning" target="_blank" rel="noopener">AR Guided Journeys</a></h3>
+            <p>Quest 3 mixed reality indoor navigation and learning app where users follow AR paths and get informative content along the way.</p>
+            <ul class="tags" aria-label="Tags"><li>XR</li><li>AR</li><li>Unity</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/AR-Guided-Journeys-Interactive-Learning" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="vr interactive data visualization 3d graph exploration with aiml vr system for exploring graphs and datasets in 3d space, aiming for immersive and collaborative data analysis. xr vr data ml personal unity c# vr data visualization">
+          <div class="proj-img proj-img--type" aria-hidden="true"><span>VR Interactive Data Visualization</span></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · 3D Graph Exploration with AIML</p>
+            <h3><a href="https://github.com/RabiatS/VR-Interactive-Data-Visualization-with-AIML" target="_blank" rel="noopener">VR Interactive Data Visualization</a></h3>
+            <p>VR system for exploring graphs and datasets in 3D space, aiming for immersive and collaborative data analysis.</p>
+            <ul class="tags" aria-label="Tags"><li>XR</li><li>VR</li><li>Data</li><li>ML</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/VR-Interactive-Data-Visualization-with-AIML" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="hand-controlled visuals opencv mediapipe visualizer python hand-tracking visualizer with four effects (kaleidoscope particles, aurora, ripple rings, animated ekg) controlled by finger openness per hand. cv xr personal python opencv mediapipe">
+          <div class="proj-img proj-img--type" aria-hidden="true"><span>Hand-Controlled Visuals</span></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · OpenCV MediaPipe Visualizer</p>
+            <h3><a href="https://github.com/RabiatS/Hand-Controlled-Visuals-OpenCV-MediaPipe-" target="_blank" rel="noopener">Hand-Controlled Visuals</a></h3>
+            <p>Python hand-tracking visualizer with four effects (kaleidoscope particles, aurora, ripple rings, animated EKG) controlled by finger openness per hand.</p>
+            <ul class="tags" aria-label="Tags"><li>CV</li><li>XR</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/Hand-Controlled-Visuals-OpenCV-MediaPipe-" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="vr content analysis ai-empowered safety research conducted research on ai-empowered vr content analysis to address harassment and safety issues across social vr platforms. research hci xr ml unity c# python ml llm">
+          <div class="proj-img proj-img--type" aria-hidden="true"><span>VR Content Analysis</span></div>
+          <div class="proj-body">
+            <p class="proj-meta">2023-2024 · AI-Empowered Safety Research</p>
+            <h3>VR Content Analysis</h3>
+            <p>Conducted research on AI-empowered VR content analysis to address harassment and safety issues across social VR platforms.</p>
+            <ul class="tags" aria-label="Tags"><li>Research</li><li>HCI</li><li>XR</li><li>ML</li></ul>
+            <p class="proj-links"></p>
+          </div>
+        </article></div></section><section class="ptrack" data-track="ai" id="ai" aria-labelledby="h-ai">
+        <div class="ptrack-head"><span class="track-n" aria-hidden="true">02</span><h2 id="h-ai">Applied AI <span class="pcount">10</span></h2><p>Models that run where they are used: on an iPhone, in a video pipeline, on health data.</p></div>
+        <div class="pgrid"><article class="proj" data-search="lantern a language model that lives on your phone an iphone app that runs a quantized llm entirely on the phone with mlx swift. no server, no api key, no account. after the weights download once it works in airplane mode, and the readout on screen shows what that costs while it writes: tokens per second, memory in use, and the thermal state. ml software hci personal swift swiftui mlx swift metal swift-transformers apple intelligence ios ipados macos">
+          <div class="proj-img"><img src="assets/img/projects/lantern/icon.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · A language model that lives on your phone</p>
+            <h3><a href="case-studies/lantern.html">Lantern</a></h3>
+            <p>An iPhone app that runs a quantized LLM entirely on the phone with MLX Swift. No server, no API key, no account. After the weights download once it works in airplane mode, and the readout on screen shows what that costs while it writes: tokens per second, memory in use, and the thermal state.</p>
+            <ul class="tags" aria-label="Tags"><li>ML</li><li>Software</li><li>HCI</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="case-studies/lantern.html">Case Study ↗</a><a href="https://github.com/RabiatS/lantern" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="eyeswipe on-device gaze navigation for short-form video auto-scroll is fine for passive watching, but that is not how people actually move through short-form content. most of the time we skip, and skipping is still manual. eyeswipe maps a short gaze hold on a screen region to the next action, so navigation is hands free. cv hci software personal swift arkit vision swiftui ios">
+          <div class="proj-img"><img src="assets/img/projects/eyeswipe/hero.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · On-device gaze navigation for short-form video</p>
+            <h3><a href="https://github.com/RabiatS/Eye_tracking_auto_Scroll_navigation" target="_blank" rel="noopener">EyeSwipe</a></h3>
+            <p>Auto-scroll is fine for passive watching, but that is not how people actually move through short-form content. Most of the time we skip, and skipping is still manual. EyeSwipe maps a short gaze hold on a screen region to the next action, so navigation is hands free.</p>
+            <ul class="tags" aria-label="Tags"><li>CV</li><li>HCI</li><li>Software</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/Eye_tracking_auto_Scroll_navigation" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="local multimodal memory explorer private on-device semantic photo search can a private, on-device multimodal index help people rediscover their own moments more naturally than albums and folders, while still letting them see and correct what the ai inferred? a native swiftui prototype that indexes photos and written reflections locally and shows why each result came back. ml hci research personal swift swiftui core ml embeddings vision ios">
+          <div class="proj-img"><img src="assets/img/projects/local-multimodal-memory/hero.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · Private on-device semantic photo search</p>
+            <h3><a href="https://github.com/RabiatS/LocalMultimodalMemoryExplorer" target="_blank" rel="noopener">Local Multimodal Memory Explorer</a></h3>
+            <p>Can a private, on-device multimodal index help people rediscover their own moments more naturally than albums and folders, while still letting them see and correct what the AI inferred? A native SwiftUI prototype that indexes photos and written reflections locally and shows why each result came back.</p>
+            <ul class="tags" aria-label="Tags"><li>ML</li><li>HCI</li><li>Research</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/LocalMultimodalMemoryExplorer" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="gameplay video score extraction pipeline applied ml intern · playstation (sie) built an end-to-end pipeline to extract on-screen gameplay scores from long-form streaming videos and align scores to timestamps for validation and downstream analytics. ml data streaming cv industry python aws s3 ray ffmpeg opencv databricks pyspark mlflow sql snowflake jira confluence">
+          <div class="proj-img"><img src="assets/img/ps.PNG" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2025 · Applied ML Intern · PlayStation (SIE)</p>
+            <h3><a href="case-studies/case-study-ps.html">Gameplay Video Score Extraction Pipeline</a></h3>
+            <p>Built an end-to-end pipeline to extract on-screen gameplay scores from long-form streaming videos and align scores to timestamps for validation and downstream analytics.</p>
+            <ul class="tags" aria-label="Tags"><li>ML</li><li>Data</li><li>Streaming</li><li>CV</li><li>Industry</li></ul>
+            <p class="proj-links"><a href="case-studies/case-study-ps.html">Case Study ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="multimodal unstructured data pipeline production-ready video/audio/sensor processing a modular pipeline that converts unstructured video, audio, and sensor/time-series data into structured, timestamped events with metadata. ml data cv audio personal python ray ffmpeg opencv librosa pandas mlflow yaml">
+          <div class="proj-img"><img src="assets/img/projects/Multimodalstructred pipleiline.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · Production-Ready Video/Audio/Sensor Processing</p>
+            <h3><a href="https://github.com/RabiatS" target="_blank" rel="noopener">Multimodal Unstructured Data Pipeline</a></h3>
+            <p>A modular pipeline that converts unstructured video, audio, and sensor/time-series data into structured, timestamped events with metadata.</p>
+            <ul class="tags" aria-label="Tags"><li>ML</li><li>Data</li><li>CV</li><li>Audio</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="yolov5 car detection real-time vehicle detection from video built vehicle detection from video using yolov5 with real-time inference using opencv. ml cv personal python yolov5 opencv pytorch">
+          <div class="proj-img proj-img--type" aria-hidden="true"><span>YOLOv5 Car Detection</span></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · Real-Time Vehicle Detection from Video</p>
+            <h3><a href="https://github.com/RabiatS/Pytorch_car_detection_model" target="_blank" rel="noopener">YOLOv5 Car Detection</a></h3>
+            <p>Built vehicle detection from video using YOLOv5 with real-time inference using OpenCV.</p>
+            <ul class="tags" aria-label="Tags"><li>ML</li><li>CV</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/Pytorch_car_detection_model" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="ai music identifier is this song made by a person? on-device, offline a binary classifier for ai-generated music from ten seconds of audio, exported to core ml and run on an iphone with no network. test auc 0.984, and 80% recall on a generator it was never trained on. ml audio ios personal pytorch torchaudio core ml swift swiftui mps hugging face">
+          <div class="proj-img"><img src="assets/img/projects/ai-music-identifier/hero.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · Is this song made by a person? On-device, offline</p>
+            <h3><a href="case-studies/ai-music-identifier.html">AI Music Identifier</a></h3>
+            <p>A binary classifier for AI-generated music from ten seconds of audio, exported to Core ML and run on an iPhone with no network. Test AUC 0.984, and 80% recall on a generator it was never trained on.</p>
+            <ul class="tags" aria-label="Tags"><li>ML</li><li>Audio</li><li>iOS</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="case-studies/ai-music-identifier.html">Case Study ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="pulse predictors heart disease prediction heart disease prediction using cleveland dataset with classical ml pipeline. ml health personal python scikit-learn pandas eda">
+          <div class="proj-img proj-img--type" aria-hidden="true"><span>Pulse Predictors</span></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · Heart Disease Prediction</p>
+            <h3><a href="https://github.com/RabiatS/PulsePredictors-ML" target="_blank" rel="noopener">Pulse Predictors</a></h3>
+            <p>Heart disease prediction using Cleveland dataset with classical ML pipeline.</p>
+            <ul class="tags" aria-label="Tags"><li>ML</li><li>Health</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/PulsePredictors-ML" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="rag project retrieval-augmented generation learning learning project to understand retrieval-augmented generation concepts. llm nlp personal python llm rag">
+          <div class="proj-img proj-img--type" aria-hidden="true"><span>RAG Project</span></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · Retrieval-Augmented Generation Learning</p>
+            <h3><a href="https://github.com/RabiatS" target="_blank" rel="noopener">RAG Project</a></h3>
+            <p>Learning project to understand retrieval-augmented generation concepts.</p>
+            <ul class="tags" aria-label="Tags"><li>LLM</li><li>NLP</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="assuage ml distress prediction (ios + healthkit) logistic regression to predict distress level from healthkit biometrics; 82% test accuracy. ml ios health research swift healthkit core ml python scikit-learn eda">
+          <div class="proj-img"><img src="assets/img/projects/assuage-logo.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · ML Distress Prediction (iOS + HealthKit)</p>
+            <h3><a href="case-studies/case-study-assuage.html">Assuage</a></h3>
+            <p>Logistic regression to predict distress level from HealthKit biometrics; 82% test accuracy.</p>
+            <ul class="tags" aria-label="Tags"><li>ML</li><li>iOS</li><li>Health</li><li>Research</li></ul>
+            <p class="proj-links"><a href="case-studies/case-study-assuage.html">Case Study ↗</a><a href="https://github.com/RabiatS/final-project-aimleaders" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article></div></section><section class="ptrack" data-track="design" id="design" aria-labelledby="h-design">
+        <div class="ptrack-head"><span class="track-n" aria-hidden="true">03</span><h2 id="h-design">Design &amp; Research <span class="pcount">7</span></h2><p>Research and interaction design, from the Amazon Music capstone to CMU studies on AI and trust.</p></div>
+        <div class="pgrid"><article class="proj" data-search="watchos swipe surface the apple watch as a touch surface for other apple devices the apple watch is sold as a health tracker that happens to have a screen. this treats it as the opposite: a very small touch surface that happens to be worn. take away the strap and the sensors and what remains is a palm-sized puck with a bright touchscreen, a haptic engine and a radio link to every other apple device its owner carries. hci ux software research personal swift swiftui watchos ios watchconnectivity haptics">
+          <div class="proj-img"><img src="assets/img/projects/watch-swipe-surface/hero.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · The Apple Watch as a touch surface for other Apple devices</p>
+            <h3><a href="case-studies/watch-swipe-surface.html">watchOS Swipe Surface</a></h3>
+            <p>The Apple Watch is sold as a health tracker that happens to have a screen. This treats it as the opposite: a very small touch surface that happens to be worn. Take away the strap and the sensors and what remains is a palm-sized puck with a bright touchscreen, a haptic engine and a radio link to every other Apple device its owner carries.</p>
+            <ul class="tags" aria-label="Tags"><li>HCI</li><li>UX</li><li>Software</li><li>Research</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="case-studies/watch-swipe-surface.html">Case Study ↗</a><a href="https://github.com/RabiatS/watchos-swipe-surface" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="the ai deployment gap essay and study prototype on task-embedded affordances we ship new models faster than anyone learns what the last ones could already do. a long essay on why that gap is an interface problem rather than a capability one, plus a two-condition study prototype that tests a task-first alternative to the blank chat box. research hci software personal react typescript vite tailwind css figma make study design">
+          <div class="proj-img"><img src="assets/img/projects/ai-deployment-gap/hero.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · Essay and study prototype on task-embedded affordances</p>
+            <h3><a href="case-studies/ai-deployment-gap.html">The AI Deployment Gap</a></h3>
+            <p>We ship new models faster than anyone learns what the last ones could already do. A long essay on why that gap is an interface problem rather than a capability one, plus a two-condition study prototype that tests a task-first alternative to the blank chat box.</p>
+            <ul class="tags" aria-label="Tags"><li>Research</li><li>HCI</li><li>Software</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="case-studies/ai-deployment-gap.html">Case Study ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="amazon music adaptive ui cmu mhci capstone · jan – jul 2026 seven-month amazon music–sponsored mhci capstone: adaptive ui that reshapes the artist page by listening loyalty so fans feel recognized without being asked to broadcast. hci ux research product industry ux research product design prototyping figma user testing hci">
+          <div class="proj-img"><img src="assets/img/projects/amazon-music.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · CMU MHCI Capstone · Jan – Jul 2026</p>
+            <h3><a href="case-studies/case-study-amazon-music.html">Amazon Music Adaptive UI</a></h3>
+            <p>Seven-month Amazon Music–sponsored MHCI capstone: Adaptive UI that reshapes the artist page by listening loyalty so fans feel recognized without being asked to broadcast.</p>
+            <ul class="tags" aria-label="Tags"><li>HCI</li><li>UX</li><li>Research</li><li>Product</li><li>Industry</li></ul>
+            <p class="proj-links"><a href="case-studies/case-study-amazon-music.html">Case Study ↗</a><a href="files/amazon-music/amazon-music-case-study.pdf" target="_blank" rel="noopener">Demo ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="cmu mhci sticky note counter interactive physics observatory a live-updating observatory estimating the total sticky notes used by every cmu mhci cohort since 2012, complete with physics-based animations, year-by-year breakdowns, and a real-time counter. web hci research personal html css javascript matter.js canvas api">
+          <div class="proj-img"><img src="assets/img/stickyobservatory.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · Interactive Physics Observatory</p>
+            <h3><a href="sticky-counter.html">CMU MHCI Sticky Note Counter</a></h3>
+            <p>A live-updating observatory estimating the total sticky notes used by every CMU MHCI cohort since 2012, complete with physics-based animations, year-by-year breakdowns, and a real-time counter.</p>
+            <ul class="tags" aria-label="Tags"><li>Web</li><li>HCI</li><li>Research</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="sticky-counter.html">Demo ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="spotify vs ai research study ucre · user-centered research and evaluation · fall 2025 a ux research and design project exploring how spotify listeners perceive ai-generated music, and how clearer labeling and controls can build trust in the listening experience. hci research ux web typescript react web research">
+          <div class="proj-img"><img src="assets/img/projects/spotify-vs-ai-research.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2025 · UCRE · User-Centered Research and Evaluation · Fall 2025</p>
+            <h3><a href="case-studies/case-study-spotify.html">Spotify vs AI Research Study</a></h3>
+            <p>A UX research and design project exploring how Spotify listeners perceive AI-generated music, and how clearer labeling and controls can build trust in the listening experience.</p>
+            <ul class="tags" aria-label="Tags"><li>HCI</li><li>Research</li><li>UX</li><li>Web</li></ul>
+            <p class="proj-links"><a href="case-studies/case-study-spotify.html">Case Study ↗</a><a href="https://spotify-vs-ai-research-study.vercel.app/" target="_blank" rel="noopener">Demo ↗</a><a href="https://github.com/RabiatS/spotify-vs-ai-research-study" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="the ethics of meta: everyday ai auditing ucre · user-centered research and evaluation · fall 2025 can everyday people spot and report harmful behaviour in generative ai? hands-on research on meta ai, an analysis of weaudit&#x27;s bias survey, and a heuristic evaluation and 10 usability sessions on cmu&#x27;s weaudit taiga auditing tool. hci research ux ai data python pandas plotly heuristic evaluation usability testing">
+          <div class="proj-img"><img src="assets/img/projects/ethics-of-meta/card.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2025 · UCRE · User-Centered Research and Evaluation · Fall 2025</p>
+            <h3><a href="case-studies/ethics-of-meta.html">The Ethics of Meta: Everyday AI Auditing</a></h3>
+            <p>Can everyday people spot and report harmful behaviour in generative AI? Hands-on research on Meta AI, an analysis of WeAudit&#x27;s bias survey, and a heuristic evaluation and 10 usability sessions on CMU&#x27;s WeAudit TAIGA auditing tool.</p>
+            <ul class="tags" aria-label="Tags"><li>HCI</li><li>Research</li><li>UX</li><li>AI</li><li>Data</li></ul>
+            <p class="proj-links"><a href="case-studies/ethics-of-meta.html">Case Study ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="semi-autonomous e-scooter control system ixd · interaction design fundamentals · fall 2025 end-to-end interaction design for hyundai’s level 2 semi-autonomous electric scooter: research-driven physical controls, a child-facing rider dashboard, and a parent oversight app (geofencing, speed limits, walkie-talkie), plus cad handlebar concepts and a functional prototype. hci ux product hardware design figma ux research interaction design cad prototyping hardware">
+          <div class="proj-img"><img src="assets/img/projects/scooter-parental-control-ui.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2025 · IXD · Interaction Design Fundamentals · Fall 2025</p>
+            <h3><a href="files/ctrl-alt-elite/ctrl-alt-elite-deliverables.pdf" target="_blank" rel="noopener">Semi-Autonomous E-Scooter Control System</a></h3>
+            <p>End-to-end interaction design for Hyundai’s Level 2 semi-autonomous electric scooter: research-driven physical controls, a child-facing rider dashboard, and a parent oversight app (geofencing, speed limits, walkie-talkie), plus CAD handlebar concepts and a functional prototype.</p>
+            <ul class="tags" aria-label="Tags"><li>HCI</li><li>UX</li><li>Product</li><li>Hardware</li><li>Design</li></ul>
+            <p class="proj-links"><a href="files/ctrl-alt-elite/ctrl-alt-elite-deliverables.pdf" target="_blank" rel="noopener">Demo ↗</a></p>
+          </div>
+        </article></div></section><section class="ptrack" data-track="products" id="products" aria-labelledby="h-products">
+        <div class="ptrack-head"><span class="track-n" aria-hidden="true">04</span><h2 id="h-products">Products &amp; Hardware <span class="pcount">7</span></h2><p>Built end to end: a health app, a co-founded interview platform, web apps and a refreshable braille display.</p></div>
+        <div class="pgrid"><article class="proj" data-search="heal your health, on a body an app that shows your day on a body. train your back and it lights up, eat and you see where the food goes. workouts, runs, meals, meds, sleep and labs, with no account and no server. ios health ai hci personal swift swiftui swiftdata healthkit apple intelligence speech vision widgetkit watchos visionos">
+          <div class="proj-img"><img src="assets/img/projects/heal/card.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · Your health, on a body</p>
+            <h3><a href="case-studies/heal.html">Heal</a></h3>
+            <p>An app that shows your day on a body. Train your back and it lights up, eat and you see where the food goes. Workouts, runs, meals, meds, sleep and labs, with no account and no server.</p>
+            <ul class="tags" aria-label="Tags"><li>iOS</li><li>Health</li><li>AI</li><li>HCI</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="case-studies/heal.html">Case Study ↗</a><a href="https://heal.rabiatsadiq.com/" target="_blank" rel="noopener">Demo ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="ember photos for a small circle, gone in a week a private photo app for a handful of friends. a drop lasts a week, loses resolution as it ages, then lifts away into drifting light and is gone. every drop is sealed under its own key before it leaves the phone, and expiry destroys that key, so whatever bytes survive anywhere are noise. software hci product personal swift swiftui expo react native supabase aes-256-gcm x25519 xctest">
+          <div class="proj-img"><img src="assets/img/projects/ember/wordmark-ember.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · Photos for a small circle, gone in a week</p>
+            <h3><a href="case-studies/ember.html">Ember</a></h3>
+            <p>A private photo app for a handful of friends. A drop lasts a week, loses resolution as it ages, then lifts away into drifting light and is gone. Every drop is sealed under its own key before it leaves the phone, and expiry destroys that key, so whatever bytes survive anywhere are noise.</p>
+            <ul class="tags" aria-label="Tags"><li>Software</li><li>HCI</li><li>Product</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="case-studies/ember.html">Case Study ↗</a><a href="https://github.com/RabiatS/ember" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="text to braille adaptive refreshable braille display text to braille translation is already solved. the unsolved problem is bandwidth: braille reads at about 125 wpm through a 20 to 40 character slit while speech arrives at about 150 wpm, so a deafblind reader in a live conversation falls behind and never catches up. deciding what deserves the cells is the part worth building. hardware ml research personal python liblouis embedded c hardware prototyping ml">
+          <div class="proj-img"><img src="assets/img/projects/text-to-braille/hero-text.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · Adaptive refreshable braille display</p>
+            <h3><a href="https://github.com/RabiatS/text-to-physical-adaptive-braille" target="_blank" rel="noopener">Text to Braille</a></h3>
+            <p>Text to braille translation is already solved. The unsolved problem is bandwidth: braille reads at about 125 wpm through a 20 to 40 character slit while speech arrives at about 150 wpm, so a deafblind reader in a live conversation falls behind and never catches up. Deciding what deserves the cells is the part worth building.</p>
+            <ul class="tags" aria-label="Tags"><li>Hardware</li><li>ML</li><li>Research</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/text-to-physical-adaptive-braille" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="perspective a spatial canvas for your data most data visualization tools default to 2d because it&#x27;s the safe, familiar option. but a lot of data (geographic distributions, network graphs, frequency analysis, surface topologies) actually lives in three dimensions, and flattening it means losing information. drag in a file (csv, json, geojson, or audio), an ai agent classifies it and maps it to the right 3d chart type, and you&#x27;re immediately in a navigable scene you can orbit, zoom, and explore. web data ai 3d personal react typescript vite react three fiber plotly three.js node.js javascript css">
+          <div class="proj-img"><img src="assets/img/projects/perspective.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · A Spatial Canvas for Your Data</p>
+            <h3><a href="https://github.com/RabiatS/PERSPECTIVE" target="_blank" rel="noopener">Perspective</a></h3>
+            <p>Most data visualization tools default to 2D because it&#x27;s the safe, familiar option. But a lot of data (geographic distributions, network graphs, frequency analysis, surface topologies) actually lives in three dimensions, and flattening it means losing information. Drag in a file (CSV, JSON, GeoJSON, or audio), an AI agent classifies it and maps it to the right 3D chart type, and you&#x27;re immediately in a navigable scene you can orbit, zoom, and explore.</p>
+            <ul class="tags" aria-label="Tags"><li>Web</li><li>Data</li><li>AI</li><li>3D</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/PERSPECTIVE" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="true to hue ai-assisted color design system starter web app that turns product context, color preferences, light/dark mode, and optional reference images into a structured brand color system, then refine in a studio with live css variables, handoff exports, and accessibility checks. web software hci personal typescript react web ai css design systems">
+          <div class="proj-img"><img src="assets/img/projects/truetohue.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2026 · AI-assisted color design system starter</p>
+            <h3><a href="https://rabiats.github.io/True-to-hue/" target="_blank" rel="noopener">True to Hue</a></h3>
+            <p>Web app that turns product context, color preferences, light/dark mode, and optional reference images into a structured brand color system, then refine in a studio with live CSS variables, handoff exports, and accessibility checks.</p>
+            <ul class="tags" aria-label="Tags"><li>Web</li><li>Software</li><li>HCI</li><li>Personal</li></ul>
+            <p class="proj-links"><a href="https://rabiats.github.io/True-to-hue/" target="_blank" rel="noopener">Demo ↗</a><a href="https://github.com/RabiatS/True-to-hue" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="applied stem platform co-founder / ai &amp; full-stack engineer built an ai-powered technical interview platform where users design circuits on an interactive react/typescript canvas with a fastapi backend for simulation and analysis. web ml product industry react typescript fastapi python llm circuit simulation">
+          <div class="proj-img"><img src="assets/img/projects/appliedSTEM_img.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · Co-founder / AI &amp; Full-Stack Engineer</p>
+            <h3>Applied STEM Platform</h3>
+            <p>Built an AI-powered technical interview platform where users design circuits on an interactive React/TypeScript canvas with a FastAPI backend for simulation and analysis.</p>
+            <ul class="tags" aria-label="Tags"><li>Web</li><li>ML</li><li>Product</li><li>Industry</li></ul>
+            <p class="proj-links"></p>
+          </div>
+        </article><article class="proj" data-search="nurse varsity ai-supported nclex prep platform ai-supported nclex prep platform with microservices architecture; aws hosting; large question bank; involved in ip compliance, database selection, and jira story work. web ml product industry microservices aws product engineering">
+          <div class="proj-img proj-img--type" aria-hidden="true"><span>Nurse Varsity</span></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · AI-Supported NCLEX Prep Platform</p>
+            <h3>Nurse Varsity</h3>
+            <p>AI-supported NCLEX prep platform with microservices architecture; AWS hosting; large question bank; involved in IP compliance, database selection, and Jira story work.</p>
+            <ul class="tags" aria-label="Tags"><li>Web</li><li>ML</li><li>Product</li><li>Industry</li></ul>
+            <p class="proj-links"></p>
+          </div>
+        </article></div></section><section class="ptrack ptrack--early" data-track="early" aria-labelledby="h-early">
+        <details><summary><h2 id="h-early">Early work <span class="pcount">4</span></h2><p>Bootcamps, sprints and coursework from 2022 to 2024.</p></summary><div class="pgrid"><article class="proj" data-search="talky talky audio-responsive web app audio-responsive web app for non-verbal kids; google text-to-speech integration. web early product html css javascript google cloud tts">
+          <div class="proj-img proj-img--type" aria-hidden="true"><span>Talky Talky</span></div>
+          <div class="proj-body">
+            <p class="proj-meta">2022 · Audio-Responsive Web App</p>
+            <h3><a href="https://github.com/RabiatS/software-product-sprint-2022" target="_blank" rel="noopener">Talky Talky</a></h3>
+            <p>Audio-responsive web app for non-verbal kids; Google Text-to-Speech integration.</p>
+            <ul class="tags" aria-label="Tags"><li>Web</li><li>Early</li><li>Product</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/software-product-sprint-2022" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="task manager app android journaling &amp; cloud sync android app in java using firebase and sqlite; journaling, authentication, cloud sync; team project with jira/confluence. android web early java firebase sqlite android">
+          <div class="proj-img proj-img--type" aria-hidden="true"><span>Task Manager App</span></div>
+          <div class="proj-body">
+            <p class="proj-meta">2023 · Android Journaling &amp; Cloud Sync</p>
+            <h3><a href="https://github.com/RabiatS/TaskManager-CS3443" target="_blank" rel="noopener">Task Manager App</a></h3>
+            <p>Android app in Java using Firebase and SQLite; journaling, authentication, cloud sync; team project with Jira/Confluence.</p>
+            <ul class="tags" aria-label="Tags"><li>Android</li><li>Web</li><li>Early</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/TaskManager-CS3443" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="apple nacme aiml intensive 35 projects · 8-week bootcamp completed 35 projects during 8-week intensive covering python fundamentals, data analysis, ml foundations, regression, classification, deep learning, and advanced ml topics. ml early learning python tensorflow pytorch scikit-learn pandas jupyter">
+          <div class="proj-img"><img src="assets/img/projects/apple-nacme.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · 35 Projects · 8-Week Bootcamp</p>
+            <h3><a href="https://github.com/RabiatS" target="_blank" rel="noopener">Apple NACME AIML Intensive</a></h3>
+            <p>Completed 35 projects during 8-week intensive covering Python fundamentals, data analysis, ML foundations, regression, classification, deep learning, and advanced ML topics.</p>
+            <ul class="tags" aria-label="Tags"><li>ML</li><li>Early</li><li>Learning</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article><article class="proj" data-search="titanic survival prediction classic ml analysis machine learning analysis predicting titanic passenger survival using logistic regression, decision trees, or ensemble methods. ml early learning python scikit-learn pandas jupyter">
+          <div class="proj-img proj-img--type" aria-hidden="true"><span>Titanic Survival Prediction</span></div>
+          <div class="proj-body">
+            <p class="proj-meta">2024 · Classic ML Analysis</p>
+            <h3><a href="https://github.com/RabiatS/titanic_survivers_ml" target="_blank" rel="noopener">Titanic Survival Prediction</a></h3>
+            <p>Machine learning analysis predicting Titanic passenger survival using logistic regression, decision trees, or ensemble methods.</p>
+            <ul class="tags" aria-label="Tags"><li>ML</li><li>Early</li><li>Learning</li></ul>
+            <p class="proj-links"><a href="https://github.com/RabiatS/titanic_survivers_ml" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </div>
+        </article></div></details></section>
+          <p class="pempty" id="pempty" hidden>No projects match that search.</p>
         </div>
       </div>
     </section>
   </main>
-
-  <footer class="footer container">
-    <p>© <span id="year"></span> Rabiat Sadiq</p>
-    <p class="footer-tagline">Can't believe this is not a portfolio.</p>
-    <div class="footer-links">
-      <a href="mailto:robbiahsadiq@gmail.com">Email</a>
-      <a href="https://github.com/RabiatS" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/rabiat-sadiq/" target="_blank" rel="noopener">LinkedIn</a>
+  <footer class="foot wrap">
+    <div class="foot-row">
+      <p>© <span id="year">2026</span> Rabiat Sadiq</p>
+      <nav class="foot-links" aria-label="Contact"><a href="contact.html">Email</a><a href="https://github.com/RabiatS" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/rabiat-sadiq/" target="_blank" rel="noopener">LinkedIn</a></nav>
     </div>
   </footer>
 </body>

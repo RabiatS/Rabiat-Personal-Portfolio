@@ -52,7 +52,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=Rajdhani:wght@500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" />
+  <script>try{var s=(location.search.match(/[?&]style=(classic|luminous|mix)\b/)||[])[1];if(s)localStorage.setItem('siteStyle',s);s=localStorage.getItem('siteStyle');if(s==='luminous'||s==='mix'){var d=document.documentElement;d.classList.add('luminous');if(s==='mix')d.classList.add('lum-mix');var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Urbanist:wght@200..700&display=swap';l.setAttribute('data-lum-font','');document.head.appendChild(l);}}catch(e){}</script>
   <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/luminous.css" />
+  <script src="assets/luminous.js" defer></script>
   <script src="assets/script.js" defer></script>
   <script src="assets/music.js" defer></script>
   <script src="assets/night-shift.js" defer></script>
@@ -104,7 +107,9 @@
     </section>
 
     <section class="card" style="max-width:720px;margin:0 auto">
-      <form id="contactForm" class="contact-form" action="#" method="GET">
+      <form id="contactForm" class="contact-form" action="https://formsubmit.co/robbiahsadiq@gmail.com" method="POST">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://rabiatsadiq.com/contact.html?sent=1">
         <div class="field">
           <label for="name">Name</label>
           <input id="name" name="name" required placeholder="Your name" autocomplete="name">
@@ -123,7 +128,7 @@
         </div>
 
         <!-- Honeypot -->
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot">
 
         <div class="field--full contact-actions">
           <button class="btn" type="submit">Send</button>
@@ -142,7 +147,7 @@
     <p>© <span id="year"></span> Rabiat Sadiq</p>
     <p class="footer-tagline">Can't believe this is not a portfolio.</p>
     <div class="footer-links">
-      <a href="mailto:robbiahsadiq@gmail.com">Email</a>
+      <a href="#contactForm">Email</a>
       <a href="https://github.com/RabiatS" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/rabiat-sadiq/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
@@ -150,21 +155,30 @@
 
 
   <script>
-    // Mailto form handler
+    // Contact form handler
     (function(){
       const form = document.getElementById('contactForm');
       const status = document.getElementById('formStatus');
       if(!form) return;
-      form.addEventListener('submit', (e)=>{
+      // Sends straight to Rabiat's inbox through FormSubmit (free, no mail app needed).
+      // Without JavaScript the form still posts to FormSubmit and comes back here.
+      if (/[?&]sent=1/.test(location.search) && status) status.textContent = 'Sent. Thank you, I will get back to you soon.';
+      form.addEventListener('submit', async (e)=>{
         e.preventDefault();
-        const name = document.getElementById('name').value;
-        const email = document.getElementById('email').value;
-        const subject = document.getElementById('subject').value;
-        const message = document.getElementById('message').value;
-        
-        const mailtoLink = `mailto:robbiahsadiq@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
-        window.location.href = mailtoLink;
-        status.textContent = 'Opening email client...';
+        const btn = form.querySelector('button[type="submit"]');
+        const data = new FormData(form);
+        if (data.get('_honey')) return;
+        data.set('_subject', 'Portfolio: ' + (data.get('subject') || 'New message'));
+        data.set('_captcha', 'false');
+        btn.disabled = true; status.textContent = 'Sending…';
+        try {
+          const res = await fetch('https://formsubmit.co/ajax/robbiahsadiq@gmail.com', { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || String(out.success) === 'false') throw new Error(out.message || res.status);
+          form.reset(); status.textContent = 'Sent. Thank you, I will get back to you soon.';
+        } catch (err) {
+          status.textContent = 'That did not send. Please use Copy my email and write to me directly.';
+        } finally { btn.disabled = false; }
       });
 
       // Copy-address button: useful when you would rather paste it somewhere
