@@ -157,8 +157,10 @@
     if (!window.__lineIO) window.__lineIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('lit', e.isIntersecting)), { threshold: 0.15 });
     document.querySelectorAll('.rail .track').forEach((t) => window.__lineIO.observe(t));
   }
-  let fq = null; try { fq = (location.search.match(/[?&]field=(\w+)/) || [])[1] || localStorage.getItem('field'); } catch (e) {}
-  setField(fq || 'stars', !!(location.search.match(/[?&]field=/)));
+  // Chosen field: Aurora's sky with Constellation's stars and lines.
+  root.classList.add('f-aurora', 'f-constellation');
+  if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  drawLines();
   addEventListener('load', drawLines);
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawLines, 200); });
 
@@ -178,4 +180,37 @@
   })();
 
   placePills(document, true);
+
+  // ---------- Chosen details ----------
+  const fineP = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // C3: split the hero words into letters that lean away from the pointer.
+  const h1 = document.getElementById('hero-title');
+  if (h1) {
+    h1.querySelectorAll('.w > span').forEach((w) => { const t = w.textContent; w.textContent = ''; [...t].forEach((c) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; w.appendChild(s); }); });
+    const chs = [...h1.querySelectorAll('.ch')];
+    if (!reduceMotion && fineP) {
+      h1.addEventListener('pointermove', (e) => chs.forEach((s) => { const r = s.getBoundingClientRect(); const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); const d = Math.hypot(dx, dy); const k = Math.max(0, 1 - d / 120) * 14; s.style.setProperty('--lx', (-dx / (d || 1) * k).toFixed(1) + 'px'); s.style.setProperty('--ly', (-dy / (d || 1) * k).toFixed(1) + 'px'); }));
+      h1.addEventListener('pointerleave', () => chs.forEach((s) => { s.style.setProperty('--lx', '0px'); s.style.setProperty('--ly', '0px'); }));
+    }
+  }
+  // C4: shimmer on the words of the eyebrow (the emoji stays as it is).
+  const eb = document.querySelector('.hero-copy .eyebrow');
+  if (eb && eb.firstChild && eb.firstChild.nodeType === 3) {
+    const m = eb.firstChild.textContent.match(/^([^\u{1F300}-\u{1FAFF}]+?)(\s*)([\u{1F300}-\u{1FAFF}].*)?$/u);
+    if (m) { const sp = document.createElement('span'); sp.className = 't-shimmer'; sp.dataset.text = m[1]; sp.textContent = m[1]; eb.firstChild.textContent = (m[2] || '') + (m[3] || ''); eb.prepend(sp); }
+  }
+  // D3 for a button standing alone, D4 fill for buttons in a group.
+  document.querySelectorAll('.btn').forEach((b) => {
+    const alone = b.parentElement.querySelectorAll(':scope > .btn').length === 1;
+    if (alone) {
+      b.classList.add('fx-magbtn'); if (!b.querySelector(':scope > span')) { const s = document.createElement('span'); while (b.firstChild) s.appendChild(b.firstChild); b.appendChild(s); }
+      if (reduceMotion || !fineP) return;
+      const zone = b.parentElement;
+      zone.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); const near = Math.hypot(dx, dy) < Math.max(r.width, r.height) * 0.5 + 90; b.style.setProperty('--bx', near ? (dx * 0.3).toFixed(1) + 'px' : '0px'); b.style.setProperty('--by', near ? (dy * 0.3).toFixed(1) + 'px' : '0px'); });
+      zone.addEventListener('pointerleave', () => { b.style.setProperty('--bx', '0px'); b.style.setProperty('--by', '0px'); });
+    } else {
+      b.classList.add('fx-fill');
+      ['pointerenter', 'pointerleave'].forEach((t) => b.addEventListener(t, (e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--fx', (e.clientX - r.left) + 'px'); b.style.setProperty('--fy', (e.clientY - r.top) + 'px'); }));
+    }
+  });
 })();

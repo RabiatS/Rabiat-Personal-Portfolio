@@ -102,6 +102,7 @@
       "caseStudy": "case-studies/lantern.html",
       "status": "in-progress",
       "images": [
+        "assets/img/projects/lantern/icon.jpg",
         "assets/img/projects/lantern/chat.jpg"
       ],
       "videos": [],
