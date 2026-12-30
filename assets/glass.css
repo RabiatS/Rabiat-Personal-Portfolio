@@ -47,3 +47,20 @@ html.luminous:not(.plain-mode) .header-controls .glass-ctl { order: 1; }
   .bar .round, .glass-btn, .header-controls :is(.toggle, .nav-toggle) { width: 38px !important; height: 38px !important; }
   .bar .brand, .header .brand { padding: 9px 14px !important; font-size: .95rem !important; }
 }
+
+/* Party mode: the whole palette cycles through the rainbow. Every colour on the new
+   design comes from --primary and --accent, so the page, glass and headset follow. */
+@property --ph { syntax: '<number>'; inherits: true; initial-value: 0; }
+html.party, html.rainbow-mode.luminous {
+  --primary: oklch(0.6 0.2 var(--ph)) !important;
+  --accent: oklch(0.74 0.16 calc(var(--ph) + 70)) !important;
+  animation: partyHue 7s linear infinite;
+}
+@keyframes partyHue { to { --ph: 360; } }
+.party-tip { position: absolute; top: calc(100% + 10px); right: 0; white-space: nowrap; padding: 6px 12px; border-radius: 999px; font: 600 13px/1 inherit; font-family: inherit;
+  color: #fff; background: linear-gradient(90deg, #ff5a5a, #ffb13b, #4cd964, #3ba7ff, #a35bff); opacity: 0; transform: translateY(-4px); transition: opacity .25s, transform .3s; pointer-events: none; }
+.party-tip.in { opacity: 1; transform: none; }
+.party-pop { position: fixed; z-index: 10001; left: 50%; top: 96px; transform: translateX(-50%); padding: 14px 24px; border-radius: 999px; font: 600 18px/1 inherit; font-family: inherit; color: #fff;
+  background: linear-gradient(90deg, #ff5a5a, #ffb13b, #4cd964, #3ba7ff, #a35bff); box-shadow: 0 20px 50px rgb(20 16 30 / .3); animation: partyPop 3.2s ease forwards; }
+@keyframes partyPop { 0% { opacity: 0; transform: translate(-50%, -10px) scale(.9); } 12%, 85% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html.party, html.rainbow-mode.luminous { animation: none; --ph: 300; } .party-pop { animation: none; } }

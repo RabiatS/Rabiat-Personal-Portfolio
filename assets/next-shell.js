@@ -229,4 +229,30 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('nav-open')) { set(false); b.focus(); } });
     document.addEventListener('click', (e) => { if (!bar.contains(e.target)) set(false); });
   })();
+
+  // Party mode (as on the original site): hover the moon for 3 seconds, then click it.
+  (function () {
+    const tb = document.getElementById('themeBtn'); if (!tb) return;
+    const KEYP = 'rainbowMode';
+    const tip = document.createElement('span'); tip.className = 'party-tip'; tip.textContent = '🌈 Secret mode'; tip.setAttribute('aria-hidden', 'true');
+    tb.style.position = 'relative'; tb.appendChild(tip);
+    let ht = 0; let armed = false;
+    const arm = (o) => { armed = o; tip.classList.toggle('in', o); };
+    const party = (on) => {
+      root.classList.toggle('party', on);
+      try { localStorage.setItem(KEYP, String(on)); } catch (e) {}
+    };
+    try { if (localStorage.getItem(KEYP) === 'true' && matchMedia('(min-width: 768px)').matches) party(true); } catch (e) {}
+    tb.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; ht = setTimeout(() => arm(true), 3000); });
+    tb.addEventListener('pointerleave', () => { clearTimeout(ht); arm(false); });
+    tb.addEventListener('click', (e) => {
+      if (armed) {
+        e.stopImmediatePropagation(); arm(false); party(true); window.rkEgg && window.rkEgg('rainbow');
+        const t = document.createElement('div'); t.className = 'party-pop'; t.setAttribute('role', 'status'); t.textContent = '🎉 Party Mode Activated! 🌈';
+        document.body.appendChild(t); setTimeout(() => t.remove(), 3200);
+        return;
+      }
+      if (root.classList.contains('party')) { e.stopImmediatePropagation(); party(false); }
+    }, true);
+  })();
 })();
