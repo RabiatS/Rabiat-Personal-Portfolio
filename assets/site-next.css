@@ -62,3 +62,9 @@ html.luminous:not(.plain-mode) .header-controls .nav-toggle { width: 44px; heigh
 .still-thinking strong { font-size: 1.5rem; font-weight: 400; letter-spacing: -0.015em; }
 .still-thinking .st-go { font-weight: 600; margin-top: 4px; }
 @media (prefers-reduced-motion: reduce) { .still-thinking { transition: none; transform: none !important; } }
+.st-subjects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 16px; }
+.st-subject { display: flex; align-items: center; gap: 16px; padding: 16px 20px !important; border-radius: 24px; }
+.st-subject img { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+.st-subject > span { display: grid; gap: 2px; }
+.st-subject strong { font-size: 1.25rem; font-weight: 400; letter-spacing: -0.01em; }
+.st-subject .st-soon { font-size: 13px; font-weight: 600; color: var(--lum-ink-2); }
