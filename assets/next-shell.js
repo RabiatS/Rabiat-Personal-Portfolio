@@ -108,7 +108,8 @@
       closeT = setTimeout(() => { panel.hidden = true; }, 360);
     }
   };
-  setBtn.addEventListener('click', () => openPanel(panel.dataset.open !== 'true'));
+  // One tap moves to the next colour, as on the original site.
+  setBtn.addEventListener('click', () => setPalette(((window.__PAL || 0) + 1) % P.length));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.dataset.open === 'true') { openPanel(false); setBtn.focus(); } });
   addEventListener('pointerdown', (e) => { if (panel.dataset.open === 'true' && !panel.contains(e.target) && !setBtn.contains(e.target)) openPanel(false); });
   themeBtn && themeBtn.addEventListener('click', () => {

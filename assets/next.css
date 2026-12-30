@@ -401,9 +401,7 @@ h2 { font-weight: 300; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; l
 
 /* Constellation: projects sit on a staggered line like stars joined in a figure. */
 .f-constellation .track { position: relative; }
-.f-constellation .travel .proj:nth-of-type(odd), .travel.f-constellation .proj:nth-of-type(odd) { translate: 0 -34px; }
-.travel.f-constellation .proj:nth-of-type(even) { translate: 0 34px; }
-.travel.f-constellation .inside-pin { padding-block: 120px 40px; }
+.travel.f-constellation .inside-pin { padding-block: 96px 40px; }
 .f-constellation .rail { padding-top: 40px; }
 .f-constellation .links { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: 0; }
 .f-constellation .links polyline { fill: none; stroke: color-mix(in oklab, var(--accent) 60%, #fff); stroke-width: 1.5; opacity: .85; transition: stroke-dashoffset 2.2s cubic-bezier(.65,0,.35,1); }
