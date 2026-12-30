@@ -26,6 +26,17 @@
     const cy = top + 12 + room / 2;
     window.vrRig.frac = w / innerWidth / 0.86;
     window.vrRig.lift = 0.5 - cy / pin.offsetHeight;
+    // Click target over the headset: puts it on and opens the VR portfolio.
+    let hit = document.querySelector('.headset-hit');
+    if (!hit) {
+      hit = document.createElement('button'); hit.type = 'button'; hit.className = 'headset-hit';
+      hit.setAttribute('aria-label', 'Put the headset on: open the VR portfolio'); hit.title = 'Put it on';
+      hit.addEventListener('click', () => (window.vrPutOn ? window.vrPutOn() : (location.href = 'vr.html')));
+      pin.appendChild(hit);
+      const vis = () => { hit.classList.toggle('is-off', window.vrRig.p > 0.03); };
+      addEventListener('scroll', vis, { passive: true }); vis();
+    }
+    hit.style.cssText = `left:${innerWidth / 2 - w / 2}px;top:${cy - w * 0.36}px;width:${w}px;height:${w * 0.72}px`;
     const halo = document.querySelector('.stage-object');
     if (halo) { halo.style.setProperty('--halo-y', cy + 'px'); halo.style.setProperty('--halo-w', w * 1.7 + 'px'); }
   }

@@ -54,3 +54,11 @@ html.luminous:not(.plain-mode) .header-controls .nav-toggle { order: 3; }
 /* No bar behind the floating pieces on phones either. */
 html.luminous:not(.plain-mode) .header, html.luminous:not(.plain-mode) .header::before { background: transparent !important; box-shadow: none !important; border: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html.luminous:not(.plain-mode) .header-controls .nav-toggle { width: 44px; height: 44px; border-radius: 50%; }
+/* Cool page: the Still Thinking card that leads Brain Gym. */
+.still-thinking { display: flex; align-items: center; gap: 20px; padding: 20px !important; margin-top: 16px; text-decoration: none; color: inherit; border-radius: 28px; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.still-thinking:hover, .still-thinking:focus-visible { transform: translateY(-4px); }
+.still-thinking img { width: 96px; height: 96px; border-radius: 22px; flex: none; }
+.still-thinking .st-copy { display: grid; gap: 4px; }
+.still-thinking strong { font-size: 1.5rem; font-weight: 400; letter-spacing: -0.015em; }
+.still-thinking .st-go { font-weight: 600; margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .still-thinking { transition: none; transform: none !important; } }

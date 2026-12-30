@@ -1,0 +1,63 @@
+/* Lab cards in the homepage's design: glass, a preview or colour tile on top,
+   the whole card clickable, and the size as a small pill. */
+html.luminous:not(.plain-mode) .lab-card {
+  --kh: 280;
+  position: relative; display: flex; flex-direction: column; padding: 0 !important; overflow: hidden;
+  border-radius: 28px; background: var(--lum-glass); border: 1px solid var(--lum-edge);
+  -webkit-backdrop-filter: var(--lum-blur); backdrop-filter: var(--lum-blur); box-shadow: var(--lum-lift);
+  transition: transform .5s cubic-bezier(.16,1,.3,1), opacity .35s, filter .35s, scale .5s cubic-bezier(.16,1,.3,1);
+}
+.lab-card[data-kind="Vision"] { --kh: 225; } .lab-card[data-kind="Audio"] { --kh: 330; }
+.lab-card[data-kind="Language"] { --kh: 285; } .lab-card[data-kind="Data"] { --kh: 165; }
+.lab-card[data-kind="Body"] { --kh: 15; } .lab-card[data-kind="Space"] { --kh: 255; }
+.lab-card[data-kind="Science"] { --kh: 75; }
+html.luminous:not(.plain-mode) .lab-card > :not(.preview-media, .lab-tile) { margin-inline: 20px; }
+html.luminous:not(.plain-mode) .lab-card :is(.preview-media, .lab-tile) { display: block; aspect-ratio: 16 / 10; margin: 0 0 16px; overflow: hidden; }
+html.luminous:not(.plain-mode) .lab-card .preview-media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.16,1,.3,1); }
+html.luminous:not(.plain-mode) .lab-card:hover .preview-media video { transform: scale(1.04); }
+.lab-tile { position: relative; display: grid !important; align-content: end; padding: 18px 20px;
+  background:
+    radial-gradient(120% 90% at 15% 0%, oklch(0.86 0.11 var(--kh) / .9), transparent 60%),
+    radial-gradient(90% 80% at 95% 20%, oklch(0.78 0.14 calc(var(--kh) + 40) / .7), transparent 62%),
+    oklch(0.95 0.03 var(--kh)); }
+html.dark .lab-tile { background:
+    radial-gradient(120% 90% at 15% 0%, oklch(0.45 0.13 var(--kh) / .9), transparent 60%),
+    radial-gradient(90% 80% at 95% 20%, oklch(0.38 0.14 calc(var(--kh) + 40) / .7), transparent 62%),
+    oklch(0.22 0.03 var(--kh)); }
+.lab-tile b { font-weight: 250; font-size: clamp(2rem, 3.4vw, 2.7rem); letter-spacing: -0.03em; line-height: 1; color: var(--lum-ink); }
+.lab-tile small { font-size: 13px; font-weight: 600; color: var(--lum-ink); opacity: .8; margin-top: 6px; }
+html.luminous:not(.plain-mode) .lab-meta { order: 0; margin: 0 20px 8px; font-size: 13px; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--lum-ink-2); }
+html.luminous:not(.plain-mode) .lab-meta .kind { display: inline-block; padding: 3px 10px; margin-right: 2px; border-radius: 999px; font-weight: 600; color: var(--lum-ink); background: oklch(0.9 0.06 var(--kh) / .7); }
+html.dark .lab-meta .kind { background: oklch(0.4 0.08 var(--kh) / .7) !important; }
+html.luminous:not(.plain-mode) .lab-card h3 { margin: 0 20px 4px; font-size: 1.4rem; font-weight: 400; letter-spacing: -0.015em; line-height: 1.2; }
+html.luminous:not(.plain-mode) .lab-card h3 a { text-decoration: none; }
+html.luminous:not(.plain-mode) .lab-card h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+html.luminous:not(.plain-mode) .lab-card .lab-by { margin: 0 20px 10px; font-size: 13px; font-weight: 500; }
+html.luminous:not(.plain-mode) .lab-card > p.muted:not(.lab-by, .lab-fit) { font-size: 15px; line-height: 1.55; color: var(--lum-ink-2); }
+html.luminous:not(.plain-mode) .lab-card .lab-fit { align-self: flex-start; margin: 14px 20px 0; padding: 5px 11px; border-radius: 999px; font: 600 12.5px/1.3 inherit; font-family: inherit; color: var(--lum-ink); background: var(--lum-glass-strong); border: 1px solid var(--lum-edge); }
+html.luminous:not(.plain-mode) .lab-card > div:last-child { margin: auto 20px 0 !important; padding: 14px 0 20px; }
+html.luminous:not(.plain-mode) .lab-card > div:last-child a { position: relative; z-index: 2; font-size: 15px !important; opacity: 1 !important; font-weight: 600 !important; text-decoration: none; }
+html.luminous:not(.plain-mode) .lab-card:hover, html.luminous:not(.plain-mode) .lab-card:focus-within { transform: translateY(-6px); }
+html.luminous:not(.plain-mode) .lab-card:focus-within { outline: 2px solid var(--lum-ink); outline-offset: 3px; }
+html.luminous:not(.plain-mode) .lab-card h3 a:focus-visible { outline: none; }
+/* Focus: the card you point at lifts; the rest of the month dims. */
+
+/* Too big to run here: an outline card, no fill. */
+html.luminous:not(.plain-mode) .lab-watch { background: transparent; border-style: dashed; box-shadow: none; }
+html.luminous:not(.plain-mode) .lab-watch .lab-tile { filter: saturate(.55); }
+/* Month headings: thin, large, sentence case. */
+html.luminous:not(.plain-mode) .lab-month-h { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 250; letter-spacing: -0.02em; text-transform: none; color: var(--lum-ink); border-bottom: 0; padding-bottom: 0; margin-bottom: 18px; }
+/* Filters: glass chips in one capsule. */
+html.luminous:not(.plain-mode) .lab-filter { gap: 4px; padding: 5px; border-radius: 26px; background: var(--lum-glass); border: 1px solid var(--lum-edge); -webkit-backdrop-filter: var(--lum-blur); backdrop-filter: var(--lum-blur); width: fit-content; max-width: 100%; }
+html.luminous:not(.plain-mode) .lab-filter button { padding: 8px 14px; border-radius: 999px; border: 0; font-size: 14px; font-weight: 500; color: var(--lum-ink-2); white-space: nowrap; }
+html.luminous:not(.plain-mode) .lab-filter button[aria-pressed="true"] { background: var(--lum-glass-strong); color: var(--lum-ink); box-shadow: inset 0 0 0 1px var(--lum-edge); }
+@media (prefers-reduced-motion: reduce) { .lab-card, .lab-card .preview-media video { transition: none !important; transform: none !important; scale: none !important; } }
+/* One grid for every card, newest first; the month moves onto the card. */
+html.luminous:not(.plain-mode) .lab-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; margin-top: 28px; align-items: stretch; }
+html.luminous:not(.plain-mode) .lab-wall :is(#models, .lab-month, .lab-month > .grid) { display: contents; }
+html.luminous:not(.plain-mode) .lab-wall .lab-month[hidden], html.luminous:not(.plain-mode) .lab-wall .lab-card[hidden] { display: none !important; }
+html.luminous:not(.plain-mode) .lab-wall .lab-month-h { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.lab-tile { gap: 6px; }
+.lab-tile small { margin-top: 0; }
+html.luminous:not(.plain-mode) .lab-card .lab-when { margin: -6px 20px 10px; font-size: 13px; font-weight: 600; color: var(--lum-ink-2); }
+.lab-wall:has(.lab-card:hover) .lab-card:not(:hover) { opacity: .55; filter: saturate(.7); scale: .985; }
