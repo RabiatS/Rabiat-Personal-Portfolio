@@ -19,7 +19,7 @@ html.luminous:not(.plain-mode) .header .brand { padding: 10px 18px; border-radiu
 html.luminous:not(.plain-mode) .header .nav-icon,
 html.luminous:not(.plain-mode) .header .nav-pill:has(.nav-icon[data-icon="home"]),
 html.luminous:not(.plain-mode) .header-controls .social-link,
-html.luminous:not(.plain-mode) .header-controls #funToggle,
+html.luminous:not(.plain-mode) .header-controls .settings-wrap,
 html.luminous:not(.plain-mode) .nav-glider { display: none !important; }
 html.luminous:not(.plain-mode) .header .nav-pill { padding: 8px 14px !important; border-radius: 999px; font-size: 1rem; font-family: inherit; gap: 0; background: transparent; transition: background-color .15s, color .15s; }
 html.luminous:not(.plain-mode) .header .nav-pill .nav-text { display: inline !important; }
@@ -44,11 +44,11 @@ html.luminous:not(.plain-mode) .footer .footer-tagline { font-weight: 250; font-
 /* Buttons: press response everywhere. */
 html.luminous:not(.plain-mode) .btn:active { transform: scale(.97); }
 
-/* Same two icons as the homepage: half circle for Settings, moon for dark mode. */
-html.luminous:not(.plain-mode) .header-controls :is(#themeToggle, .settings-btn) > * { display: none !important; }
-html.luminous:not(.plain-mode) .header-controls :is(#themeToggle, .settings-btn)::before { content: ''; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--sn-ico) center / contain no-repeat; mask: var(--sn-ico) center / contain no-repeat; }
+/* Same two buttons as the homepage: half circle for the next colour, moon for dark mode. */
+html.luminous:not(.plain-mode) .header-controls :is(#themeToggle, #funToggle) > * { display: none !important; }
+html.luminous:not(.plain-mode) .header-controls :is(#themeToggle, #funToggle)::before { content: ''; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--sn-ico) center / contain no-repeat; mask: var(--sn-ico) center / contain no-repeat; }
 html.luminous:not(.plain-mode) .header-controls #themeToggle { --sn-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); order: 2; }
-html.luminous:not(.plain-mode) .header-controls .settings-btn { --sn-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3Cpath d='M12 3.5a8.5 8.5 0 0 1 0 17z'/%3E%3C/svg%3E"); order: 1; }
+html.luminous:not(.plain-mode) .header-controls #funToggle { --sn-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3Cpath d='M12 3.5a8.5 8.5 0 0 1 0 17z'/%3E%3C/svg%3E"); order: 1; }
 html.luminous:not(.plain-mode) .header-controls .nav-toggle { order: 3; }
 
 /* No bar behind the floating pieces on phones either. */

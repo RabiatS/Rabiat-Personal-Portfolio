@@ -80,7 +80,7 @@
       root.classList.add('travel');
       const rail = document.querySelector('.rail');
       const dist = () => rail.scrollWidth - innerWidth;
-      const RATE = 0.58; // scroll distance per pixel of sideways travel
+      const RATE = 0.34; // scroll distance per pixel of sideways travel
       const travel = gsap.to(rail, {
         x: () => -dist(), ease: 'none',
         scrollTrigger: { trigger: '.inside', start: 'top top', end: () => '+=' + dist() * RATE, scrub: 0.7, pin: '.inside-pin', invalidateOnRefresh: true, anticipatePin: 1 },
