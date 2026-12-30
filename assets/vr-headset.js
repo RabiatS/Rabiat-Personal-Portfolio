@@ -166,13 +166,15 @@ function init() {
   });
 
   // Click: put it on (zoom into the visor), then go to the 3D portfolio
-  let zoom = 0;
-  host.addEventListener('click', (e) => {
-    e.preventDefault(); e.stopImmediatePropagation();
+  let zoom = 0; let zoomZ0 = 0;
+  function putOn() {
     window.rkEgg?.('headset');
     if (zoom || reduce) { location.href = 'vr.html'; return; }
-    zoom = 0.0001;
-  }, true);
+    zoomZ0 = camera.position.z; zoom = 0.0001;
+  }
+  // The landing page's full-screen canvas ignores the pointer, so it calls this from a button over the headset.
+  window.vrPutOn = putOn;
+  host.addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); putOn(); }, true);
 
   // ---------- Stage mode ----------
   // A full-viewport canvas marked data-stage (the new landing page) is driven by
@@ -226,7 +228,9 @@ function init() {
     if (zoom > 0) {
       zoom = Math.min(1, zoom + dt * 1.6);
       const e = zoom * zoom * (3 - 2 * zoom);
-      camera.position.z = CAM_Z - e * 5.4; head.rotation.set(0, 0, 0);
+      if (stage) { camera.position.z = zoomZ0 + (0.55 - zoomZ0) * e; head.position.y *= 1 - e; }
+      else camera.position.z = CAM_Z - e * 5.4;
+      head.rotation.set(0, 0, 0);
       if (zoom >= 1) { zoom = 0; renderer.setAnimationLoop(null); location.href = 'vr.html'; }
     }
     drawEyes();

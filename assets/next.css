@@ -648,3 +648,8 @@ h2 { font-weight: 300; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; l
   .track .proj, .pgrid .proj { scale: none !important; }
   .btn:active { scale: none; }
 }
+
+/* Invisible button over the headset: click or press Enter to put it on. */
+.headset-hit { position: absolute; z-index: 3; padding: 0; border: 0; border-radius: 40%; background: transparent; cursor: pointer; }
+.headset-hit:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.headset-hit.is-off { pointer-events: none; visibility: hidden; }
