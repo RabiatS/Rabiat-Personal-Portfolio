@@ -6,24 +6,15 @@
   const ORDER = [["heal-app.html", "Your health, on a body", "Heal"], ["watch-swipe-surface.html", "Hands in Your Pockets", "Essay"], ["lantern.html", "If AI Goes Dark", "Essay"], ["ember.html", "Ember: a week, then gone", "Case study"], ["visionpro-wrist-haptics.html", "Feeling the Interface", "Case study"], ["ai-deployment-gap.html", "Nobody Knows What The Last One Did", "Essay"], ["case-study-amazon-music.html", "From Curiosity to Belonging", "Amazon Music"], ["case-study-pain-xr.html", "Multimodal XR Cues for Pain Perception", "CMU"], ["case-study-spotify.html", "Spotify vs AI Research Study", "HCI Research"], ["ethics-of-meta.html", "The Ethics of Meta: Everyday AI Auditing", "CMU MHCI"], ["case-study-ps.html", "Gameplay Video Score Extraction Pipeline", "PlayStation (SIE)"], ["ai-music-identifier.html", "What the Detector Actually Learned", "Field note"], ["case-study.html", "Magic Mitts", "Case study"], ["case-study-assuage.html", "Assuage: ML Distress Prediction", "Apple NACME AIML Intensive"], ["heal.html", "Seeing Yourself", "Essay"], ["the-point-was-to-learn.html", "The Point Was to Learn", "Essay"], ["sillage.html", "Sillage", "Essay"], ["antarctica.html", "Why not build data centers in Antarctica?", "Thought"]];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Contents rail from the section headings
+  // Give section headings ids so they can be linked to
   const heads = [...main.querySelectorAll('.essay h2, .cs-section h2')].filter((h) => !h.closest('.cs-next, .essay-foot'));
-  if (heads.length >= 3) {
-    const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'section';
-    const used = new Set();
-    heads.forEach((h) => { if (!h.id) { let id = slug(h.textContent); while (used.has(id) || document.getElementById(id)) id += '-2'; h.id = id; } used.add(h.id); });
-    const nav = document.createElement('nav'); nav.className = 'cs-toc'; nav.setAttribute('aria-label', 'On this page');
-    nav.innerHTML = '<div class="cs-toc-in"><p class="cs-toc-t">On this page</p><ol>' + heads.map((h) => `<li><a href="#${h.id}"></a></li>`).join('') + '</ol></div>';
-    nav.querySelectorAll('a').forEach((a, i) => { a.textContent = heads[i].textContent.trim(); });
-    hero.after(nav);
-    const links = [...nav.querySelectorAll('a')];
-    const mark = () => {
-      let cur = 0; const y = innerHeight * 0.3;
-      heads.forEach((h, i) => { if (h.getBoundingClientRect().top < y) cur = i; });
-      links.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
-    };
-    addEventListener('scroll', mark, { passive: true }); mark();
-  }
+  const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'section';
+  heads.forEach((h) => { if (!h.id) { let id = slug(h.textContent); while (document.getElementById(id)) id += '-2'; h.id = id; } });
+
+  // Preview only: ?hero=a|b|c picks a first-screen layout
+  const pick = new URLSearchParams(location.search).get('hero');
+  document.documentElement.dataset.csHero = /^[abc]$/.test(pick || '') ? pick : 'a';
+  document.querySelectorAll('main a[href*="case-studies/"], main a[href$=".html"]').forEach((a) => { if (pick && !/^https?:/.test(a.getAttribute('href'))) a.href += (a.href.includes('?') ? '&' : '?') + 'hero=' + pick; });
 
   // Reading progress
   const bar = document.createElement('div'); bar.className = 'cs-progress'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<span></span>';
