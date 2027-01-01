@@ -42,7 +42,7 @@ html.luminous:not(.plain-mode) .header-controls .glass-ctl { order: 1; }
 /* Narrow phones: four round buttons and the name must fit in one row. */
 @media (max-width: 400px) {
   .bar .ctrl, .header .header-controls { gap: 6px !important; flex-wrap: nowrap !important; }
-  html.luminous:not(.plain-mode) .header { flex-wrap: nowrap !important; gap: 8px !important; padding-inline: 10px !important; }
+  html.luminous:not(.plain-mode) .header { flex-wrap: nowrap !important; gap: 8px !important; padding-inline: 16px !important; }
   .header .brand { flex: 0 1 auto !important; min-width: 0; white-space: nowrap; }
   .bar .round, .glass-btn, .header-controls :is(.toggle, .nav-toggle) { width: 38px !important; height: 38px !important; }
   .bar .brand, .header .brand { padding: 9px 14px !important; font-size: .95rem !important; }

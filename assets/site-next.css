@@ -68,3 +68,28 @@ html.luminous:not(.plain-mode) .header-controls .nav-toggle { width: 44px; heigh
 .st-subject > span { display: grid; gap: 2px; }
 .st-subject strong { font-size: 1.25rem; font-weight: 400; letter-spacing: -0.01em; }
 .st-subject .st-soon { font-size: 13px; font-weight: 600; color: var(--lum-ink-2); }
+
+/* ---------- One grid for every page, matching index.html and projects.html ----------
+   Header 16px from the edges; content min(1200px, 100vw - 48px); page titles start at
+   the same height and size as "Projects", with the lead 12px under them. */
+html.luminous:not(.plain-mode) .header { padding: 16px; }
+html.luminous:not(.plain-mode) .container { max-width: none; width: min(1200px, calc(100% - 48px)); padding-inline: 0; margin-inline: auto; }
+html.luminous:not(.plain-mode) .container .container { width: 100%; }
+html.luminous:not(.plain-mode) body:not(:has(.cs-hero, #askTitle)) main { padding-top: 140px !important; }
+html.luminous:not(.plain-mode) body:not(:has(.cs-hero, #askTitle)) main > :first-child,
+html.luminous:not(.plain-mode) body:not(:has(.cs-hero, #askTitle)) main > :first-child > .section-head:first-child { padding-top: 0 !important; margin-top: 0 !important; }
+html.luminous:not(.plain-mode) body:not(:has(.cs-hero, #askTitle)) main h1 { font-size: clamp(48px, 8vw, 120px); font-weight: 250; line-height: 1.02; letter-spacing: -0.045em; margin: 0; }
+html.luminous:not(.plain-mode) body:not(:has(.cs-hero, #askTitle)) main h1 ~ .lead { margin-top: 12px !important; max-width: 60ch; font-size: clamp(17px, 1.5vw, 19px); }
+html.luminous:not(.plain-mode) body:not(:has(.cs-hero, #askTitle)) main > :first-child .section-head,
+html.luminous:not(.plain-mode) body:not(:has(.cs-hero, #askTitle)) main > .cool-hero .section-head { margin-bottom: 32px !important; padding-bottom: 0 !important; }
+html.luminous:not(.plain-mode) .page-sub { margin-top: 8px; font-size: clamp(26px, 3.2vw, 44px); font-weight: 250; line-height: 1.12; letter-spacing: -0.03em; color: var(--lum-ink-2); max-width: 22ch; }
+html.luminous:not(.plain-mode) body:has(.cs-hero) main { padding-top: 112px !important; }
+@media (max-width: 760px) {
+  html.luminous:not(.plain-mode) body:not(:has(.cs-hero, #askTitle)) main { padding-top: 112px !important; }
+  html.luminous:not(.plain-mode) body:has(.cs-hero) main { padding-top: 96px !important; }
+}
+/* Header pieces sit exactly where they do on the homepage. */
+html.luminous:not(.plain-mode) .header { padding: 16px !important; align-items: center; min-height: 87px; }
+@media (max-width: 760px) { html.luminous:not(.plain-mode) .header { min-height: 0; } }
+html.luminous:not(.plain-mode) .header .brand { margin: 0 !important; font-weight: 600; line-height: 1.6; height: auto !important; display: block !important; align-self: center; }
+@media (min-width: 401px) { html.luminous:not(.plain-mode) .header .brand { padding: 10px 18px !important; font-size: 17px !important; } }
