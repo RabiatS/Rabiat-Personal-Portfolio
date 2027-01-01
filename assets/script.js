@@ -732,6 +732,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const px = (orb.nx + Math.sin(t * orb.speed + orb.phase) * 0.07 + (cur.x - 0.5) * 0.04) * w + offsetX * 0.3;
       const py = (orb.ny + Math.cos(t * orb.speed * 0.85 + orb.phase) * 0.06 + (cur.y - 0.5) * 0.04) * h + offsetY * 0.3;
       const radius = orb.r * size * (0.92 + Math.sin(t * 0.4 + orb.phase) * 0.06);
+      if (!Number.isFinite(px + py + radius) || radius <= 0) continue;
       const g = ctx.createRadialGradient(px, py, 0, px, py, radius);
       g.addColorStop(0, `rgba(${color.r},${color.g},${color.b},0.14)`);
       g.addColorStop(0.45, `rgba(${color.r},${color.g},${color.b},0.06)`);
@@ -981,6 +982,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function setTargetFrom(e){
     const r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return; // a hidden canvas would turn the target into NaN for good
     const x = (e.clientX - r.left) / r.width;
     const y = (e.clientY - r.top)  / r.height;
     target.x = Math.max(0, Math.min(1, x));

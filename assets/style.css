@@ -1570,10 +1570,11 @@ html {
   background-color: var(--bg);
 }
 
-html, body {
-  overflow-x: hidden;
-  overflow-y: auto;
-}
+/* Clip sideways overflow without turning the body into its own scroll box.
+   (overflow-y: auto here made the body scroll a few pixels on its own, which
+   swallowed touch swipes on phones until you lifted your finger.) */
+html { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
