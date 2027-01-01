@@ -140,7 +140,7 @@
         "Does she know Swift?",
         "Does she use PyTorch?"
       ],
-      "a": "From the skills section: Python, PyTorch, scikit-learn, OpenCV and TensorFlow for ML and computer vision; Ray, Databricks, PySpark, MLflow and FFmpeg for data pipelines; Unity (C#), the Meta XR SDK, VR prototyping and AR; Swift for iOS, Core ML, HealthKit, AWS and GCP; React, TypeScript, FastAPI and JavaScript on the web; microcontrollers, ESP32 and sensor and signal processing in hardware; and research methods from user-centered research and UX evaluation to experimental design and qualitative analysis.",
+      "a": "From the skills section: Python, PyTorch, scikit-learn, OpenCV and TensorFlow for ML and computer vision; Ray, Databricks, PySpark, MLflow and FFmpeg for data pipelines; Unity (C#), the Meta XR SDK, VR prototyping, AR and spatial computing; Swift and SwiftUI for iOS, watchOS and visionOS, on-device AI, Core ML, HealthKit, WidgetKit, AWS and GCP; React, TypeScript, FastAPI and JavaScript on the web; microcontrollers, ESP32 and sensor and signal processing in hardware; product and interaction design, accessibility and privacy by design; and research methods from user-centered research and UX evaluation to experimental design and qualitative analysis.",
       "link": "index.html#skills",
       "source": "index.html #skills",
       "status": "published"

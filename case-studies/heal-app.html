@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://www.rabiatsadiq.com/case-studies/heal-app.html" />
   <meta name="author" content="Rabiat Sadiq" />
   <meta name="copyright" content="© 2026 Rabiat Sadiq" />
-  <meta name="description" content="Heal is an iPhone app that shows your health on a body. The film, what it does, what I did and what it is built with." />
+  <meta name="description" content="Heal is an app that helps you see how you are really doing: what you trained, what needs rest, what you ate, and your runs, meds, sleep and labs, on one body." />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 
   <!-- Prevent theme flash & minimalist Rabiat -->
@@ -50,6 +50,7 @@
     .cs-page .cs-hero .cs-cta-row .btn, .cs-page .cs-hero .cs-cta-row .btn.secondary { color: #17131f !important; }
     .cs-section[id] { scroll-margin-top: 90px; }
     .cs-section .badges { justify-content: flex-start; }
+    .cs-section > ul:not(.hp-pages) { padding-left: 20px; margin: 16px 0 0; } .cs-section > ul:not(.hp-pages) li { margin-bottom: 12px; line-height: 1.6; } .cs-section p + p { margin-top: 14px; }
     .hp-film { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 40px; align-items: center; }
     .hp-film video { width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; border-radius: 22px; background: #211b33; }
     .hp-pages { display: flex; gap: 18px; overflow-x: auto; padding: 4px 4px 14px; margin: 20px 0 0; list-style: none; }
@@ -57,16 +58,23 @@
     .hp-pages img { width: 100%; height: auto; display: block; border-radius: 22px; border: 1px solid var(--border); margin-bottom: 10px; }
     .hp-wide { width: 100%; height: auto; display: block; border-radius: 16px; margin-top: 20px; }
     .hp-small { font-size: 15px; line-height: 1.6; color: var(--text-muted); margin-top: 12px; }
+    .hp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+    .hp-two figure { margin: 0; } .hp-two img { width: 100%; height: auto; display: block; border-radius: 16px; }
+    .hp-two figcaption { font-size: 15px; line-height: 1.55; color: var(--text-muted); margin-top: 10px; }
+    .hp-say { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 16px; }
+    .hp-quote { font-size: 24px; line-height: 1.4; }
+    .hp-cards { border-radius: 22px; overflow: hidden; background: #38324a; padding: 4px 14px; }
+    .hp-cards img { width: 100%; height: auto; display: block; border-bottom: 1px solid rgba(255,255,255,.14); } .hp-cards img:last-child { border-bottom: 0; }
     .hp-stack { margin: 20px 0 0; }
     .hp-stack div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--border); }
     .hp-stack dt { font-weight: 600; color: var(--text); }
     .hp-stack dd { margin: 0; line-height: 1.6; }
-    @media (max-width: 760px) { .hp-film { grid-template-columns: minmax(0, 1fr); gap: 24px; } .hp-film video { max-width: 320px; margin: 0 auto; } .hp-stack div { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) { .hp-say { grid-template-columns: minmax(0, 1fr); gap: 22px; } .hp-quote { font-size: 21px; } .hp-two { grid-template-columns: minmax(0, 1fr); } .hp-film { grid-template-columns: minmax(0, 1fr); gap: 24px; } .hp-film video { max-width: 320px; margin: 0 auto; } .hp-stack div { grid-template-columns: minmax(0, 1fr); } }
   </style>
   <!-- Privacy friendly visit counts (no cookies): https://rabiatsadiq.goatcounter.com -->
   <script data-goatcounter="https://rabiatsadiq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <meta property="og:title" content="Heal: your health, on a body" />
-  <meta property="og:description" content="Heal is an iPhone app that shows your health on a body. The film, what it does, what I did and what it is built with." />
+  <meta property="og:description" content="Heal is an app that helps you see how you are really doing: what you trained, what needs rest, what you ate, and your runs, meds, sleep and labs, on one body." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.rabiatsadiq.com/case-studies/heal-app.html" />
   <meta property="og:image" content="https://www.rabiatsadiq.com/assets/img/projects/heal/og.jpg" />
@@ -115,11 +123,11 @@
     <section class="cs-hero">
       <p class="eyebrow">Heal • Personal project • 2026 to now</p>
       <h1>Your health, on a body</h1>
-      <p class="lead">Heal is an iPhone app that shows your day on a body. Train your back and it lights up, eat and you see where the food goes.</p>
+      <p class="lead">Heal helps you see how you are really doing. What you trained and what still needs rest, what you ate, your runs, your meds, your sleep and your labs all come together on one body. It is on iPhone for now, and it works closely with Apple Watch and Apple Health.</p>
       <div class="cs-metrics">
-        <div class="metric"><h3>No server</h3><p>And no account to make</p></div>
-        <div class="metric"><h3>3 devices</h3><p>iPhone, Apple Watch and an early Vision Pro version</p></div>
-        <div class="metric"><h3>2,600+</h3><p>Automated tests</p></div>
+        <div class="metric"><h3>Just say it</h3><p>Talk once, and it knows where everything goes.</p></div>
+        <div class="metric"><h3>Already connected</h3><p>Runs, sleep and workouts come in from Apple Health.</p></div>
+        <div class="metric"><h3>Just you</h3><p>No feed and no friends list. It stays on your device.</p></div>
       </div>
       <div class="cs-cta-row">
         <a class="btn" href="https://testflight.apple.com/join/7q85cfUg" target="_blank" rel="noopener">Try the beta ↗</a>
@@ -131,23 +139,49 @@
     <section class="cs-section" id="film">
       <h2>The film</h2>
       <div class="hp-film">
-        <video controls playsinline preload="none" poster="../assets/img/projects/heal/film.webp" width="720" height="1280" aria-label="Heal, a film of 55 seconds"><source src="https://heal.rabiatsadiq.com/film.mp4" type="video/mp4"><a href="https://heal.rabiatsadiq.com/film.mp4">Open the film</a></video>
+        <video controls playsinline preload="none" poster="../assets/img/projects/heal/film.webp" width="720" height="1280" aria-label="Heal, the film"><source src="https://heal.rabiatsadiq.com/film.mp4" type="video/mp4"><a href="https://heal.rabiatsadiq.com/film.mp4">Open the film</a></video>
         <div>
-          <p>Workouts, runs, meals, meds, sleep and lab results usually live in separate apps. Heal keeps them on your iPhone and shows them on one figure, so you can look once and see how you are doing.</p>
-          <p class="hp-small">55 seconds. The people and numbers in the film and the pictures are made up.</p>
+          <p>How you sleep, what you eat and what you take all touch how you train. Most of the time they sit in separate apps, and you are the one who has to put it together.</p>
+          <p>Heal puts them next to each other, so you can look once and know where you are and what to do next.</p>
+          <p>It is personal. It compares you only with your own usual weeks, and there is no streak to lose.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="say-it">
+      <h2>Say it once, and it is logged</h2>
+      <div class="hp-say">
+        <div>
+          <p class="hp-quote">“Took my iron, ate two eggs with 140 calories and 12 grams of protein, and did bench press 3 sets of 10 at 45.”</p>
+          <p>Logging is the part that makes people stop, so I made it the easiest part. You can open any page and fill things in. Or you tap the mic, say it the way you would tell a friend, and Heal knows where each thing goes: the iron to Meds, the eggs to Food, the bench press to Train.</p>
+          <p>It does this on your device, and you check the list before it saves.</p>
+        </div>
+        <div class="hp-cards"><img src="../assets/img/projects/heal/say-1.jpg" alt="Iron, your 8:00 AM dose" width="900" height="145" loading="lazy"><img src="../assets/img/projects/heal/say-2.jpg" alt="Two eggs, with calories and protein" width="900" height="338" loading="lazy"><img src="../assets/img/projects/heal/say-3.jpg" alt="Bench press, 3 sets of 10 at 45" width="900" height="407" loading="lazy"></div>
       </div>
     </section>
 
     <section class="cs-section" id="what-it-does">
       <h2>What it does</h2>
       <ul>
-        <li><strong>Shows your training on the body.</strong> The muscles you worked light up, then fade as they rest.</li>
-        <li><strong>Logs by voice.</strong> Say a dose, a meal and a set in one sentence. You check the list before anything is saved.</li>
-        <li><strong>Brings in what you already have.</strong> Runs, sleep and workouts come from Apple Health, whichever watch or app recorded them.</li>
-        <li><strong>Stays private.</strong> What you log stays on your phone unless you share it or save it to Apple Health.</li>
+        <li><strong>Remembers what you worked.</strong> Every set counts toward the muscles it targets, so you can see what you have been training and what you have left out.</li>
+        <li><strong>Tells you when to train it again.</strong> Heal estimates how long each muscle needs to rest from the sets you did.</li>
+        <li><strong>Shows what you are really eating.</strong> Calories, protein, vitamins and minerals, next to the goals you set for yourself.</li>
+        <li><strong>Brings the important things to you.</strong> If Apple Health has a heart alert for you, Heal puts it in front of you, so you do not have to go looking for it. It reminds you when your meds are due, too.</li>
+        <li><strong>Helps you decide what is next.</strong> Today looks at your training and your sleep and suggests a push, a run, a walk or a rest day, and tells you why.</li>
+        <li><strong>Works with what you already use.</strong> A watch, a ring or only a phone: Heal brings in what they shared with Apple Health, so there is less to type.</li>
       </ul>
-      <ul class="hp-pages" tabindex="0" role="list" aria-label="Six pages of Heal, scroll sideways"><li><img src="../assets/img/projects/heal/page-today.jpg" alt="The Today page of Heal" width="620" height="1347" loading="lazy"><strong>Today</strong>, your day, on a body</li><li><img src="../assets/img/projects/heal/page-train.jpg" alt="The Train page of Heal" width="620" height="1347" loading="lazy"><strong>Train</strong>, the muscles you worked, lit</li><li><img src="../assets/img/projects/heal/page-run.jpg" alt="The Run page of Heal" width="620" height="1347" loading="lazy"><strong>Run</strong>, routes, pace and effort</li><li><img src="../assets/img/projects/heal/page-food.jpg" alt="The Food page of Heal" width="620" height="1347" loading="lazy"><strong>Food</strong>, meals and daily goals</li><li><img src="../assets/img/projects/heal/page-meds.jpg" alt="The Meds page of Heal" width="620" height="1347" loading="lazy"><strong>Meds</strong>, a pill box you already know</li><li><img src="../assets/img/projects/heal/page-labs.jpg" alt="The Labs page of Heal" width="620" height="1347" loading="lazy"><strong>Labs</strong>, next to your own lab’s range</li></ul>
+      <ul class="hp-pages" tabindex="0" role="list" aria-label="Six pages of Heal, scroll sideways"><li><img src="../assets/img/projects/heal/page-today.jpg" alt="The Today page of Heal" width="620" height="1347" loading="lazy"><strong>Today</strong>, how you are doing right now</li><li><img src="../assets/img/projects/heal/page-train.jpg" alt="The Train page of Heal" width="620" height="1347" loading="lazy"><strong>Train</strong>, what you worked, and what is next</li><li><img src="../assets/img/projects/heal/page-run.jpg" alt="The Run page of Heal" width="620" height="1347" loading="lazy"><strong>Run</strong>, routes, pace and effort</li><li><img src="../assets/img/projects/heal/page-food.jpg" alt="The Food page of Heal" width="620" height="1347" loading="lazy"><strong>Food</strong>, calories, protein and your goals</li><li><img src="../assets/img/projects/heal/page-meds.jpg" alt="The Meds page of Heal" width="620" height="1347" loading="lazy"><strong>Meds</strong>, what to take, and what is left</li><li><img src="../assets/img/projects/heal/page-labs.jpg" alt="The Labs page of Heal" width="620" height="1347" loading="lazy"><strong>Labs</strong>, next to your own lab’s range</li></ul>
+    </section>
+
+    <section class="cs-section" id="design">
+      <h2>How I designed it</h2>
+      <ul>
+        <li><strong>It moves with you.</strong> The pages follow what you are really doing. Today changes with your day, and the Run page changes with your running, so the app feels alive because you are.</li>
+        <li><strong>It starts from what you know.</strong> Your pills are in a pill box, because you already know how to read one. If it works in real life, you should not have to learn it again on a screen.</li>
+        <li><strong>It takes your eye to the right place.</strong> During a workout the body moves to the muscle you are about to use, so you know what you are targeting before you start.</li>
+        <li><strong>It asks only for what it needs.</strong> A plank asks for time, push-ups ask for reps, a bench press asks for weight and reps.</li>
+      </ul>
+      <div class="hp-two"><figure><img src="../assets/img/projects/heal/small-legs.jpg" alt="Legs in mid stride beside legs standing still" width="900" height="700" loading="lazy"><figcaption>The Run page keeps up with you: run like you usually do, and its legs are running too.</figcaption></figure><figure><img src="../assets/img/projects/heal/small-pills.jpg" alt="A pill box with the day's pills in it" width="900" height="700" loading="lazy"><figcaption>One space for each day, so you can see what is taken and what is left.</figcaption></figure></div>
     </section>
 
     <section class="cs-section" id="role">
@@ -158,14 +192,27 @@
 
     <section class="cs-section" id="built-with">
       <h2>What it is built with</h2>
-      <dl class="hp-stack"><div><dt>iPhone app</dt><dd>Swift, SwiftUI and SwiftData, for iOS 17 and later. No outside packages.</dd></div><div><dt>Health data</dt><dd>HealthKit and health records, with Apple Health as the one connection.</dd></div><div><dt>On-device AI</dt><dd>Apple’s Speech framework and Apple’s on-device model (Foundation Models), behind plain rules that read the sentence first.</dd></div><div><dt>Camera</dt><dd>Vision and VisionKit for food labels and lab reports, ARKit for waist scans, and RealityKit Object Capture for shoes.</dd></div><div><dt>Around the app</dt><dd>WidgetKit, Live Activities, and App Intents for Siri and Shortcuts.</dd></div><div><dt>Apple Watch</dt><dd>A watchOS app that records runs.</dd></div><div><dt>Apple Vision Pro</dt><dd>visionOS and RealityKit, with the figure in full 3D. An early version.</dd></div><div><dt>Testing</dt><dd>Swift Testing, with more than 2,600 automated tests.</dd></div></dl>
+      <p>Connecting all of these is one of my favourite parts. Almost every one was something new to learn, and each is here because Heal needed it.</p>
+      <dl class="hp-stack"><div><dt>The app</dt><dd>Swift, SwiftUI and SwiftData, for iOS 17 and later. No outside packages.</dd></div><div><dt>Health data</dt><dd>HealthKit and health records, with Apple Health as the one connection.</dd></div><div><dt>On-device AI</dt><dd>Apple’s Speech framework and Apple’s on-device model (Foundation Models), behind plain rules that read the sentence first.</dd></div><div><dt>Camera</dt><dd>Vision and VisionKit for food labels and lab reports, ARKit for waist scans, and RealityKit Object Capture for shoes.</dd></div><div><dt>Around the app</dt><dd>WidgetKit, Live Activities, and App Intents for Siri and Shortcuts.</dd></div><div><dt>Apple Watch</dt><dd>A watchOS app that records runs.</dd></div><div><dt>Apple Vision Pro</dt><dd>visionOS and RealityKit, with the figure in full 3D. An early version.</dd></div><div><dt>Testing</dt><dd>Swift Testing, with more than 2,600 automated tests.</dd></div></dl>
     </section>
 
     <section class="cs-section" id="status">
-      <h2>Where it is now</h2>
-      <p>Heal is in public beta on TestFlight, and the first version is with Apple for App Store review. The Vision Pro version is early.</p>
-      <img class="hp-wide" src="../assets/img/projects/heal/vision-body.jpg" alt="A body standing in a drawn living room with labels for sleep, heart, shoulders, food, vitamin D, meds and running" width="1920" height="1080" loading="lazy">
-      <p class="hp-small">An early version of Heal for Vision Pro. Heal draws the living room, and the numbers are made up.</p>
+      <h2>Where it is now, and next</h2>
+      <dl class="hp-stack"><div><dt>iPhone</dt><dd>In public beta on TestFlight. The first version is with Apple for App Store review.</dd></div><div><dt>Apple Watch</dt><dd>Records runs, and they show up in Heal on your iPhone.</dd></div><div><dt>iPad and iPhone Duo</dt><dd>Next. I am giving each its own layout, made for the bigger and the folding screen.</dd></div><div><dt>Apple Vision Pro</dt><dd>An early version, with more about it below.</dd></div></dl>
+    </section>
+
+    <section class="cs-section" id="vision-pro">
+      <h2>Designing health for Vision Pro</h2>
+      <img class="hp-wide" src="../assets/img/projects/heal/vision-body.jpg" alt="A life-size body standing in a living room, with labels for sleep, heart, shoulders, food, vitamin D, meds and running" width="1920" height="1080">
+      <p class="hp-small">An early version of Heal for Vision Pro.</p>
+      <p>On a phone you look at your health. In a headset you can stand next to it, at life size. That is exciting, and it is a lot to get right:</p>
+      <ul>
+        <li><strong>How immersive should it be?</strong> This is a lot to see about yourself, all around you. It can be a window, a body in your room or a whole space, and you decide how far in you go.</li>
+        <li><strong>Where do your hands go?</strong> We all know how fast your arms get tired in VR. So the body comes to you, and your hands can stay low.</li>
+        <li><strong>What is worth putting on a headset for?</strong> Not a run. I think it is the moment you want to step back and take in the whole picture.</li>
+        <li><strong>What should reach you in there?</strong> If it is time for your medicine, you should know without it taking over your space. Right now your phone does the reminding, so the headset can stay calm.</li>
+      </ul>
+      <p>This is getting its own article, and I will link it here.</p>
       <div class="cs-cta-row">
         <a class="btn" href="heal.html">Why I am building it: the article</a>
         <a class="btn secondary" href="../projects.html">Back to Projects</a>
