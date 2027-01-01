@@ -1498,11 +1498,34 @@ async function pinMatches(pin) {
 }
 
 // Extra easter egg codes for friends (shareable)
+// Friend codes are stored only as salted SHA-256 fingerprints, and each message is
+// encrypted with its own code, so neither the codes nor what they say are readable here.
 const EGG_CODES = {
-  'SHADOW' : { msg: ['> SHADOW PROTOCOL ENGAGED...','> WELCOME BACK, GHOST.','> YOUR COVER REMAINS INTACT.'], color: '#BF5AF2' },
-  'NEON99' : { msg: ['> NEON OVERRIDE ACTIVE.','> GRID AESTHETICS: MAXIMUM.','> YOU HAVE GOOD TASTE.'], color: '#FF61D8' },
-  'BREACH' : { msg: ['> ⚠ FIREWALL BYPASSED','> NICE TRY, HACKER.','> ...JUST KIDDING. YOU\'RE IN.'], color: '#FF3131' },
+  "3b7f93307bcacac6b4456c2afec02475a4a5e4ad32e308c1342126a5403113c9": "LCzmdeC+fRhkDhxX.lZTpu2phnklGMfNBdwuuPllivFvqHPiaM78uNhb9zzyxfjaeh7UqTx2KUNijPO9KmtgKMyl7vf9U0fxMbJZ3ZEV+eSXSTW94u5X8xSDOdJjrpP+EJToSIeE7nWkLga99xCCzOcLt9qa3dx1FSXbSoAVnv9GF4l6fR9xvU8ixRJLtZA==",
+  "b215fd10320177e3ae5897556377596c6ca3fae9da236eb0dfc488aa505d4fec": "1oIVf4yKCxze3y46.cP21MAJEOrwecDf5pqsHAy32YZLucdh2yvXimyKMbXu8BfcgSNIObKXJefELo3xxndHjxlbIDaTrNuWuKJ/6ZY56ycJyb98VnJh9axGa1NFIL6uqkgLMvSV+GqpGc6osQAB4D21szCCs6NvrKFfAjd5PJ6m2wZG/r8mjAQ==",
+  "ae209cbc18532ac6eb0640747bcac028e99cc7bcfb26cc9408bedb3b81d3560a": "pLXXmsCdq9sxz2Zb.w8iQv9CMWvoOVAoUZt9fLYbNiWbXYS53QdDHcl4ktoe4owANchTBOPPbX+llpB+XUI0almFEeBa97aT8H4yjkkhWxHsD4yMipVeUbItdxmzVyGWuFRMZHvkk0xucUUGEdxdOG+dvbit7xogOXR1RNm0HBF1QL+6DbYKx"
 };
+const EGG_LEN = 6;
+const eggBytes = (s) => new TextEncoder().encode(s);
+async function eggHash(s) {
+  const b = await crypto.subtle.digest('SHA-256', eggBytes('rk-egg-v1:' + s));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+async function eggOpen(code, sealed) {
+  const [iv, ct] = sealed.split('.').map((x) => Uint8Array.from(atob(x), (ch) => ch.charCodeAt(0)));
+  const raw = await crypto.subtle.digest('SHA-256', eggBytes('rk-egg-key:' + code));
+  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct)));
+}
+function checkEggBuffer() {
+  const tail = (window._eggBuffer || '').slice(-EGG_LEN);
+  if (tail.length < EGG_LEN || !window.crypto || !crypto.subtle) return;
+  eggHash(tail).then((h) => {
+    if (!EGG_CODES[h] || !(window._eggBuffer || '').endsWith(tail)) return;
+    window._eggBuffer = '';
+    eggOpen(tail, EGG_CODES[h]).then(triggerFriendEgg).catch(() => {});
+  });
+}
 
 let currentSession = null; // { key, name, isOwner }
 let pinBuffer = '';
@@ -1672,12 +1695,12 @@ function authKeyPress(key) {
   if (/^[A-Z0-9]$/i.test(key) && !/^\d$/.test(key)) {
     // Accumulate for egg codes
     if (!window._eggBuffer) window._eggBuffer = '';
-    window._eggBuffer += key.toUpperCase();
-    if (window._eggBuffer.length > 8) window._eggBuffer = window._eggBuffer.slice(-8);
-    const match = Object.keys(EGG_CODES).find(k => window._eggBuffer.endsWith(k));
-    if (match) { window._eggBuffer = ''; triggerFriendEgg(EGG_CODES[match]); }
+    window._eggBuffer = (window._eggBuffer + key.toUpperCase()).slice(-8);
+    checkEggBuffer();
     return;
   }
+  // Digits count toward friend codes too (one of them ends in digits), and still go to the PIN.
+  if (/^\d$/.test(key) && window._eggBuffer) { window._eggBuffer = (window._eggBuffer + key).slice(-8); checkEggBuffer(); }
 
   if (!/^\d$/.test(key)) return;
   if (pinBuffer.length >= 8) return; // allow up to 8 just in case
