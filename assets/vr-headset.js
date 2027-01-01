@@ -174,6 +174,18 @@ function init() {
   }
   // The landing page's full-screen canvas ignores the pointer, so it calls this from a button over the headset.
   window.vrPutOn = putOn;
+  // The headset's outline on screen (client px), so the earthquake egg can drop it as one solid piece
+  window.vrBox = () => {
+    const b = new THREE.Box3().setFromObject(head); if (b.isEmpty()) return null;
+    const r = canvas.getBoundingClientRect(); const v = new THREE.Vector3();
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let i = 0; i < 8; i++) {
+      v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(camera);
+      const x = r.left + (v.x + 1) / 2 * r.width, y = r.top + (1 - v.y) / 2 * r.height;
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    return { left: x0, top: y0, right: x1, bottom: y1, width: x1 - x0, height: y1 - y0 };
+  };
   host.addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); putOn(); }, true);
 
   // ---------- Stage mode ----------
