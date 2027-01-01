@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<script>/* Storage guard: if this browser blocks storage, use an in-memory stand-in so the site still works */(function(){function m(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}['localStorage','sessionStorage'].forEach(function(n){try{var s=window[n];s.setItem('__t','1');s.removeItem('__t')}catch(e){try{Object.defineProperty(window,n,{configurable:true,value:m()})}catch(_){}}})})();</script><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Heal, the project | Rabiat Sadiq</title>
+  <link rel="canonical" href="https://www.rabiatsadiq.com/case-studies/heal-app.html" />
+  <meta name="author" content="Rabiat Sadiq" />
+  <meta name="copyright" content="© 2026 Rabiat Sadiq" />
+  <meta name="description" content="Heal is an iPhone app that shows your health on a body. The film, what it does, what I did and what it is built with." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <!-- Prevent theme flash & minimalist Rabiat -->
+  <script>
+    (function(){
+      var plain = localStorage.getItem('plainMode') === 'true';
+      var rabiat = localStorage.getItem('plainModeVariant') === 'rabiat';
+      if (plain && rabiat) {
+        document.documentElement.classList.add('plain-mode', 'plain-mode--rabiat', 'dark');
+        document.documentElement.style.colorScheme = 'dark';
+        return;
+      }
+      if (plain) {
+        document.documentElement.classList.add('plain-mode');
+        document.documentElement.style.colorScheme = 'light';
+        return;
+      }
+      var saved = localStorage.getItem('theme');
+      var dark = !saved || saved === 'dark';
+      if (dark) { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=Rajdhani:wght@500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" />
+  <script>try{var d=document.documentElement;d.classList.add('luminous');var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Urbanist:wght@200..700&display=swap';l.setAttribute('data-lum-font','');document.head.appendChild(l);}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/luminous.css" />
+  <link rel="stylesheet" href="../assets/site-next.css" />
+  <link rel="stylesheet" href="../assets/glass.css" />
+  <script src="../assets/glass.js" defer></script>
+  <script src="../assets/luminous.js" defer></script>
+  <script src="../assets/eggs.js" defer></script>
+  <script src="../assets/script.js" defer></script>
+
+  <style>
+    /* Heal project page, on top of the site's case study layout */
+    .cs-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .cs-page .cs-hero .cs-cta-row .btn, .cs-page .cs-hero .cs-cta-row .btn.secondary { color: #17131f !important; }
+    .cs-section[id] { scroll-margin-top: 90px; }
+    .cs-section .badges { justify-content: flex-start; }
+    .hp-film { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 40px; align-items: center; }
+    .hp-film video { width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; border-radius: 22px; background: #211b33; }
+    .hp-pages { display: flex; gap: 18px; overflow-x: auto; padding: 4px 4px 14px; margin: 20px 0 0; list-style: none; }
+    .hp-pages li { flex: 0 0 auto; width: min(62vw, 230px); margin: 0; font-size: 15px; line-height: 1.5; }
+    .hp-pages img { width: 100%; height: auto; display: block; border-radius: 22px; border: 1px solid var(--border); margin-bottom: 10px; }
+    .hp-wide { width: 100%; height: auto; display: block; border-radius: 16px; margin-top: 20px; }
+    .hp-small { font-size: 15px; line-height: 1.6; color: var(--text-muted); margin-top: 12px; }
+    .hp-stack { margin: 20px 0 0; }
+    .hp-stack div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--border); }
+    .hp-stack dt { font-weight: 600; color: var(--text); }
+    .hp-stack dd { margin: 0; line-height: 1.6; }
+    @media (max-width: 760px) { .hp-film { grid-template-columns: minmax(0, 1fr); gap: 24px; } .hp-film video { max-width: 320px; margin: 0 auto; } .hp-stack div { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <!-- Privacy friendly visit counts (no cookies): https://rabiatsadiq.goatcounter.com -->
+  <script data-goatcounter="https://rabiatsadiq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <meta property="og:title" content="Heal: your health, on a body" />
+  <meta property="og:description" content="Heal is an iPhone app that shows your health on a body. The film, what it does, what I did and what it is built with." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.rabiatsadiq.com/case-studies/heal-app.html" />
+  <meta property="og:image" content="https://www.rabiatsadiq.com/assets/img/projects/heal/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.rabiatsadiq.com/assets/img/projects/heal/og.jpg" />
+</head>
+<body data-tilt-mode="desktop">
+  <header class="header">
+    <a class="brand" href="../index.html">Rabiat Sadiq</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="home" aria-hidden="true"></span>
+        <span class="nav-text">Home</span>
+      </a>
+      <a href="../projects.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="rocket" aria-hidden="true"></span>
+        <span class="nav-text">Projects</span>
+      </a>
+      <a href="../coursework.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="cap" aria-hidden="true"></span>
+        <span class="nav-text">Coursework</span>
+      </a>
+      <a href="../lab/" class="nav-pill">
+        <span class="nav-icon ico" data-icon="flask" aria-hidden="true"></span>
+        <span class="nav-text">Lab</span>
+      </a>
+      <a href="../cool.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="sparkle" aria-hidden="true"></span>
+        <span class="nav-text">Cool</span>
+      </a>
+      <a href="../contact.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="mail" aria-hidden="true"></span>
+        <span class="nav-text">Contact</span>
+      </a>
+    </nav>
+    <div class="header-controls">
+      <a class="toggle social-link" href="https://www.linkedin.com/in/rabiat-sadiq/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><span class="ico" data-icon="linkedin" aria-hidden="true"></span></a>
+      <button class="toggle" id="funToggle" title="Fun colors" aria-label="Fun colors"><span class="ico" data-icon="palette" aria-hidden="true"></span></button>
+      <button class="toggle" id="themeToggle" aria-label="Toggle theme"><span class="ico" data-icon="theme" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main class="container cs-page">
+    <section class="cs-hero">
+      <p class="eyebrow">Heal • Personal project • 2026 to now</p>
+      <h1>Your health, on a body</h1>
+      <p class="lead">Heal is an iPhone app that shows your day on a body. Train your back and it lights up, eat and you see where the food goes.</p>
+      <div class="cs-metrics">
+        <div class="metric"><h3>No server</h3><p>And no account to make</p></div>
+        <div class="metric"><h3>3 devices</h3><p>iPhone, Apple Watch and an early Vision Pro version</p></div>
+        <div class="metric"><h3>2,600+</h3><p>Automated tests</p></div>
+      </div>
+      <div class="cs-cta-row">
+        <a class="btn" href="https://testflight.apple.com/join/7q85cfUg" target="_blank" rel="noopener">Try the beta ↗</a>
+        <a class="btn secondary" href="heal.html">Read the article</a>
+        <a class="btn secondary" href="https://heal.rabiatsadiq.com/" target="_blank" rel="noopener">Heal’s website ↗</a>
+      </div>
+    </section>
+
+    <section class="cs-section" id="film">
+      <h2>The film</h2>
+      <div class="hp-film">
+        <video controls playsinline preload="none" poster="../assets/img/projects/heal/film.webp" width="720" height="1280" aria-label="Heal, a film of 55 seconds"><source src="https://heal.rabiatsadiq.com/film.mp4" type="video/mp4"><a href="https://heal.rabiatsadiq.com/film.mp4">Open the film</a></video>
+        <div>
+          <p>Workouts, runs, meals, meds, sleep and lab results usually live in separate apps. Heal keeps them on your iPhone and shows them on one figure, so you can look once and see how you are doing.</p>
+          <p class="hp-small">55 seconds. The people and numbers in the film and the pictures are made up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="what-it-does">
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Shows your training on the body.</strong> The muscles you worked light up, then fade as they rest.</li>
+        <li><strong>Logs by voice.</strong> Say a dose, a meal and a set in one sentence. You check the list before anything is saved.</li>
+        <li><strong>Brings in what you already have.</strong> Runs, sleep and workouts come from Apple Health, whichever watch or app recorded them.</li>
+        <li><strong>Stays private.</strong> What you log stays on your phone unless you share it or save it to Apple Health.</li>
+      </ul>
+      <ul class="hp-pages" tabindex="0" role="list" aria-label="Six pages of Heal, scroll sideways"><li><img src="../assets/img/projects/heal/page-today.jpg" alt="The Today page of Heal" width="620" height="1347" loading="lazy"><strong>Today</strong>, your day, on a body</li><li><img src="../assets/img/projects/heal/page-train.jpg" alt="The Train page of Heal" width="620" height="1347" loading="lazy"><strong>Train</strong>, the muscles you worked, lit</li><li><img src="../assets/img/projects/heal/page-run.jpg" alt="The Run page of Heal" width="620" height="1347" loading="lazy"><strong>Run</strong>, routes, pace and effort</li><li><img src="../assets/img/projects/heal/page-food.jpg" alt="The Food page of Heal" width="620" height="1347" loading="lazy"><strong>Food</strong>, meals and daily goals</li><li><img src="../assets/img/projects/heal/page-meds.jpg" alt="The Meds page of Heal" width="620" height="1347" loading="lazy"><strong>Meds</strong>, a pill box you already know</li><li><img src="../assets/img/projects/heal/page-labs.jpg" alt="The Labs page of Heal" width="620" height="1347" loading="lazy"><strong>Labs</strong>, next to your own lab’s range</li></ul>
+    </section>
+
+    <section class="cs-section" id="role">
+      <h2>My role</h2>
+      <p>This is my own project, from the first sketch to the app. I did the research, the design and the decisions about data and privacy, and I built it with AI beside me: I break the work into small, clear pieces, steer each one and check what comes back.</p>
+      <div class="badges" style="margin-top:12px"><span class="tag">Product design</span> <span class="tag">Interaction design</span> <span class="tag">iOS development</span> <span class="tag">On-device AI</span> <span class="tag">Data modeling</span> <span class="tag">Privacy by design</span> <span class="tag">Accessibility</span> <span class="tag">Spatial computing</span> <span class="tag">Research</span> <span class="tag">Prompting and steering AI</span> </div>
+    </section>
+
+    <section class="cs-section" id="built-with">
+      <h2>What it is built with</h2>
+      <dl class="hp-stack"><div><dt>iPhone app</dt><dd>Swift, SwiftUI and SwiftData, for iOS 17 and later. No outside packages.</dd></div><div><dt>Health data</dt><dd>HealthKit and health records, with Apple Health as the one connection.</dd></div><div><dt>On-device AI</dt><dd>Apple’s Speech framework and Apple’s on-device model (Foundation Models), behind plain rules that read the sentence first.</dd></div><div><dt>Camera</dt><dd>Vision and VisionKit for food labels and lab reports, ARKit for waist scans, and RealityKit Object Capture for shoes.</dd></div><div><dt>Around the app</dt><dd>WidgetKit, Live Activities, and App Intents for Siri and Shortcuts.</dd></div><div><dt>Apple Watch</dt><dd>A watchOS app that records runs.</dd></div><div><dt>Apple Vision Pro</dt><dd>visionOS and RealityKit, with the figure in full 3D. An early version.</dd></div><div><dt>Testing</dt><dd>Swift Testing, with more than 2,600 automated tests.</dd></div></dl>
+    </section>
+
+    <section class="cs-section" id="status">
+      <h2>Where it is now</h2>
+      <p>Heal is in public beta on TestFlight, and the first version is with Apple for App Store review. The Vision Pro version is early.</p>
+      <img class="hp-wide" src="../assets/img/projects/heal/vision-body.jpg" alt="A body standing in a drawn living room with labels for sleep, heart, shoulders, food, vitamin D, meds and running" width="1920" height="1080" loading="lazy">
+      <p class="hp-small">An early version of Heal for Vision Pro. Heal draws the living room, and the numbers are made up.</p>
+      <div class="cs-cta-row">
+        <a class="btn" href="heal.html">Why I am building it: the article</a>
+        <a class="btn secondary" href="../projects.html">Back to Projects</a>
+      </div>
+      <p class="hp-small">Heal is not a medical device. Anatomy: <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>, changed for Heal. © 2026 Rabiat Sadiq.</p>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year"></span> Rabiat Sadiq</p>
+    <p class="footer-tagline">Can't believe this is not a portfolio.</p>
+    <div class="footer-links">
+      <a href="../contact.html">Email</a>
+      <a href="https://github.com/RabiatS" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/rabiat-sadiq/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </footer>
+</body>
+</html>

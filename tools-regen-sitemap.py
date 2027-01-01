@@ -5,6 +5,7 @@ Left out: pages marked noindex, pages inside another page, and personal tools.
 """
 import re
 import subprocess
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -22,7 +23,7 @@ for page in git('ls-files', '*.html').splitlines():
     if page.startswith(SKIP) or re.search(r'<meta[^>]+noindex', html):
         continue
     url = SITE + re.sub(r'(^|/)index\.html$', r'\1', page)
-    changed = git('log', '-1', '--format=%as', '--', page)
+    changed = git('log', '-1', '--format=%as', '--', page) or date.today().isoformat()
     rows.append(f'  <url><loc>{url}</loc><lastmod>{changed}</lastmod></url>')
 
 (ROOT / 'sitemap.xml').write_text(
