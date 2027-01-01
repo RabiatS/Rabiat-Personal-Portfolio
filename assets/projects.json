@@ -13,7 +13,7 @@
         "HCI",
         "Personal"
       ],
-      "description": "An app that shows your day on a body. Train your back and it lights up, eat and you see where the food goes. Workouts, runs, meals, meds, sleep and labs, with no account and no server.",
+      "description": "An app that helps you see how you are really doing. What you trained and what still needs rest, what you ate, your runs, meds, sleep and labs, all on one body and private to you.",
       "longDescription": "The body came out of an earlier VR anatomy project: BodyParts3D, an open library where every muscle is its own shape. Heal uses it as the interface. You can say a dose, a meal and a set in one sentence; plain rules read it first, Apple's on-device model only helps with what the rules cannot read and may only hand back words, and nothing is saved until you have checked it. What you log stays on the phone unless you share it or save it to Apple Health, and that trade is stated openly: lose the phone without a backup and the log is gone. Around the app sit widgets, Live Activities on the Lock Screen, Siri and an Apple Watch app that records runs. More than 2,600 automated tests check things like one run arriving from two places and counting once. There is also an early Vision Pro version, with the figure in full 3D.",
       "technologies": [
         "Swift",
