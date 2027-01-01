@@ -1,13 +1,16 @@
 /**
  * Signal Lab: hidden discovery on index.html
- * Discovery: type "build" on homepage, or triple-tap scroll cue on mobile
+ * Discovery: type the word on the homepage, or triple-tap the scroll cue on mobile
  * Unlock URL: ?lab=1
  * Persist: localStorage signalLabUnlocked
  */
 (function () {
   const STORAGE_KEY = 'signalLabUnlocked';
   const HINT_KEY = 'signalLabHintShown';
-  const SECRET = 'build';
+  // The word is stored only as a salted SHA-256 fingerprint, so it is not readable in the source.
+  const SECRET_HASH = '90dfa3f49f95fb3e72b2b153865c91a5e2fc106db5da6ce4632ec51853c78f62';
+  const SECRET_LEN = 5;
+  const sha = async (s) => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('rk-egg-v1:' + s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); };
   const COLORS = {
     void: '#0a0a0f',
     bloodline: '#b81e2c',
@@ -351,10 +354,10 @@
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key.length !== 1) return;
 
-    keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-SECRET.length);
-    if (keyBuffer === SECRET) {
-      keyBuffer = '';
-      openLab();
+    keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-SECRET_LEN);
+    if (keyBuffer.length === SECRET_LEN && window.crypto && crypto.subtle) {
+      const typed = keyBuffer;
+      sha(typed).then((h) => { if (h === SECRET_HASH && keyBuffer === typed) { keyBuffer = ''; openLab(); } });
     }
   });
 
@@ -362,7 +365,7 @@
   let scrollCueTimer = null;
 
   function bindMobileTrigger() {
-    const cue = document.querySelector('.scroll-cue');
+    const cue = document.querySelector('.scroll-cue, .cue');
     if (!cue) return;
 
     cue.addEventListener('click', (e) => {
