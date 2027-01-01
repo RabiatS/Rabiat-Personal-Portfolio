@@ -653,3 +653,28 @@ h2 { font-weight: 300; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; l
 .headset-hit { position: absolute; z-index: 3; padding: 0; border: 0; border-radius: 40%; background: transparent; cursor: pointer; }
 .headset-hit:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
 .headset-hit.is-off { pointer-events: none; visibility: hidden; }
+
+/* The hero title also scales with the screen's height, so short laptop windows keep room for the headset. */
+.hero-copy h1 { font-size: clamp(44px, min(6.6vw, 10.5svh), 100px); }
+
+/* Short phones: the hero words must leave room above them for the headset, so the type
+   sizes to the screen's height and the two buttons sit side by side. */
+@media (max-width: 480px) and (max-height: 700px), (max-height: 600px) {
+  .hero-copy { gap: 12px; padding-bottom: 64px; }
+  .hero-copy h1 { font-size: clamp(32px, 6.4svh, 44px); }
+  .hero-copy .lead { font-size: 15px; line-height: 1.45; }
+  .hero-copy .cta { gap: 8px; margin-top: 0; flex-wrap: nowrap; }
+  .hero-copy .cta .btn { padding: 11px 18px; }
+}
+
+/* Phone held sideways: too short to stack, so the headset sits on the left and the words on the right. */
+@media (max-height: 460px) and (orientation: landscape) {
+  .stage-object { right: 50%; }
+  .hero-copy { padding: 72px max(24px, env(safe-area-inset-right)) 20px 50%; align-items: flex-start; justify-content: center; text-align: left; gap: 10px; }
+  .hero-copy { padding-top: 64px; padding-left: 46%; }
+  .hero-copy h1 { font-size: clamp(24px, 8svh, 36px); }
+  .hero-copy .lead { font-size: 13px; line-height: 1.38; }
+  .hero-copy .cta .btn { padding: 9px 16px; }
+  .hero-copy .cta { justify-content: flex-start; }
+  .cue { display: none; }
+}

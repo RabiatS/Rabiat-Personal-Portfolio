@@ -19,12 +19,19 @@
     const pin = document.querySelector('.stage-pin');
     const bar = document.querySelector('.bar');
     if (!eyebrow || !pin) return;
+    // Measure layout positions, not painted ones: the hero words start lower while they animate in.
     const top = (bar ? bar.getBoundingClientRect().bottom : 70) - pin.getBoundingClientRect().top;
-    const bottom = eyebrow.getBoundingClientRect().top - pin.getBoundingClientRect().top;
+    let bottom = 0; for (let n = eyebrow; n && n !== pin; n = n.offsetParent) bottom += n.offsetTop;
+    if (!bottom) bottom = eyebrow.getBoundingClientRect().top - pin.getBoundingClientRect().top;
+    // Phone held sideways: the headset gets the left half, top to bottom (see next.css)
+    const side = matchMedia('(max-height: 460px) and (orientation: landscape)').matches;
+    if (side) bottom = pin.offsetHeight - 12;
+    rigRoom = { top, bottom, width: side ? innerWidth / 2 : innerWidth };
+    const stageW = side ? innerWidth / 2 : innerWidth;
     const room = Math.max(60, bottom - top - 52);
-    const w = Math.min(room * 1.35, innerWidth * 0.6, 340);
+    const w = Math.min(room * 1.35, stageW * (side ? 0.8 : 0.6), 340);
     const cy = top + 12 + room / 2;
-    window.vrRig.frac = w / innerWidth / 0.86;
+    window.vrRig.frac = w / stageW / 0.86;
     window.vrRig.lift = 0.5 - cy / pin.offsetHeight;
     // Click target over the headset: puts it on and opens the VR portfolio.
     let hit = document.querySelector('.headset-hit');
@@ -36,13 +43,36 @@
       const vis = () => { hit.classList.toggle('is-off', window.vrRig.p > 0.03); };
       addEventListener('scroll', vis, { passive: true }); vis();
     }
-    hit.style.cssText = `left:${innerWidth / 2 - w / 2}px;top:${cy - w * 0.36}px;width:${w}px;height:${w * 0.72}px`;
+    hit.style.cssText = `left:${stageW / 2 - w / 2}px;top:${cy - w * 0.36}px;width:${w}px;height:${w * 0.72}px`;
     const halo = document.querySelector('.stage-object');
     if (halo) { halo.style.setProperty('--halo-y', cy + 'px'); halo.style.setProperty('--halo-w', w * 1.7 + 'px'); }
   }
-  placeRig();
-  addEventListener('resize', () => { if (window.vrRig.p < 0.01) placeRig(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeRig);
+  // Then check the real headset on screen and correct: shrink it if it is taller than the room,
+  // and centre it in the room. Runs a few frames after the 3D scene draws, and after every resize.
+  let rigRoom = null; let fitting = 0;
+  function fitRig(tries = 8) {
+    cancelAnimationFrame(fitting);
+    const step = () => {
+      const b = window.vrBox && window.vrBox(); const pin = document.querySelector('.stage-pin');
+      if (!b || !b.width || !rigRoom || !pin || window.vrRig.p > 0.01) { if (tries-- > 0) fitting = requestAnimationFrame(() => setTimeout(step, 120)); return; }
+      const pt = pin.getBoundingClientRect().top; const gap = 22;
+      const want = { top: pt + rigRoom.top + gap, bottom: pt + rigRoom.bottom - gap };
+      const room = Math.max(40, want.bottom - want.top);
+      const s = Math.min(1, room / (b.height * 1.12), (rigRoom.width * 0.86) / b.width); // 12% spare for the bob and the head turning
+      const off = (b.top + b.bottom) / 2 - (want.top + want.bottom) / 2;
+      if (s < 0.985) window.vrRig.frac *= s;
+      if (Math.abs(off) > 2) window.vrRig.lift += off / pin.offsetHeight;
+      const hit = document.querySelector('.headset-hit');
+      if (hit) hit.style.cssText = `left:${b.left}px;top:${b.top - pt}px;width:${b.width}px;height:${b.height}px`;
+      if ((s < 0.985 || Math.abs(off) > 2) && tries-- > 0) fitting = requestAnimationFrame(() => requestAnimationFrame(step));
+    };
+    fitting = requestAnimationFrame(step);
+  }
+  const place = () => { placeRig(); fitRig(); };
+  place();
+  addEventListener('resize', () => { if (window.vrRig.p < 0.01) place(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  addEventListener('load', () => setTimeout(place, 300));
   function start() {
     const gsap = window.gsap, ST = window.ScrollTrigger;
     if (!gsap || !ST) return; // everything is visible by default
