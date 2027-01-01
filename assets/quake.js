@@ -83,7 +83,7 @@
 
   // ---------- Which pieces fall ----------
   const PIECES = [
-    '.header .brand', '.header .nav', '.header-controls > *', '.bar .brand', '.bar .nav', '.bar .ctrl > .round',
+    '.header .brand', '.header .nav', '.header-controls > *', '.bar .brand', '.bar .nav', '.bar .ctrl > .round', '.bar .ctrl > .glass-ctl', '.header-controls .glass-ctl',
     '.hero-copy .eyebrow', '#hero-title .w', '.hero-copy .lead', '.cta .btn', '.cue', 'main .glow', 'main .proj',
     '#vrEye', '.hero .eyebrow', '.hero h1 .qk-line', '.hero h1 .grad', '.hero .lead', '.hero .badges .tag', '.hero .cta-row .btn', '.scroll-cue',
     'main .section-head h2', 'main .section-head p', 'main .card', 'main .t-dot', 'main .t-card', 'main h2', 'main h3', 'main p', 'main .tag', 'main .btn', 'main img',
@@ -100,6 +100,11 @@
     }
     const g = h1.querySelector('.grad'); if (g) g.style.display = 'inline-block';
   }
+  // The headset canvas fills the screen; use the outline of the 3D headset drawn inside it.
+  function box(el) {
+    if (el.id === 'vrEye') { const b = window.vrBox && window.vrBox(); if (!b || !b.width) return null; const s = 0.86; return { left: b.left + b.width * (1 - s) / 2, top: b.top + b.height * (1 - s) / 2, right: b.right - b.width * (1 - s) / 2, bottom: b.bottom - b.height * (1 - s) / 2, width: b.width * s, height: b.height * s }; }
+    return el.getBoundingClientRect();
+  }
   function pick() {
     splitHeadline();
     const vw = innerWidth; const vh = innerHeight; const chosen = [];
@@ -107,7 +112,8 @@
     for (const sel of PIECES) {
       for (const el of document.querySelectorAll(sel)) {
         if (inside(el)) continue;
-        const r = el.getBoundingClientRect();
+        const r = box(el);
+        if (!r) continue;
         if (r.width < 6 || r.height < 6 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
         if (r.width * r.height > vw * vh * 0.55) continue;
         const cs = getComputedStyle(el);
@@ -149,9 +155,13 @@
       sec.style.zIndex = '40';
     }
     const items = els.map((el) => {
-      const r = el.getBoundingClientRect(); const cs = getComputedStyle(el);
-      return { el, r, cx: r.left + r.width / 2, cy: r.top + r.height / 2, base: cs.transform === 'none' ? '' : cs.transform,
-        inline: { t: el.style.transform, tr: el.style.transition, wc: el.style.willChange, z: el.style.zIndex, pos: el.style.position, pe: el.style.pointerEvents } };
+      const r = box(el); const cs = getComputedStyle(el); const er = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const it = { el, r, cx, cy, base: cs.transform === 'none' ? '' : cs.transform,
+        inline: { t: el.style.transform, tr: el.style.transition, wc: el.style.willChange, z: el.style.zIndex, pos: el.style.position, pe: el.style.pointerEvents, to: el.style.transformOrigin } };
+      // Spin around the piece's own centre (for the headset, the centre of the headset, not the canvas)
+      if (el.id === 'vrEye') el.style.transformOrigin = `${cx - er.left}px ${cy - er.top}px`;
+      return it;
     });
     for (const it of items) {
       it.el.style.transition = 'none'; it.el.style.willChange = 'transform';
@@ -235,6 +245,20 @@
     const mouse = Mouse.create(grab); mouse.pixelRatio = 1;
     const mc = MouseConstraint.create(engine, { mouse, constraint: { stiffness: 0.2, render: { visible: false } } });
     Composite.add(engine.world, mc);
+    // A tap (not a drag) on a fallen button or link still works: find what is under the finger and click it
+    let down = null;
+    grab.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+    grab.addEventListener('pointerup', (e) => {
+      if (!down) return; const d = down; down = null;
+      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8 || performance.now() - d.t > 450) return;
+      // Check everything stacked under the finger: empty page boxes can sit on top of a fallen button
+      grab.style.pointerEvents = 'none'; const stack = document.elementsFromPoint(e.clientX, e.clientY); grab.style.pointerEvents = '';
+      // The top fallen piece under the finger decides; a piece lying on top of a button blocks it, like in real life
+      const piece = stack.find((n) => items.some((it) => it.el === n || it.el.contains(n)));
+      const hit = piece && piece.closest('button, a[href], [role="button"], input, label');
+      if (!hit || hit.closest('#vrEye')) return;
+      if (hit.matches('input')) hit.focus(); else hit.click();
+    });
     // Matter listens for wheel on the element; let the page ignore it while fallen
     grab.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
 
@@ -282,7 +306,7 @@
     });
     setTimeout(() => {
       for (const it of f.items) {
-        Object.assign(it.el.style, { transform: it.inline.t, transition: it.inline.tr, willChange: it.inline.wc, zIndex: it.inline.z, position: it.inline.pos, pointerEvents: it.inline.pe });
+        Object.assign(it.el.style, { transform: it.inline.t, transition: it.inline.tr, willChange: it.inline.wc, zIndex: it.inline.z, position: it.inline.pos, pointerEvents: it.inline.pe, transformOrigin: it.inline.to });
       }
       for (const [a, s] of f.opened) { a.style.overflow = s.o; a.style.contain = s.c; }
       for (const [a, s] of f.lifted) { a.style.zIndex = s.z; a.style.position = s.p; }
