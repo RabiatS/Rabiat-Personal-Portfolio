@@ -133,6 +133,9 @@ function init() {
       halo.addColorStop(0, tint(60, 0.35)); halo.addColorStop(1, 'rgba(0,0,0,0)');
       eg.fillStyle = halo; eg.beginPath(); eg.arc(px, py, 80, 0, Math.PI * 2); eg.fill();
       eg.shadowColor = tint(70, 0.9); eg.shadowBlur = 24;
+      eg.fillStyle = eg.strokeStyle = '#f2f8ff'; eg.lineCap = 'round'; eg.lineJoin = 'round';
+      const left = cx < 256;
+      if (mood && drawMood(mood, px, py, left)) { eg.shadowBlur = 0; continue; }
       if (happy > 0.2) {
         // Happy: upturned ^ ^ arcs
         eg.strokeStyle = '#f2f8ff'; eg.lineWidth = 20; eg.lineCap = 'round';
@@ -144,6 +147,32 @@ function init() {
       eg.shadowBlur = 0;
     }
     eyeTex.needsUpdate = true;
+  }
+
+  // ---------- Moods ----------
+  // window.vrMood('sleepy' | 'surprised' | 'love' | 'dizzy' | 'wink' | 'curious', ms) shows a face for a while
+  let mood = null; let moodUntil = 0;
+  window.vrMood = (m, ms = 2400) => { mood = m || null; moodUntil = m ? performance.now() + ms : 0; };
+  function drawMood(m, px, py, left) {
+    const t = performance.now() / 1000;
+    if (m === 'sleepy') { eg.beginPath(); eg.roundRect(px - 30, py + 14, 60, 18 + Math.sin(t * 1.6) * 4, 9); eg.fill(); return true; }
+    if (m === 'surprised') { eg.beginPath(); eg.arc(px, py, 44, 0, Math.PI * 2); eg.fill(); return true; }
+    if (m === 'love') {
+      const s = 1 + Math.sin(t * 6) * 0.06; eg.save(); eg.translate(px, py + 6); eg.scale(s, s); eg.beginPath();
+      eg.moveTo(0, 34); eg.bezierCurveTo(-64, -6, -34, -56, 0, -22); eg.bezierCurveTo(34, -56, 64, -6, 0, 34); eg.fill(); eg.restore(); return true;
+    }
+    if (m === 'dizzy') {
+      eg.lineWidth = 11; eg.beginPath(); const spin = t * 5 * (left ? 1 : -1);
+      for (let a = 0; a < Math.PI * 5; a += 0.2) { const r = 4 + a * 2.6; const x = px + Math.cos(a + spin) * r, y = py + Math.sin(a + spin) * r; a ? eg.lineTo(x, y) : eg.moveTo(x, y); }
+      eg.stroke(); return true;
+    }
+    if (m === 'wink') {
+      if (!left) { eg.lineWidth = 18; eg.beginPath(); eg.arc(px, py + 24, 40, Math.PI * 1.15, Math.PI * 1.85); eg.stroke(); }
+      else { eg.beginPath(); eg.roundRect(px - 27, py - 54, 54, 108, 27); eg.fill(); }
+      return true;
+    }
+    if (m === 'curious') { const h = left ? 118 : 64; eg.beginPath(); eg.roundRect(px - 27, py - h / 2, 54, h, 27); eg.fill(); return true; }
+    return false;
   }
 
   // ---------- Input ----------
@@ -230,7 +259,8 @@ function init() {
     // Smooth ease toward the pointer: no spring, so no bounce or overshoot
     const ease = 1 - Math.exp(-dt * 7);
     for (const k of ['x', 'y']) cur[k] += (target[k] - cur[k]) * ease;
-    head.rotation.set(cur.y * 0.45, cur.x * 0.6, -cur.x * 0.06);
+    if (mood && now > moodUntil) mood = null;
+    head.rotation.set(cur.y * 0.45, cur.x * 0.6, -cur.x * 0.06 + (mood === 'curious' ? 0.18 : mood === 'sleepy' ? Math.sin(t * 1.6) * 0.05 : 0));
     head.position.y = reduce ? 0 : Math.sin(t * 1.1) * 0.025;
     if (stage) { const e = placeStage(); look.x = cur.x * (1 - e); look.y = cur.y * (1 - e); }
     else { look.x = cur.x; look.y = cur.y; }
