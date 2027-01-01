@@ -18,9 +18,12 @@ const PPM = 900; // canvas pixels per metre of panel
 const MAX_TEX = 2048;
 const DEG = Math.PI / 180;
 // 'InterVR' is declared with @font-face in vr.html; the rest is the site's stack
-const FONT_FAMILY = 'InterVR';
+// Preview: ?room=a|b|c picks a redesigned room (the site's thin Urbanist type and its new colours)
+const ROOM = (/[?&]room=([abc])/.exec(location.search) || [])[1] || '';
+const FONT_FAMILY = ROOM ? 'UrbanistVR' : 'InterVR';
+const W_HEAD = ROOM ? 300 : 800;
 const FONT = `${FONT_FAMILY}, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`;
-const FONT_WEIGHTS = [400, 500, 600, 700, 800];
+const FONT_WEIGHTS = ROOM ? [300, 400, 500, 600, 700] : [400, 500, 600, 700, 800];
 const NATIVE_TRACK = typeof CanvasRenderingContext2D !== 'undefined' && 'letterSpacing' in CanvasRenderingContext2D.prototype;
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
@@ -48,6 +51,30 @@ const saturation = (c) => Math.max(...c) - Math.min(...c);
 const v3 = (c) => new THREE.Vector3(c[0], c[1], c[2]);
 const v4 = (c, a) => new THREE.Vector4(c[0], c[1], c[2], a);
 
+// Room presets layered over the theme (preview). a: aurora night, b: lilac day, c: studio.
+function roomTheme(t) {
+  if (!ROOM) return t;
+  const ink = '#1c1b22', ink2 = '#5b5966';
+  if (ROOM === 'a') Object.assign(t, {
+    heading: '#f2f3f7', lead: '#c9ccd8', eyebrow: '#a2a7b5', text: '#f2f3f7', muted: '#a2a7b5', soft: '#7d8292',
+    skyTop: [0.02, 0.03, 0.06], skyHor: mixRgb([0.05, 0.06, 0.11], t.p, 0.1), skyLow: [0.03, 0.04, 0.07],
+    floor: [0.035, 0.045, 0.075], grid: mixRgb([0.5, 0.55, 0.7], t.p, 0.3), neb: 1, mode: 1, gridAmt: 0,
+    glassA: [0.16, 0.18, 0.26], glassB: [0.09, 0.1, 0.16], glassAlpha: [0.55, 0.62], edge: 0.3, glow: 0.14,
+  });
+  if (ROOM === 'b') Object.assign(t, {
+    heading: ink, lead: ink2, eyebrow: ink2, text: ink, muted: ink2, soft: '#7a7885',
+    skyTop: [0.925, 0.918, 0.94], skyHor: mixRgb([0.93, 0.91, 0.96], t.p, 0.1), skyLow: [0.9, 0.89, 0.93],
+    floor: [0.9, 0.89, 0.925], grid: mixRgb([0.5, 0.48, 0.6], t.p, 0.2), neb: 1, mode: 2, gridAmt: 0,
+    glassA: [1, 1, 1], glassB: [0.98, 0.975, 0.99], glassAlpha: [0.55, 0.68], edge: 0.75, glow: 0.12, sheen: 0.05,
+  });
+  if (ROOM === 'c') Object.assign(t, {
+    heading: ink, lead: ink2, eyebrow: ink2, text: ink, muted: ink2, soft: '#7a7885',
+    skyTop: [0.62, 0.61, 0.66], skyHor: [0.86, 0.855, 0.88], skyLow: [0.8, 0.795, 0.83],
+    floor: [0.84, 0.835, 0.86], grid: [0.42, 0.41, 0.46], neb: 0, mode: 3, gridAmt: 1,
+    glassA: [0.97, 0.97, 0.98], glassB: [0.93, 0.93, 0.95], glassAlpha: [0.7, 0.78], edge: 0.6, glow: 0.06, sheen: 0.04,
+  });
+  return t;
+}
 function readTheme() {
   const root = document.documentElement;
   const cs = getComputedStyle(root);
@@ -58,7 +85,7 @@ function readTheme() {
   if (!plain && store('rainbowMode') === 'true') { p = rgb('#ff006e'); a = rgb('#8338ec'); }
   if (plain && variant === 'rabiat') { p = rgb('#d62828'); a = rgb('#5eead4'); }
   if (saturation(p) < 0.08 && saturation(a) < 0.08) { p = rgb('#7c3aed'); a = rgb('#ec4899'); }
-  const dark = root.classList.contains('dark') || (plain && variant === 'rabiat');
+  const dark = ROOM === 'a' ? true : ROOM ? false : root.classList.contains('dark') || (plain && variant === 'rabiat');
   const rainbow = !plain && store('rainbowMode') === 'true';
   const W = [1, 1, 1];
   const K = [0, 0, 0];
@@ -673,16 +700,16 @@ function layoutHero(d, pal, w) {
   const ops = [];
   let y = pad;
   // Eyebrow: uppercase, 600, wide tracking, like the site's .eyebrow
-  ops.push(text(d.eyebrow.toUpperCase(), cx, base(y, SZ.tag), SZ.tag, { weight: 600, color: pal.eyebrow, align: 'center', track: TR.eyebrow }));
+  ops.push(text(ROOM ? d.eyebrow : d.eyebrow.toUpperCase(), cx, base(y, SZ.tag), SZ.tag, { weight: ROOM ? 500 : 600, color: pal.eyebrow, align: 'center', track: ROOM ? 0 : TR.eyebrow }));
   y += SZ.tag * 1.3 + 0.03;
   // Both h1 lines share one size, weight 800 and -0.04em, as on the homepage
   const hs = Math.min(
-    fitSize(d.name, 800, SZ.display, 0.08, inner, TR.display),
-    fitSize(d.headline, 800, SZ.display, 0.08, inner, TR.display),
+    fitSize(d.name, W_HEAD, SZ.display, 0.08, inner, TR.display),
+    fitSize(d.headline, W_HEAD, SZ.display, 0.08, inner, TR.display),
   );
-  ops.push(text(d.name, cx, base(y, hs, 1.08), hs, { weight: 800, color: pal.heading, align: 'center', track: TR.display }));
+  ops.push(text(d.name, cx, base(y, hs, 1.08), hs, { weight: W_HEAD, color: pal.heading, align: 'center', track: TR.display }));
   y += hs * 1.08;
-  ops.push(text(d.headline, cx, base(y, hs, 1.08), hs, { weight: 800, grad: pal.grad, align: 'center', track: TR.display }));
+  ops.push(text(d.headline, cx, base(y, hs, 1.08), hs, { weight: W_HEAD, ...(ROOM ? { color: pal.lead } : { grad: pal.grad }), align: 'center', track: TR.display }));
   y += hs * 1.08 + 0.04;
   const lines = wrap(d.lead, SZ.body, 400, inner * 0.9, 3);
   for (const l of lines) {
@@ -782,8 +809,8 @@ function layoutDetail(p, pal) {
   const meta = [p.category, p.year].filter(Boolean).map(clean).join('  \u00b7  ');
   ops.push(text(ellipsize(meta.toUpperCase(), 0.042, 600, cw - 0.17, 0.12), x0, base(y, 0.042), 0.042, { weight: 600, color: pal.accentText, track: 0.12 }));
   y += 0.042 * 1.3 + 0.03;
-  for (const l of wrap(clean(p.title), 0.09, 800, cw, 2, TR.h2)) {
-    ops.push(text(l, x0, base(y, 0.09, 1.12), 0.09, { weight: 800, color: pal.heading, track: TR.h2 }));
+  for (const l of wrap(clean(p.title), 0.09, W_HEAD, cw, 2, TR.h2)) {
+    ops.push(text(l, x0, base(y, 0.09, 1.12), 0.09, { weight: W_HEAD, color: pal.heading, track: TR.h2 }));
     y += 0.09 * 1.12;
   }
   if (p.subtitle) {
@@ -846,7 +873,7 @@ float fbm(vec3 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 6; i++) { s += a
 `;
 const SKY_BAKE_FS = /* glsl */`
 uniform vec3 uTop; uniform vec3 uHor; uniform vec3 uLow; uniform vec3 uP; uniform vec3 uA;
-uniform float uNeb; uniform float uDark;
+uniform float uNeb; uniform float uDark; uniform float uMode;
 varying vec2 vUv;
 ${NOISE}
 void main() {
@@ -869,6 +896,29 @@ void main() {
   m *= 1.0 - 0.6 * front;
   m *= smoothstep(-0.08, 0.12, y);
   vec3 neb = mix(uP, uA, smoothstep(0.35, 0.75, n2));
+  if (uMode > 0.5) {
+    if (uMode < 1.5) {
+      // Aurora: slow ribbons of palette light across the northern sky
+      float rib = 0.0;
+      for (int k = 0; k < 3; k++) {
+        float fk = float(k);
+        float cy = 0.22 + 0.1 * fk + 0.06 * sin(lon * (1.6 + fk * 0.7) + fk * 2.1) + 0.05 * (noise(vec3(lon * 1.3, fk, 2.0)) - 0.5);
+        float dy = y - cy;
+        rib += exp(-pow(dy / (0.035 + 0.02 * fk), 2.0)) * (0.55 + 0.45 * noise(vec3(lon * 6.0, fk * 3.0, 1.0))) * smoothstep(-0.2, 0.35, -d.z + 0.4);
+        rib += exp(-max(dy, 0.0) * 9.0) * step(0.0, dy) * 0.18 * exp(-pow(dy / 0.2, 2.0));
+      }
+      vec3 auroraCol = mix(uP, uA, smoothstep(0.15, 0.5, y));
+      col += auroraCol * rib * 0.55;
+    } else if (uMode < 2.5) {
+      // Lilac day: one soft colour field low on the horizon, nothing else
+      col = mix(col, mix(col, mix(uP, uA, 0.35), 0.35), exp(-pow((y - 0.02) / 0.16, 2.0)) * 0.8);
+    } else {
+      // Studio: a soft overhead light, like a lit room
+      col = mix(col, vec3(1.0), smoothstep(0.55, 1.0, y) * 0.35);
+    }
+    gl_FragColor = vec4(col, 1.0);
+    return;
+  }
   if (uDark > 0.5) {
     col += neb * m * 0.5 * uNeb;
     col += vec3(0.9, 0.85, 1.0) * pow(m, 3.0) * 0.08;
@@ -898,7 +948,7 @@ varying vec3 vW;
 void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const FLOOR_FS = /* glsl */`
 uniform vec3 uBase; uniform vec3 uHor; uniform vec3 uGrid; uniform vec3 uP; uniform vec3 uA;
-uniform vec2 uCenter; uniform float uDark; uniform float uTime;
+uniform vec2 uCenter; uniform float uDark; uniform float uTime; uniform float uGridAmt;
 varying vec3 vW;
 void main() {
   vec2 p = vW.xz - uCenter;
@@ -919,7 +969,7 @@ void main() {
   vec3 poolCol = mix(uP, uA, 0.5 + 0.5 * sin(ang * 1.4));
   vec3 col = uBase;
   col = mix(col, poolCol, pool * (uDark > 0.5 ? 0.22 : 0.12));
-  col = mix(col, uGrid, grid * (uDark > 0.5 ? 0.22 : 0.3));
+  col = mix(col, uGrid, grid * uGridAmt * (uDark > 0.5 ? 0.22 : 0.3));
   col = mix(col, ringCol, clamp(ring, 0.0, 1.0) * (uDark > 0.5 ? 0.85 : 0.6));
   // Glossy falloff: the floor picks up the horizon glow as it recedes
   col = mix(col, uHor, pow(smoothstep(0.5, 20.0, r), 0.45));
@@ -1008,7 +1058,7 @@ function buildEnvironment(renderer, scene, pal) {
     fragmentShader: SKY_BAKE_FS,
     uniforms: {
       uTop: { value: v3(pal.skyTop) }, uHor: { value: v3(pal.skyHor) }, uLow: { value: v3(pal.skyLow) },
-      uP: { value: v3(pal.p) }, uA: { value: v3(pal.a) }, uNeb: { value: pal.neb }, uDark: { value: pal.dark ? 1 : 0 },
+      uP: { value: v3(pal.p) }, uA: { value: v3(pal.a) }, uNeb: { value: pal.neb }, uDark: { value: pal.dark ? 1 : 0 }, uMode: { value: pal.mode || 0 },
     },
     depthTest: false,
     depthWrite: false,
@@ -1072,7 +1122,7 @@ function buildEnvironment(renderer, scene, pal) {
     uniforms: {
       uBase: { value: v3(pal.floor) }, uHor: { value: v3(mixRgb(pal.skyHor, pal.skyLow, 0.15)) }, uGrid: { value: v3(pal.grid) },
       uP: { value: v3(pal.p) }, uA: { value: v3(pal.a) }, uCenter: { value: new THREE.Vector2() },
-      uDark: { value: pal.dark ? 1 : 0 }, uTime: { value: 0 },
+      uDark: { value: pal.dark ? 1 : 0 }, uTime: { value: 0 }, uGridAmt: { value: pal.gridAmt == null ? 1 : pal.gridAmt },
     },
   });
   const floor = new THREE.Mesh(new THREE.CircleGeometry(36, 72), floorMat);
@@ -1384,7 +1434,7 @@ async function boot() {
   renderer.xr.setReferenceSpaceType('local-floor');
   renderer.xr.setFoveation(1);
 
-  pal = readTheme();
+  pal = roomTheme(readTheme());
   styles = makeStyles(pal);
   scene = new THREE.Scene();
   scene.background = new THREE.Color().setRGB(...pal.skyHor, THREE.SRGBColorSpace);
@@ -1610,10 +1660,10 @@ function buildUI() {
   // Header rows above the side arcs: h2 style, 800 and tight tracking
   const headerY = centerY + blockH / 2 + 0.1;
   const headerLabel = (str, startDeg, key, group) => {
-    const w = mw(str, SZ.h2, 800, TR.h2) + 0.04;
+    const w = mw(str, SZ.h2, W_HEAD, TR.h2) + 0.04;
     return new Panel({
       parent: group, group, key, theta: startDeg + arcDeg(w / 2), y: headerY, w, h: 0.12, margin: 0.01, style: styles.label,
-      paint: (ctx, s) => runOps(ctx, s, [text(str, 0.0, 0.09, SZ.h2, { weight: 800, color: pal.heading, track: TR.h2 })], pal),
+      paint: (ctx, s) => runOps(ctx, s, [text(str, 0.0, 0.09, SZ.h2, { weight: W_HEAD, color: pal.heading, track: TR.h2 })], pal),
     });
   };
   headerLabel(data.featured.title, leftStart, 'head:featured', groups.left);

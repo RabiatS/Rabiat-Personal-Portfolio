@@ -43,9 +43,16 @@
     }
   </script>
   <link rel="preload" href="assets/vr/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script>(function(){var m=/[?&]room=([abc])/.exec(location.search);if(m)document.documentElement.dataset.room=m[1];})();</script>
   <style>
     /* Inter (OFL, assets/vr/fonts/OFL.txt), self hosted so the canvas text in the
        3D scene looks the same on every headset instead of falling back to Roboto */
+    @font-face {
+      font-family: 'UrbanistVR';
+      src: url('assets/vr/fonts/urbanist-latin-wght-normal.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: block;
+    }
     @font-face {
       font-family: 'InterVR';
       src: url('assets/vr/fonts/inter-latin-wght-normal.woff2') format('woff2');
@@ -269,7 +276,19 @@
     @media (prefers-reduced-motion: reduce) {
       .vr-overlay, .vr-hud, .vr-btn { transition: none; }
     }
-  </style>
+      /* Preview rooms (?room=a|b|c): the site's Luminous look for the 2D layer too */
+    html[data-room] body, html[data-room] .vr-card, html[data-room] button, html[data-room] a { font-family: 'UrbanistVR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    html[data-room] .vr-card { border-radius: 28px; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+    html[data-room="b"] .vr-card, html[data-room="c"] .vr-card { background: rgba(255, 255, 255, 0.62) !important; border: 1px solid rgba(255, 255, 255, 0.8) !important; color: #1c1b22; box-shadow: 0 24px 60px rgba(42, 36, 51, 0.14) !important; }
+    html[data-room="a"] .vr-card { background: rgba(18, 22, 36, 0.62) !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; color: #f2f3f7; }
+    html[data-room] .vr-card h1, html[data-room] .vr-card h1 span { font-weight: 300 !important; letter-spacing: -0.03em; background: none !important; -webkit-text-fill-color: currentColor !important; color: inherit !important; }
+    html[data-room="b"] .vr-card p, html[data-room="c"] .vr-card p { color: #5b5966 !important; }
+    html[data-room="a"] .vr-card p { color: #a2a7b5 !important; }
+    html[data-room] .vr-btn, html[data-room] .vr-pill { font-weight: 500 !important; }
+    html[data-room] .vr-btn--primary, html[data-room] .vr-btn--primary:hover, html[data-room] .vr-pill--accent { background: #1c1b22 !important; color: #fff !important; box-shadow: none !important; }
+    html[data-room="a"] .vr-btn--primary, html[data-room="a"] .vr-btn--primary:hover, html[data-room="a"] .vr-pill--accent { background: #f2f3f7 !important; color: #1c1b22 !important; }
+    html[data-room] .vr-btn:active { transform: scale(0.97); }
+</style>
   <!-- Privacy friendly visit counts (no cookies): https://rabiatsadiq.goatcounter.com -->
   <script data-goatcounter="https://rabiatsadiq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
