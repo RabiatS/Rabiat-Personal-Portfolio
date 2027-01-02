@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@200..700&display=swap">
 <style>
   :root {
-    color-scheme: light;
+    color-scheme: only light;
     --ground: #eceaf0; --ink: #1c1b22; --ink-2: #4f4d58; --glass: rgba(255, 255, 255, 0.5); --edge: rgba(255, 255, 255, 0.8);
     --line: rgba(28, 27, 34, 0.12); --lift: 0 18px 44px rgba(40, 32, 60, 0.12);
     --glow-a: #a597e6; --glow-b: #e05ad6; --eye: #ffffff;
@@ -210,7 +210,7 @@
       d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
       var u = Math.min(W / 13, (H * 0.42) / 4.6), ox = W / 2 - u * 6.5 + u * 0.2, oy = Math.max(84, H * 0.12);
       stars = []; lines = []; var key = {};
-      function star(x, y) { var k2 = x.toFixed(1) + ',' + y.toFixed(1); if (key[k2] != null) return key[k2]; stars.push({ hx: x, hy: y, x: x, y: y, vx: 0, vy: 0, r: 2 + Math.random() * 1.4, p: Math.random() * 6 }); return (key[k2] = stars.length - 1); }
+      function star(x, y) { var k2 = x.toFixed(1) + ',' + y.toFixed(1); if (key[k2] != null) return key[k2]; stars.push({ hx: x, hy: y, x: x, y: y, vx: 0, vy: 0, r: 2.6 + Math.random() * 1.6, p: Math.random() * 6 }); return (key[k2] = stars.length - 1); }
       '404'.split('').forEach(function (ch, gi) {
         G[ch].forEach(function (stroke) {
           var prev = null;
@@ -231,13 +231,13 @@
       g.lineWidth = 1; g.strokeStyle = ink;
       for (i = 0; i < lines.length; i++) {
         var a = stars[lines[i][0]], b = stars[lines[i][1]];
-        g.globalAlpha = 0.28; g.setLineDash(a.missing || b.missing ? [3, 5] : []);
+        g.globalAlpha = 0.4; g.setLineDash(a.missing || b.missing ? [3, 5] : []);
         g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
       }
       g.setLineDash([]);
       for (i = 0; i < stars.length; i++) {
         st = stars[i];
-        if (st.missing) { g.globalAlpha = 0.5; g.setLineDash([2, 3]); g.beginPath(); g.arc(st.x, st.y, 7, 0, 7); g.stroke(); g.setLineDash([]); continue; }
+        if (st.missing) { g.globalAlpha = 0.75; g.setLineDash([3, 4]); g.beginPath(); g.arc(st.x, st.y, 11, 0, 7); g.stroke(); g.setLineDash([]); g.font = '500 13px Urbanist, system-ui, sans-serif'; g.fillStyle = ink; g.globalAlpha = 0.7; g.fillText('your page was here', st.x + 18, st.y + 4); continue; }
         g.globalAlpha = reduce ? 0.9 : 0.7 + 0.3 * Math.sin(t / 700 + st.p); g.fillStyle = ink; g.beginPath(); g.arc(st.x, st.y, st.r, 0, 7); g.fill();
       }
       g.globalAlpha = 1;
