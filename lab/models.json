@@ -74,6 +74,7 @@
     },
     {
       "slug": "moonshine",
+      "preview": { "video": "previews/moonshine.mp4", "poster": "previews/moonshine.jpg" },
       "name": "Moonshine",
       "maker": "Moonshine AI",
       "kind": "Audio",
@@ -416,6 +417,7 @@
     },
     {
       "slug": "leaf-search",
+      "preview": { "video": "previews/leaf-search.mp4", "poster": "previews/leaf-search.jpg" },
       "name": "mdbr-leaf-ir",
       "maker": "MongoDB",
       "kind": "Language",
@@ -513,6 +515,7 @@
     },
     {
       "slug": "dpdfnet",
+      "preview": { "video": "previews/dpdfnet.mp4", "poster": "previews/dpdfnet.jpg" },
       "name": "DPDFNet",
       "maker": "Ceva",
       "kind": "Audio",
@@ -550,6 +553,7 @@
     },
     {
       "slug": "chronos-2",
+      "preview": { "video": "previews/chronos-2.mp4", "poster": "previews/chronos-2.jpg" },
       "name": "Chronos-2",
       "maker": "Amazon",
       "kind": "Data",
@@ -712,6 +716,7 @@
     },
     {
       "slug": "audioseal",
+      "preview": { "video": "previews/audioseal.mp4", "poster": "previews/audioseal.jpg" },
       "name": "AudioSeal",
       "maker": "Meta",
       "kind": "Audio",
