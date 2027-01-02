@@ -84,12 +84,12 @@ html[data-kit-look] code, html[data-kit-look] .code { border-radius: 6px; }
 
 /* Light notes (a and b in light mode): the panel, header, overview and drawer go light; the stage stays a dark screen */
 html[data-kit-look="b"]:not(.dark) {
-  color-scheme: light;
+  color-scheme: only light;
   --bg: #eceaf0; --bg: oklch(0.938 0.010 300);
 }
 html[data-kit-look="b"]:not(.dark) body { background: var(--bg); }
 html[data-kit-look="b"]:not(.dark) :is(.k-top, .k-side, .k-over, .k-drawer, .pop) {
-  color-scheme: light;
+  color-scheme: only light;
   --surface: rgba(255, 255, 255, 0.6); --surface-2: rgba(28, 27, 34, 0.05); --sheet: #f6f5f9;
   --border: rgba(28, 27, 34, 0.1); --border-strong: rgba(28, 27, 34, 0.16); --edge: rgba(255, 255, 255, 0.8);
   --text: #1c1b22; --text-2: #2c2a33; --muted: #4f4d58; --subtle: #6a6874;

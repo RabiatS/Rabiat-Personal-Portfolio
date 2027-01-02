@@ -65,7 +65,7 @@ window.applyGlassLevel = function (value) {
     const dark = mode === 'dark';
     document.documentElement.classList.toggle('dark', dark);
     document.body.classList.toggle('dark', dark);
-    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'only light';
     localStorage.setItem('theme', dark ? 'dark' : 'light');
     window.dispatchEvent(new CustomEvent('rainbowMode', { detail: { enabled: false } }));
     // Readable brand tokens depend on the page background, re-derive them.
@@ -570,7 +570,7 @@ window.applyGlassLevel = function (value) {
     root.classList.toggle('plain-mode--rabiat', rabiat);
     root.classList.toggle('dark', rabiat);
     document.body.classList.toggle('dark', rabiat);
-    root.style.colorScheme = rabiat ? 'dark' : 'light';
+    root.style.colorScheme = rabiat ? 'dark' : 'only light';
     plainCursorTrailColor = rabiat ? RABIAT_TRAIL : '#000000';
 
     const primary = rabiat ? '#D62828' : '#000000';
