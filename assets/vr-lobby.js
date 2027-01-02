@@ -22,6 +22,8 @@ const DEG = Math.PI / 180;
 const ROOM = (/[?&]room=([abc])/.exec(location.search) || [])[1] || '';
 const FONT_FAMILY = ROOM ? 'UrbanistVR' : 'InterVR';
 const W_HEAD = ROOM ? 300 : 800;
+// Preview: ?layout=1|2|3 rearranges the room (stage, mural, constellation)
+const LAYOUT = +((/[?&]layout=([123])/.exec(location.search) || [])[1] || 0);
 const FONT = `${FONT_FAMILY}, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`;
 const FONT_WEIGHTS = ROOM ? [300, 400, 500, 600, 700] : [400, 500, 600, 700, 800];
 const NATIVE_TRACK = typeof CanvasRenderingContext2D !== 'undefined' && 'letterSpacing' in CanvasRenderingContext2D.prototype;
@@ -73,6 +75,7 @@ function roomTheme(t) {
     floor: [0.84, 0.835, 0.86], grid: [0.42, 0.41, 0.46], neb: 0, mode: 3, gridAmt: 1,
     glassA: [0.97, 0.97, 0.98], glassB: [0.93, 0.93, 0.95], glassAlpha: [0.7, 0.78], edge: 0.6, glow: 0.06, sheen: 0.04,
   });
+  t.onFill = t.dark ? '#1c1b22' : '#ffffff';
   return t;
 }
 function readTheme() {
@@ -322,7 +325,7 @@ function runOps(ctx, s, ops, pal) {
       ctx.stroke();
       drawText(ctx, { str: o.str, x: o.x + o.w / 2, y: o.y + o.h / 2 + o.size * 0.36, size: o.size, weight: 500, color: pal.chipText, align: 'center' }, s);
     } else if (o.t === 'rule') {
-      ctx.fillStyle = pal.rule;
+      ctx.fillStyle = o.color || pal.rule;
       ctx.fillRect(o.x * s, o.y * s, Math.max(1, o.w * s), Math.max(1, (o.h || 0.002) * s));
     } else if (o.t === 'dot') {
       ctx.beginPath();
@@ -670,7 +673,10 @@ function makeStyles(pal) {
       hoverTint: v4(pal.hoverTint, pal.dark ? 0.32 : 0.98),
       edge: pal.dark ? 0.3 : 0.36, ...edge, ...glow(0.0),
     },
-    primary: {
+    primary: ROOM ? {
+      fillA: v4(pal.dark ? [0.95, 0.953, 0.97] : [0.11, 0.106, 0.133], 1), fillB: v4(pal.dark ? [0.95, 0.953, 0.97] : [0.11, 0.106, 0.133], 1), gradX: 1,
+      edge: 0.2, edgeA: v3([1, 1, 1]), edgeB: v3([1, 1, 1]), ...glow(0.06),
+    } : {
       fillA: v4(pal.p, 1), fillB: v4(pal.a, 1), gradX: 1,
       edge: 0.35, edgeA: v3([1, 1, 1]), edgeB: v3([1, 1, 1]), ...glow(pal.dark ? 0.28 : 0.2),
     },
@@ -1146,10 +1152,26 @@ function buildEnvironment(renderer, scene, pal) {
 // Mascot: the homepage headset, scaled down, with shader eyes
 // ---------------------------------------------------------------------------
 const EYES_FS = /* glsl */`
-uniform vec2 uLook; uniform float uLid; uniform float uHappy; uniform vec3 uIris; uniform vec3 uGlow;
+uniform vec2 uLook; uniform float uLid; uniform float uHappy; uniform vec3 uIris; uniform vec3 uGlow; uniform float uLed;
 varying vec2 vUv;
+float sdCapsule(vec2 p, float h, float r) { p.y -= clamp(p.y, -h, h); return length(p) - r; }
 vec3 eye(vec2 p, float cx) {
   vec2 c = vec2(cx + uLook.x * 30.0, 128.0 + uLook.y * 22.0);
+  if (uLed > 0.5) {
+    // White LED capsule with a soft tinted glow; a blink squashes it, happy turns it into an arc
+    vec2 q = p - c;
+    float hh = 38.0 * (1.0 - uLid * 0.92);
+    float d = sdCapsule(q, hh, 20.0);
+    if (uHappy > 0.02) {
+      vec2 a = q - vec2(0.0, -26.0);
+      float ring = abs(length(a) - 44.0) - 9.0;
+      ring = max(ring, a.y + 6.0);
+      d = mix(d, ring, clamp(uHappy * 2.2, 0.0, 1.0));
+    }
+    float core = 1.0 - smoothstep(-1.2, 1.2, d);
+    float glow = exp(-max(d, 0.0) / 16.0) * 0.55;
+    return vec3(1.0) * core + uGlow * glow * (1.0 - core);
+  }
   float d = length(p - c) / 92.0;
   vec3 col; float a;
   if (d < 0.18) { col = mix(vec3(1.0), uIris, d / 0.18); a = 1.0; }
@@ -1212,7 +1234,7 @@ function buildMascot(renderer, pal) {
     blending: THREE.AdditiveBlending,
     uniforms: {
       uLook: { value: new THREE.Vector2() }, uLid: { value: 0 }, uHappy: { value: 0 },
-      uIris: { value: v3(pal.a) }, uGlow: { value: v3(mixRgb(pal.p, pal.a, 0.5)) },
+      uIris: { value: v3(pal.a) }, uGlow: { value: v3(ROOM ? mixRgb(mixRgb(pal.p, pal.a, 0.5), [1, 1, 1], 0.35) : mixRgb(pal.p, pal.a, 0.5)) }, uLed: { value: ROOM ? 1 : 0 },
     },
   });
   // In front of the visor glass (front face at z 0.29) so the shell never cuts the eyes off
@@ -1297,7 +1319,7 @@ function buildMascot(renderer, pal) {
           if (state.blinkT > 0.15) { state.blinkT = -1; state.lid = 0; state.nextBlink = t + 2 + Math.random() * 3; }
         }
       }
-      state.happy += (happyTarget * 0.45 - state.happy) * damp(12, dt);
+      state.happy += (happyTarget * (ROOM ? 1 : 0.45) - state.happy) * damp(12, dt);
       eyeMat.uniforms.uLid.value = state.lid;
       eyeMat.uniforms.uHappy.value = state.happy;
     },
@@ -1561,6 +1583,7 @@ function lookAtPanel(panel) {
 const arcDeg = (m, r = R) => (m / r) / DEG;
 
 function buildUI() {
+  if (LAYOUT) return buildLayout(LAYOUT);
   const { data, projects } = content;
   const byId = new Map(projects.map((p) => [p.id, p]));
   const HERO_W = 1.84;
@@ -1773,6 +1796,314 @@ function buildUI() {
       addA11y(p, 'tool', soundLabel());
     } else addA11y(p, n.action ? 'tool' : 'nav', n.label, n.action ? null : n);
   });
+}
+
+// ---------------------------------------------------------------------------
+// Redesigned layouts (preview, ?layout=1|2|3)
+// 1 Stage: one big project in front, a filmstrip to pick from, intro left, experience right
+// 2 Mural: one wall that reads left to right, like the homepage: intro, a row of work, experience
+// 3 Constellation: the intro floats in front, projects float around you at different heights and depths
+// ---------------------------------------------------------------------------
+function layoutIntro(d, pal, w, size = 0.13) {
+  const ops = [];
+  let y = 0;
+  ops.push(text(d.eyebrow, 0, base(y, SZ.label), SZ.label, { weight: 500, color: pal.eyebrow }));
+  y += SZ.label * 1.4 + 0.03;
+  const hs = Math.min(fitSize(d.name, W_HEAD, size, 0.07, w, TR.display), fitSize(d.headline, W_HEAD, size, 0.07, w, TR.display));
+  ops.push(text(d.name, 0, base(y, hs, 1.08), hs, { weight: W_HEAD, color: pal.heading, track: TR.display }));
+  y += hs * 1.08;
+  ops.push(text(d.headline, 0, base(y, hs, 1.08), hs, { weight: W_HEAD, color: pal.lead, track: TR.display }));
+  y += hs * 1.08 + 0.05;
+  for (const l of wrap(d.lead, SZ.body, 400, w, 4)) {
+    ops.push(text(l, 0, base(y, SZ.body, 1.5), SZ.body, { color: pal.lead }));
+    y += SZ.body * 1.5;
+  }
+  return { w, h: y + 0.05, ops };
+}
+
+// Image first: the picture fills the tile, the words sit quietly underneath
+function layoutTile(item, project, pal, w, h, selected) {
+  const pad = 0.026;
+  const iw = w - pad * 2;
+  const ts = 0.058;
+  const textH = ts * 1.2 + 0.052 * 1.3 + 0.03;
+  const imgH = h - pad * 2 - textH;
+  const ops = [{ t: 'img', entry: loadImage(project.image), x: pad, y: pad, w: iw, h: imgH, r: 0.03, label: project.title }];
+  let y = pad + imgH + 0.022;
+  ops.push(text(ellipsize(item.title, ts, 500, iw, -0.01), pad, base(y, ts, 1.2), ts, { weight: 500, color: pal.text, track: -0.01 }));
+  y += ts * 1.2;
+  ops.push(text(ellipsize(item.line, 0.046, 400, iw), pad, base(y, 0.046, 1.3), 0.046, { color: pal.muted }));
+  if (selected) ops.push({ t: 'rule', x: pad, y: h - 0.012, w: iw, h: 0.006, color: css(mixRgb(pal.p, pal.a, 0.5)) });
+  return ops;
+}
+
+function layoutStage(entry, pal, w, h) {
+  const pad = 0.05;
+  const imgW = w * 0.56;
+  const ops = [];
+  if (!entry) return ops;
+  const { item, project } = entry;
+  ops.push({ t: 'img', entry: loadImage(project.image), x: pad, y: pad, w: imgW - pad, h: h - pad * 2, r: 0.04, label: project.title });
+  const tx = imgW + 0.05;
+  const tw = w - tx - pad;
+  let y = pad + 0.02;
+  const hs = fitSize(item.title, W_HEAD, 0.13, 0.08, tw, TR.display);
+  for (const l of wrap(item.title, hs, W_HEAD, tw, 2, TR.display)) { ops.push(text(l, tx, base(y, hs, 1.08), hs, { weight: W_HEAD, color: pal.heading, track: TR.display })); y += hs * 1.08; }
+  y += 0.03;
+  for (const l of wrap(item.line, SZ.body, 400, tw, 3)) { ops.push(text(l, tx, base(y, SZ.body, 1.45), SZ.body, { color: pal.lead })); y += SZ.body * 1.45; }
+  y += 0.03;
+  const chips = chipRow((project.tags || []).slice(0, 3), tx, y, tw, SZ.tag);
+  ops.push(...chips.ops);
+  return ops;
+}
+
+function featuredEntries() {
+  const { data, projects } = content;
+  const byId = new Map(projects.map((p) => [p.id, p]));
+  return data.featured.items
+    .map((it) => {
+      const p = byId.get(it.id);
+      if (!p) return null;
+      return { item: it, project: { ...p, image: (p.images || [])[0] || '', tags: (p.tags || []).filter((t) => t !== 'Personal') } };
+    })
+    .filter(Boolean);
+}
+
+// Every project is on screen at once, so the gallery is a single page
+function singlePageGallery(featured, cards, onShow) {
+  gallery = { featured, cards, perPage: featured.length, pages: 1, page: 0, sel: 0, showPage: () => onShow && onShow() };
+  cards.forEach((card, i) => {
+    const entry = featured[i];
+    card.entry = entry;
+    card.visible = !!entry;
+    if (card.a11y) card.a11y.textContent = entry ? `Project: ${entry.item.title}. ${entry.item.line}` : '';
+    const img = entry && loadImage(entry.project.image);
+    if (img && !img.ok && !img.failed) img.waiters.push(() => card.repaint());
+  });
+}
+
+function sectionLabel(str, theta, y, group, key, r = R, align = 'left') {
+  const w = mw(str, SZ.label, 500) + 0.04;
+  return new Panel({
+    parent: group, group, key, theta: align === 'left' ? theta + arcDeg(w / 2, r) : theta, y, r, w, h: 0.09, margin: 0.01, style: styles.label,
+    paint: (ctx, s) => runOps(ctx, s, [text(str, 0.0, 0.066, SZ.label, { weight: 500, color: pal.muted })], pal),
+  });
+}
+
+function ctaButtons(parentPanel, data, x0, y0, maxW, size = SZ.label) {
+  const gap = 0.03;
+  let x = x0;
+  let y = y0;
+  data.ctas.forEach((c) => {
+    const l = layoutButton(c.label, c.icon, pal, c.primary, size);
+    if (x + l.w > x0 + maxW) { x = x0; y -= l.h + gap; }
+    const p = new Panel({
+      parent: parentPanel, key: `cta:${c.label}`, theta: arcDeg(x + l.w / 2), y: y - l.h / 2, w: l.w, h: l.h, radius: l.h / 2, margin: 0.04, lift: 0.02,
+      style: c.primary ? styles.primary : styles.button, paint: (ctx, s) => runOps(ctx, s, l.ops, pal), onSelect: () => go(c), label: c.label,
+    });
+    addA11y(p, 'cta', c.label, c);
+    x += l.w + gap;
+  });
+}
+
+function buildDock(dockY, DR = 2.0) {
+  const { data } = content;
+  const tools = [
+    { label: 'Recenter', icon: 'recenter', action: () => recenter() },
+    { label: 'Sound', icon: 'sound', toggle: true, action: () => toggleSound() },
+  ];
+  const items = [...(data.nav || []), { divider: true }, ...tools];
+  const itemH = 0.15;
+  const dockPad = 0.016;
+  const labelSize = 0.042;
+  const widthOf = (n) => (n.divider ? 0.03 : Math.max(0.18, mw(n.toggle ? 'Muted' : n.label, labelSize, 500) + 0.07));
+  const dockW = items.reduce((sum, n) => sum + widthOf(n), 0) + (items.length - 1) * 0.008 + dockPad * 2;
+  const dockH = itemH + dockPad * 2;
+  let dx = dockPad - dockW / 2;
+  const dockOps = [];
+  items.forEach((n) => { if (n.divider) dockOps.push({ t: 'rule', x: dx + dockW / 2 + 0.014, y: dockPad + 0.04, w: 0.0022, h: itemH - 0.08 }); dx += widthOf(n) + 0.008; });
+  const dock = new Panel({
+    parent: groups.dock, group: groups.dock, key: 'dock', theta: 0, y: dockY, r: DR, w: dockW, h: dockH, radius: dockH / 2, margin: 0.06,
+    style: styles.glass, paint: (ctx, s) => runOps(ctx, s, dockOps, pal),
+  });
+  dx = dockPad - dockW / 2;
+  items.forEach((n) => {
+    const iw = widthOf(n);
+    const cx = dx + iw / 2;
+    dx += iw + 0.008;
+    if (n.divider) return;
+    const icon = 0.05;
+    const p = new Panel({
+      parent: dock, key: `dock:${n.label}`, theta: arcDeg(cx, DR), y: 0, w: iw, h: itemH, radius: itemH / 2, margin: 0.02, lift: 0.012, style: styles.ghost,
+      paint: (ctx, s) => {
+        const name = n.toggle ? (sound.on ? 'sound' : 'mute') : n.icon;
+        const label = n.toggle ? (sound.on ? 'Sound' : 'Muted') : n.label;
+        runOps(ctx, s, [
+          { t: 'icon', name, x: (iw - icon) / 2, y: 0.024, size: icon, color: pal.text, weight: 1.6 },
+          text(label, iw / 2, 0.126, fitSize(label, 500, labelSize, 0.034, iw - 0.024), { weight: 500, color: pal.muted, align: 'center' }),
+        ], pal);
+      },
+      onSelect: () => (n.action ? n.action() : go(n)), label: n.label,
+    });
+    if (n.toggle) { gallery.soundItem = p; addA11y(p, 'tool', soundLabel()); } else addA11y(p, n.action ? 'tool' : 'nav', n.label, n.action ? null : n);
+  });
+}
+
+function experiencePanel(theta, yTop, w, group, glass = true) {
+  const { data } = content;
+  const exp = layoutExperience(data.experience, pal, w);
+  new Panel({
+    parent: group, group, key: 'experience', theta, y: yTop - exp.h / 2, w, h: exp.h, radius: 0.06, margin: 0.06,
+    style: glass ? styles.glass : styles.label, paint: (ctx, s) => runOps(ctx, s, exp.ops, pal),
+  });
+  return exp.h;
+}
+
+function labTiles(thetaOf, y, w, h, group) {
+  (content.data.labs || []).slice(0, 2).forEach((lab, i) => {
+    const entry = loadImage(lab.image);
+    const tile = new Panel({
+      parent: group, group, key: `lab:${lab.title}`, theta: thetaOf(i), y, w, h, radius: 0.05, margin: 0.06, style: styles.card,
+      paint: (ctx, s) => runOps(ctx, s, layoutLabTile(lab, pal, w, h), pal), onSelect: () => go(lab), label: lab.title,
+    });
+    if (entry && !entry.ok) entry.waiters.push(() => tile.repaint());
+    addA11y(tile, 'lab', `${lab.title}: ${lab.line}`, lab);
+  });
+}
+
+function buildLayout(kind) {
+  const { data } = content;
+  const featured = featuredEntries();
+  const cards = [];
+
+  if (kind === 1) {
+    // ----- Stage -----
+    const SW = 1.72, SH = 0.92, SY = 1.62;
+    const stage = new Panel({
+      parent: groups.hero, group: groups.hero, key: 'stage', theta: 0, y: SY, w: SW, h: SH, radius: 0.07, margin: 0.07, style: styles.glass,
+      paint: (ctx, s) => runOps(ctx, s, layoutStage(featured[gallery ? gallery.sel : 0], pal, SW, SH), pal),
+    });
+    const open = layoutButton('Open project', 'rocket', pal, true, SZ.label);
+    const openBtn = new Panel({
+      parent: stage, key: 'stage:open', theta: arcDeg(SW / 2 - 0.05 - open.w / 2), y: -SH / 2 + 0.05 + open.h / 2, w: open.w, h: open.h, radius: open.h / 2, margin: 0.04, lift: 0.02,
+      style: styles.primary, paint: (ctx, s) => runOps(ctx, s, open.ops, pal), onSelect: () => openDetail(gallery.sel, 'card'), label: 'Open project',
+    });
+    addA11y(openBtn, 'cta', 'Open project');
+    mascot.root.position.set(0, SY + SH / 2 + 0.24, -R + 0.17);
+    // Filmstrip: pick a project, pick it again to open it
+    const TW = 0.3, TH = 0.36, G = 0.03, TR2 = 2.0;
+    const stripY = SY - SH / 2 - 0.1 - TH / 2;
+    const total = featured.length * TW + (featured.length - 1) * G;
+    featured.forEach((f, i) => {
+      const x = -total / 2 + i * (TW + G) + TW / 2;
+      const card = new Panel({
+        parent: groups.hero, group: groups.hero, key: `card:${i}`, theta: arcDeg(x, TR2), y: stripY, r: TR2, w: TW, h: TH, radius: 0.04, margin: 0.05, style: styles.card,
+        paint: (ctx, s, self) => { if (self.entry) runOps(ctx, s, layoutTile(self.entry.item, self.entry.project, pal, TW, TH, gallery && gallery.sel === i), pal); },
+        onSelect: () => {
+          if (gallery.sel === i) { openDetail(i, 'card'); return; }
+          const prev = gallery.sel; gallery.sel = i;
+          cards[prev].repaint(); card.repaint(); stage.repaint();
+          if (!REDUCE) { stage.fade = 0.35; }
+          tick('click');
+        },
+      });
+      cards.push(card);
+      addA11y(card, 'card', '');
+    });
+    singlePageGallery(featured, cards, () => stage.repaint());
+    featured.forEach((f) => { const img = loadImage(f.project.image); if (img && !img.ok && !img.failed) img.waiters.push(() => stage.repaint()); });
+    // Intro on the left, experience on the right
+    const IW = 0.92;
+    const side = arcDeg(SW / 2) + arcDeg(0.1) + arcDeg(IW / 2);
+    const intro = layoutIntro(data.hero, pal, IW - 0.12, 0.11);
+    const ctaH = SZ.label * 2.8 * 2 + 0.03;
+    const IH = Math.max(SH, intro.h + ctaH + 0.16);
+    const introPanel = new Panel({
+      parent: groups.left, group: groups.left, key: 'hero', theta: -side, y: SY + (SH - IH) / 2 * 0, w: IW, h: IH, radius: 0.07, margin: 0.07, style: styles.glass,
+      paint: (ctx, s) => runOps(ctx, s, intro.ops.map((o) => ({ ...o, x: (o.x || 0) + 0.06, y: (o.y || 0) + 0.07 })), pal),
+    });
+    ctaButtons(introPanel, data, -IW / 2 + 0.06, -IH / 2 + 0.06 + ctaH, IW - 0.12, 0.046);
+    const expH = experiencePanel(side, SY + IH / 2, IW, groups.right);
+    const labH = IH - expH - 0.05;
+    if (labH > 0.3) labTiles((i) => side + (i ? 1 : -1) * arcDeg((IW - 0.05) / 4 + 0.0125), SY + IH / 2 - expH - 0.05 - labH / 2, (IW - 0.05) / 2, labH, groups.right);
+    buildDock(Math.min(0.5, stripY - TH / 2 - 0.2), 1.9);
+    return;
+  }
+
+  if (kind === 2) {
+    // ----- Mural: one wall, read left to right -----
+    const RW = 2.4;
+    const TW = 0.4, TH = 0.6, G = 0.045, Y = 1.5;
+    const total = featured.length * TW + (featured.length - 1) * G;
+    const half = arcDeg(total / 2, RW);
+    sectionLabel(data.featured.title, -half, Y + TH / 2 + 0.09, groups.hero, 'head:featured', RW);
+    featured.forEach((f, i) => {
+      const x = -total / 2 + i * (TW + G) + TW / 2;
+      const card = new Panel({
+        parent: groups.hero, group: groups.hero, key: `card:${i}`, theta: arcDeg(x, RW), y: Y, r: RW, w: TW, h: TH, radius: 0.045, margin: 0.06, style: styles.card,
+        paint: (ctx, s, self) => { if (self.entry) runOps(ctx, s, layoutTile(self.entry.item, self.entry.project, pal, TW, TH), pal); },
+        onSelect: () => openDetail(i, 'card'),
+      });
+      cards.push(card);
+      addA11y(card, 'card', '');
+    });
+    singlePageGallery(featured, cards);
+    mascot.root.position.set(0, Y + TH / 2 + 0.34, -RW + 0.2);
+    // Intro floats on the wall before the work, no glass behind it
+    const IW = 1.15;
+    const intro = layoutIntro(data.hero, pal, IW, 0.14);
+    const ctaH = SZ.label * 2.8 * 2 + 0.03;
+    const introTheta = -half - arcDeg(0.16, RW) - arcDeg(IW / 2, RW);
+    const introPanel = new Panel({
+      parent: groups.left, group: groups.left, key: 'hero', theta: introTheta, y: Y + 0.05, r: RW, w: IW, h: intro.h + ctaH + 0.04, margin: 0.02, style: styles.label,
+      paint: (ctx, s) => runOps(ctx, s, intro.ops, pal),
+    });
+    ctaButtons(introPanel, data, -IW / 2, -(intro.h + ctaH + 0.04) / 2 + ctaH, IW, 0.05);
+    // Experience after the work, as a quiet list on the wall
+    const EW = 1.0;
+    const expTheta = half + arcDeg(0.16, RW) + arcDeg(EW / 2, RW);
+    sectionLabel(data.experience.title, expTheta - arcDeg(EW / 2, RW), Y + TH / 2 + 0.09, groups.right, 'head:experience', RW);
+    const exp = layoutExperience(data.experience, pal, EW);
+    new Panel({
+      parent: groups.right, group: groups.right, key: 'experience', theta: expTheta, y: Y + TH / 2 - exp.h / 2, r: RW, w: EW, h: exp.h, radius: 0.06, margin: 0.04,
+      style: styles.label, paint: (ctx, s) => runOps(ctx, s, exp.ops, pal),
+    });
+    labTiles((i) => expTheta + (i ? 1 : -1) * arcDeg(EW / 4 + 0.012, RW), Y + TH / 2 - exp.h - 0.05 - 0.2, EW / 2 - 0.024, 0.4, groups.right);
+    buildDock(0.62, 1.9);
+    return;
+  }
+
+  // ----- Constellation -----
+  const IW = 1.5;
+  const intro = layoutHero(data.hero, pal, IW);
+  const introPanel = new Panel({
+    parent: groups.hero, group: groups.hero, key: 'hero', theta: 0, y: 1.5, w: IW, h: intro.h, margin: 0.02, style: styles.label,
+    paint: (ctx, s) => runOps(ctx, s, intro.ops, pal),
+  });
+  mascot.root.position.set(0, 1.5 + intro.h / 2 + 0.24, -R + 0.17);
+  const ctaW = data.ctas.reduce((sum, c) => sum + layoutButton(c.label, c.icon, pal, c.primary, 0.05).w + 0.03, -0.03);
+  ctaButtons(introPanel, data, -ctaW / 2, intro.h / 2 - intro.buttonsTop, IW, 0.05);
+  const TW = 0.5, TH = 0.58;
+  featured.forEach((f, i) => {
+    const sideSign = i % 2 ? 1 : -1;
+    const k = (i / 2) | 0;
+    const theta = sideSign * (31 + k * 15.5);
+    const y = k % 2 ? 1.2 : 1.82;
+    const r = k % 2 ? 2.35 : 2.15;
+    const card = new Panel({
+      parent: sideSign < 0 ? groups.left : groups.right, group: sideSign < 0 ? groups.left : groups.right, key: `card:${i}`, theta, y, r, w: TW, h: TH, radius: 0.05, margin: 0.06, style: styles.card,
+      paint: (ctx, s, self) => { if (self.entry) runOps(ctx, s, layoutTile(self.entry.item, self.entry.project, pal, TW, TH), pal); },
+      onSelect: () => openDetail(i, 'card'),
+    });
+    cards.push(card);
+    addA11y(card, 'card', '');
+  });
+  singlePageGallery(featured, cards);
+  const EW = 1.0;
+  sectionLabel(data.experience.title, 98, 2.02, groups.right, 'head:experience');
+  const expH = experiencePanel(98 + arcDeg(EW / 2), 1.95, EW, groups.right);
+  labTiles((i) => -(98 + arcDeg(0.25)) - i * arcDeg(0.55), 1.5, 0.5, 0.56, groups.left);
+  buildDock(0.62, 1.9);
 }
 
 function rebuildUI() {
