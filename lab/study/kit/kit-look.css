@@ -162,3 +162,29 @@ html[data-kit-look] .k-stage .k-inner { animation: kl-fade 350ms var(--ease-out)
 html[data-kit-look] .card::before, html[data-kit-look] details.more summary::before { text-transform: none; letter-spacing: 0; }
 html[data-kit-look] .card.tip::before, html[data-kit-look] .card.deep::before, html[data-kit-look] .card.try::before { font: 600 13px var(--f-display); letter-spacing: 0; text-transform: none; }
 html[data-kit-look] .check { font: 400 14px var(--f-body); }
+
+/* Quiz answers. No coloured boxes: meaning comes from a tick or a cross and the words "Right." or "Not quite.",
+   in the page's own ink. */
+html[data-quiz] .choices { counter-reset: q; gap: 0; }
+html[data-quiz] .choice { counter-increment: q; position: relative; display: flex; align-items: center; gap: 14px; width: 100%; background: none; border: 0; border-radius: 0; padding: 14px 4px; color: var(--text); transition: opacity 0.3s var(--ease-out), color 0.2s; }
+html[data-quiz] .choice::before { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 500 13px/1 var(--f-display); transition: background-color 0.3s var(--ease-out), color 0.3s, border-color 0.3s, transform 0.4s var(--spring); }
+html[data-quiz] .choice.right, html[data-quiz] .choice.wrong { background: none; border-color: transparent; }
+html[data-quiz] .choice:disabled:not(.right):not(.wrong) { opacity: 0.45; }
+html[data-quiz] .fb, html[data-quiz] .fb.ok, html[data-quiz] .fb.bad, html[data-quiz] .fb.neutral { background: none; border-radius: 0; padding: 6px 4px 2px; font-size: 15.5px; line-height: 1.5; color: var(--text-2); }
+html[data-quiz] .fb b { color: var(--text); font-weight: 600; }
+html[data-quiz] .k-nx .btn { background: none; border: 0; color: var(--text); padding: 6px 4px; font-weight: 600; }
+html[data-quiz] .k-nx .btn::after { content: ' \2192'; display: inline-block; transition: transform 0.3s var(--ease-out); }
+html[data-quiz] .k-nx .btn:hover:not(:disabled) { background: none; }
+html[data-quiz] .k-nx .btn:hover::after { transform: translateX(3px); }
+
+/* Ticks: answers are rows on hairlines; the right one gets a solid ink tick, your miss a cross. */
+html[data-quiz="1"] .choice { border-top: 1px solid var(--border); }
+html[data-quiz="1"] .choice:last-child { border-bottom: 1px solid var(--border); }
+html[data-quiz="1"] .choice::before { content: ''; border: 1.5px solid var(--border-strong); }
+html[data-quiz="1"] .choice:hover:not(:disabled)::before { border-color: var(--text); }
+html[data-quiz="1"] .choice.right::before { content: '\2713'; background: var(--text); border-color: var(--text); color: var(--bg); transform: scale(1.08); }
+html[data-quiz="1"] .choice.right { font-weight: 600; }
+html[data-quiz="1"] .choice.wrong::before { content: '\2715'; color: var(--text); border-color: var(--text); }
+html[data-quiz="1"] .choice.wrong { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { html[data-quiz] .choice, html[data-quiz] .choice::before { transition: none; } html[data-quiz] .choice.right::before { transform: none; } }
