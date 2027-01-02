@@ -39,6 +39,39 @@
       "type": "Personal"
     },
     {
+      "id": "articurig",
+      "title": "ArticuRig",
+      "subtitle": "Make a 3D character say your line",
+      "category": "Web / 3D Animation",
+      "track": "products",
+      "tags": [
+        "3D",
+        "Web",
+        "Audio",
+        "Personal"
+      ],
+      "description": "A free browser tool for animators. Bring a 3D character and a voice recording, and it moves the jaw, lips, tongue and throat to match. No account, nothing uploaded.",
+      "longDescription": "Most lip sync swaps between a small set of mouth shapes. ArticuRig starts from CHIMERA, an open source model of the human vocal tract by Jameson Hodge, and re-times its movement to a real recording. It fits that movement to any character, through the face shapes it already has or through a rig built from up to nine clicked points, and keeps the character's own skeleton and animations. Sounds land a median of 23 milliseconds from where they are labelled in eight test recordings, against 77 for a plain stretch. It is an early version: English only, tested in Blender and not yet in Unity or Unreal.",
+      "technologies": [
+        "TypeScript",
+        "React",
+        "three.js",
+        "WebAssembly",
+        "Rust",
+        "Blender"
+      ],
+      "github": "https://github.com/RabiatS/articurig",
+      "demo": "https://rabiats.github.io/articurig/",
+      "caseStudy": "case-studies/articurig.html",
+      "status": "in-progress",
+      "images": [
+        "assets/img/projects/articurig/card.jpg"
+      ],
+      "videos": [],
+      "year": "2026",
+      "type": "Personal"
+    },
+    {
       "id": "watch-swipe-surface",
       "title": "watchOS Swipe Surface",
       "subtitle": "The Apple Watch as a touch surface for other Apple devices",

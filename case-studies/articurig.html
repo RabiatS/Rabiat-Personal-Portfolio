@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<script>/* Storage guard: if this browser blocks storage, use an in-memory stand-in so the site still works */(function(){function m(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}['localStorage','sessionStorage'].forEach(function(n){try{var s=window[n];s.setItem('__t','1');s.removeItem('__t')}catch(e){try{Object.defineProperty(window,n,{configurable:true,value:m()})}catch(_){}}})})();</script><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ArticuRig | Rabiat Sadiq</title>
+  <link rel="canonical" href="https://www.rabiatsadiq.com/case-studies/articurig.html" />
+  <meta name="author" content="Rabiat Sadiq" />
+  <meta name="copyright" content="© 2026 Rabiat Sadiq" />
+  <meta name="description" content="ArticuRig is a free browser tool for animators. Bring a 3D character and a voice recording, and it moves the jaw, lips, tongue and throat to match." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <!-- Prevent theme flash & minimalist Rabiat -->
+  <script>
+    (function(){
+      var plain = localStorage.getItem('plainMode') === 'true';
+      var rabiat = localStorage.getItem('plainModeVariant') === 'rabiat';
+      if (plain && rabiat) {
+        document.documentElement.classList.add('plain-mode', 'plain-mode--rabiat', 'dark');
+        document.documentElement.style.colorScheme = 'dark';
+        return;
+      }
+      if (plain) {
+        document.documentElement.classList.add('plain-mode');
+        document.documentElement.style.colorScheme = 'light';
+        return;
+      }
+      var saved = localStorage.getItem('theme');
+      var dark = !saved || saved === 'dark';
+      if (dark) { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=Rajdhani:wght@500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" />
+  <script>try{var d=document.documentElement;d.classList.add('luminous');var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Urbanist:wght@200..700&display=swap';l.setAttribute('data-lum-font','');document.head.appendChild(l);}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/luminous.css" />
+  <link rel="stylesheet" href="../assets/site-next.css" />
+  <link rel="stylesheet" href="../assets/glass.css" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+  <script src="../assets/glass.js" defer></script>
+  <script src="../assets/luminous.js" defer></script>
+  <script src="../assets/eggs.js" defer></script>
+  <script src="../assets/case-study.js" defer></script>
+  <script src="../assets/script.js" defer></script>
+
+  <style>
+    /* ArticuRig project page, on top of the site's case study layout */
+    .cs-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .cs-section[id] { scroll-margin-top: 90px; }
+    .cs-section > ul, .cs-section > ol { padding-left: 22px; margin: 16px 0 0; } .cs-section > :is(ul, ol) li { margin-bottom: 12px; line-height: 1.6; } .cs-section p + p { margin-top: 14px; }
+    .ar-fig img, .ar-fig video { width: 100%; height: auto; display: block; }
+    .ar-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .ar-small { font-size: 15px; line-height: 1.6; color: var(--text-muted); margin-top: 20px; }
+    .ar-stack { margin: 20px 0 0; }
+    .ar-stack div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--border); }
+    .ar-stack dt { font-weight: 600; color: var(--text); }
+    .ar-stack dd { margin: 0; line-height: 1.6; }
+    @media (max-width: 760px) { .ar-two, .ar-stack div { grid-template-columns: minmax(0, 1fr); } .ar-two { gap: 0; } }
+  </style>
+  <!-- Privacy friendly visit counts (no cookies): https://rabiatsadiq.goatcounter.com -->
+  <script data-goatcounter="https://rabiatsadiq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <meta property="og:title" content="ArticuRig: make a 3D character say your line" />
+  <meta property="og:description" content="ArticuRig is a free browser tool for animators. Bring a 3D character and a voice recording, and it moves the jaw, lips, tongue and throat to match." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.rabiatsadiq.com/case-studies/articurig.html" />
+  <meta property="og:image" content="https://www.rabiatsadiq.com/assets/img/projects/articurig/card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="800" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.rabiatsadiq.com/assets/img/projects/articurig/card.jpg" />
+</head>
+<body data-tilt-mode="desktop">
+  <header class="header">
+    <a class="brand" href="../index.html">Rabiat Sadiq</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="home" aria-hidden="true"></span>
+        <span class="nav-text">Home</span>
+      </a>
+      <a href="../projects.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="rocket" aria-hidden="true"></span>
+        <span class="nav-text">Projects</span>
+      </a>
+      <a href="../coursework.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="cap" aria-hidden="true"></span>
+        <span class="nav-text">Coursework</span>
+      </a>
+      <a href="../lab/" class="nav-pill">
+        <span class="nav-icon ico" data-icon="flask" aria-hidden="true"></span>
+        <span class="nav-text">Lab</span>
+      </a>
+      <a href="../cool.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="sparkle" aria-hidden="true"></span>
+        <span class="nav-text">Cool</span>
+      </a>
+      <a href="../contact.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="mail" aria-hidden="true"></span>
+        <span class="nav-text">Contact</span>
+      </a>
+    </nav>
+    <div class="header-controls">
+      <a class="toggle social-link" href="https://www.linkedin.com/in/rabiat-sadiq/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><span class="ico" data-icon="linkedin" aria-hidden="true"></span></a>
+      <button class="toggle" id="funToggle" title="Fun colors" aria-label="Fun colors"><span class="ico" data-icon="palette" aria-hidden="true"></span></button>
+      <button class="toggle" id="themeToggle" aria-label="Toggle theme"><span class="ico" data-icon="theme" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main class="container cs-page">
+    <section class="cs-hero">
+      <p class="eyebrow">ArticuRig • Personal project • 2026 to now</p>
+      <h1>Make a character say your line</h1>
+      <p class="lead">ArticuRig is a free tool for animators that runs in your browser. Bring a 3D character and a voice recording, and it moves the jaw, lips, tongue and throat to match what was said.</p>
+      <div class="cs-metrics">
+        <div class="metric"><h3>In step with the voice</h3><p>23 ms typical timing error</p></div>
+        <div class="metric"><h3>Your character stays yours</h3><p>Its own skeleton and animations are kept</p></div>
+        <div class="metric"><h3>Private</h3><p>No account, nothing uploaded</p></div>
+      </div>
+      <div class="cs-cta-row">
+        <a class="btn" href="https://rabiats.github.io/articurig/" target="_blank" rel="noopener">Try it ↗</a>
+        <a class="btn secondary" href="https://github.com/RabiatS/articurig" target="_blank" rel="noopener">Code on GitHub ↗</a>
+      </div>
+      <figure class="cs-cover"><img src="../assets/img/projects/articurig/card.jpg" alt="A see-through head with its vocal tract drawn in lines, beside a realistic and a cartoon character, all saying the same word" width="1200" height="800" fetchpriority="high" decoding="async" /></figure>
+    </section>
+
+    <section class="cs-section" id="watch">
+      <h2>One voice, four faces</h2>
+      <p>The see-through head on the left is where the movement comes from. The other three are following it, each in its own way. Turn the sound on.</p>
+      <figure class="ar-fig"><video controls playsinline preload="none" poster="../assets/img/projects/articurig/four-views.jpg" width="2560" height="980" aria-label="Four heads saying the same line: a see-through vocal tract model, an anime character, a realistic character and a cartoon character"><source src="../assets/img/projects/articurig/four-views.mp4" type="video/mp4"><a href="../assets/img/projects/articurig/four-views.mp4">Open the video</a></video><figcaption>“Not at this particular case, Tom, apologized Whittemore.” Five seconds, one recording.</figcaption></figure>
+    </section>
+
+    <section class="cs-section" id="idea">
+      <h2>Starting from inside the mouth</h2>
+      <p>Most lip sync swaps between a small set of mouth shapes, one for each kind of sound. That looks fine from the front, but the tongue and throat are left out, and so is the way one sound runs into the next.</p>
+      <p>ArticuRig starts from <a href="https://github.com/jamesondh/chimera-vocal-synth" target="_blank" rel="noopener">CHIMERA</a>, an open source model of the human vocal tract by Jameson Hodge. It makes speech the way we do, by moving a jaw, lips and a tongue, so the movement is already there in the sound. My part is everything between that and your character: matching it to a real person’s voice, fitting it to any face, and handing back a file an animator can edit.</p>
+    </section>
+
+    <section class="cs-section" id="how">
+      <h2>How you use it</h2>
+      <ol>
+        <li><strong>Bring your character.</strong> If it already has face shapes, there is nothing to set up. If not, you click up to nine points, like the lips, the chin and the jaw hinge, and it builds the rig.</li>
+        <li><strong>Add your recording</strong> and type the words. CHIMERA says the same line, and its movement is stretched and squeezed to fit your voice.</li>
+        <li><strong>Check it and download it.</strong> The line comes back as its own animation, so a character that was dancing can keep dancing while it talks.</li>
+      </ol>
+      <div class="ar-two">
+        <figure class="ar-fig"><img src="../assets/img/projects/articurig/app-points.jpg" alt="ArticuRig with coloured points marked on a head’s lips, chin, jaw and throat" width="1280" height="800" loading="lazy"><figcaption>Marking the points on a sample head.</figcaption></figure>
+        <figure class="ar-fig"><img src="../assets/img/projects/articurig/app-preview.jpg" alt="The finished head talking, beside a cutaway showing its tongue and teeth" width="1280" height="800" loading="lazy"><figcaption>The result, and the inside of the same mouth.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cs-section" id="timing">
+      <h2>Does it match the voice?</h2>
+      <p>I wanted a number for this and not only a feeling. On eight test recordings from two speakers, I compared where each sound landed with where it is labelled in the recording. The typical gap is 23 milliseconds, which is less than one frame of film. Simply stretching the movement to the same length gives 77.</p>
+    </section>
+
+    <section class="cs-section" id="people">
+      <h2>More faces, and from the side</h2>
+      <p>A mouth that works on one face can fall apart on another, so I tried it on different ages, skin tones and styles, and looked from the side too. That is where you see the lips push forward and the jaw swing back.</p>
+      <figure class="ar-fig"><video controls playsinline preload="none" poster="../assets/img/projects/articurig/people.jpg" width="1920" height="1040" aria-label="Six different people talking, each shown from the front and the side"><source src="../assets/img/projects/articurig/people.mp4" type="video/mp4"><a href="../assets/img/projects/articurig/people.mp4">Open the video</a></video><figcaption>Six people, two voices. The top row speaks first, then the bottom row.</figcaption></figure>
+    </section>
+
+    <section class="cs-section" id="bug">
+      <h2>The “m” that would not close</h2>
+      <p>On the “m” in “Tom”, the cartoon character’s lips crossed in an X. The middle of her mouth closed and the sides stayed open. The rig was measuring each lip from its middle point only, so the sides were not really part of the lip.</p>
+      <p>Now each lip holds its whole edge. The gap at the sides went from about 10 mm to about 1 mm. The realistic test head had the same problem all along, and it was just harder to see. A tiny bit of tooth still shows at her corners, and that is next on the list.</p>
+      <figure class="ar-fig"><img src="../assets/img/projects/articurig/lip-fix.jpg" alt="Before: the lips cross and the sides gape. After: the lips meet along their whole length" width="1220" height="560" loading="lazy"></figure>
+    </section>
+
+    <section class="cs-section" id="role">
+      <h2>My role</h2>
+      <p>This is my own project. I chose the direction, the characters and the styles, and judged the results by watching and listening. I built it with AI beside me, one small step at a time, checking each one before the next.</p>
+      <dl class="ar-stack"><div><dt>In the browser</dt><dd>TypeScript, React and three.js, with no server.</dd></div><div><dt>The voice model</dt><dd>CHIMERA, written in Rust and run as WebAssembly.</dd></div><div><dt>Matching the voice</dt><dd>Dynamic time warping, which lines up two recordings of the same words.</dd></div><div><dt>Files</dt><dd>Takes .glb and .fbx, gives back .glb. Tested in Blender.</dd></div></dl>
+    </section>
+
+    <section class="cs-section" id="status">
+      <h2>Where it is now, and next</h2>
+      <p>It is an early version, and anyone can use it. It speaks English only, and it moves the mouth and throat but not the eyes or brows. I have opened the results in Blender, and not yet in Unity or Unreal.</p>
+      <p>If you animate, I would love to know where it gets in your way. You can <a href="https://github.com/RabiatS/articurig/issues/new/choose" target="_blank" rel="noopener">tell me on GitHub</a> or <a href="../contact.html">send me a message</a>.</p>
+      <div class="cs-cta-row">
+        <a class="btn" href="https://rabiats.github.io/articurig/" target="_blank" rel="noopener">Try it ↗</a>
+        <a class="btn secondary" href="../projects.html">Back to Projects</a>
+      </div>
+      <p class="ar-small">Credits: CHIMERA vocal tract model by Jameson Hodge, MIT. Rain Rig © Blender Foundation, cloud.blender.org, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, rigged and animated with ArticuRig. Rocketbox avatars © Microsoft, MIT. VRM1 sample © pixiv, VRM Public License. Sample head made from the MakeHuman base mesh, CC0. Test recordings: CMU ARCTIC.</p>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year"></span> Rabiat Sadiq</p>
+    <p class="footer-tagline">Can't believe this is not a portfolio.</p>
+    <div class="footer-links">
+      <a href="../contact.html">Email</a>
+      <a href="https://github.com/RabiatS" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/rabiat-sadiq/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </footer>
+</body>
+</html>
