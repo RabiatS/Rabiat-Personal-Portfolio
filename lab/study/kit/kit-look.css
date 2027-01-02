@@ -179,3 +179,13 @@ html[data-kit-look] .k-stage .k-inner { animation: kl-fade 350ms var(--ease-out)
 html[data-kit-look] .card::before, html[data-kit-look] details.more summary::before { text-transform: none; letter-spacing: 0; }
 html[data-kit-look] .card.tip::before, html[data-kit-look] .card.deep::before, html[data-kit-look] .card.try::before { font: 600 13px var(--f-display); letter-spacing: 0; text-transform: none; }
 html[data-kit-look] .check { font: 400 14px var(--f-body); }
+
+/* Motion 2, "Lively": the screen settles in from slightly larger and the notes slide in from the side.
+   Motion 1 (default) is the calm rise above. */
+html[data-kit-motion="2"] .k-stage .k-inner { animation: kl-settle 600ms var(--spring) both; }
+html[data-kit-motion="2"] .k-panel > *, html[data-kit-motion="2"] .k-panel > .k-body > * { animation-name: kl-slide; animation-duration: 500ms; }
+html[data-kit-motion="2"] .k-over > * { animation-name: kl-slide; }
+html[data-kit-motion="2"] .k-tile:hover { transform: translateY(-4px); }
+@keyframes kl-settle { from { opacity: 0; transform: scale(1.03); filter: blur(3px); } }
+@keyframes kl-slide { from { opacity: 0; transform: translateX(14px); filter: blur(2px); } }
+@media (prefers-reduced-motion: reduce) { html[data-kit-motion="2"] .k-stage .k-inner { animation-name: kl-fade !important; } html[data-kit-motion="2"] .k-tile:hover { transform: none; } }

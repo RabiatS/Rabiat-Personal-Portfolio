@@ -59,6 +59,9 @@ function applyLook() {
   let look = (/[?&]look=([abc])/.exec(location.search) || [])[1];
   try { if (look) sessionStorage.setItem('kitLook', look); else look = sessionStorage.getItem('kitLook'); } catch { /* storage blocked */ }
   root.dataset.kitLook = look || 'a';
+  let motion = (/[?&]motion=([12])/.exec(location.search) || [])[1];
+  try { if (motion) sessionStorage.setItem('kitMotion', motion); else motion = sessionStorage.getItem('kitMotion'); } catch { /* storage blocked */ }
+  root.dataset.kitMotion = motion || '1';
   let saved = null;
   try { saved = localStorage.getItem('theme'); } catch { /* storage blocked */ }
   root.classList.toggle('dark', !saved || saved === 'dark');

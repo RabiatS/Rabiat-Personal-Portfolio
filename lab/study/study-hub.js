@@ -1,7 +1,7 @@
 // Study Lab hub: reveal the subjects, show progress, and (look C) float the image by the pointer.
 (() => {
   const root = document.documentElement;
-  const look = (/[?&]look=([abc])/.exec(location.search) || [])[1] || 'a';
+  const look = (/[?&]look=([abc])/.exec(location.search) || [])[1] || 'c';
   root.dataset.look = look;
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } };
   const set = (id, text) => { const el = document.getElementById(`prog-${id}`); if (el && text) el.textContent = text; };
