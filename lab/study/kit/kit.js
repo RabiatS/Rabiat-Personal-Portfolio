@@ -51,7 +51,24 @@ function h(html) {
 
 const CHEV = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
+// The site's look: light or dark follows the site's setting, and the Urbanist type comes with it.
+// Notebook: a framed screen and notes that read like a page.
+const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+function applyLook() {
+  const root = document.documentElement;
+  root.dataset.kitLook = 'b';
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch { /* storage blocked */ }
+  root.classList.toggle('dark', !saved || saved === 'dark');
+  if (!document.querySelector('link[data-kit-font]')) {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Urbanist:wght@200..700&display=swap'; l.setAttribute('data-kit-font', '');
+    document.head.appendChild(l);
+  }
+}
+
 export function createLab(cfg) {
+  applyLook();
   // Embed mode (?embed=1): a single chapter for a class page, Notion or Canvas, with a link back to the full lab
   const embed = new URLSearchParams(location.search).has('embed');
   if (embed) document.documentElement.classList.add('k-embed');
@@ -72,6 +89,7 @@ export function createLab(cfg) {
         <button class="k-next" aria-label="Next chapter">›</button>
       </nav>
       <div class="spacer"></div>
+      <button class="k-theme" type="button" aria-label="Switch light or dark">${MOON}</button>
       <div class="info">
         <button class="info-btn" aria-controls="k-about" aria-expanded="false" aria-label="About ${esc(cfg.title)}">i</button>
         <div class="pop" id="k-about" hidden><h4>${esc(cfg.title)}</h4>${cfg.about || ''}<p class="fine">Everything runs on your device. Your progress stays in this browser.</p></div>
@@ -90,6 +108,13 @@ export function createLab(cfg) {
   const side = $('.k-side');
   const panelHost = $('.k-panel');
   const over = $('.k-over');
+
+  // Light or dark, saved the same way as the rest of the site
+  $('.k-theme').addEventListener('click', () => {
+    const dark = !document.documentElement.classList.contains('dark');
+    document.documentElement.classList.toggle('dark', dark);
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* storage blocked */ }
+  });
 
   // Info popover
   const ib = $('.info-btn'); const pop = $('#k-about');
@@ -189,6 +214,7 @@ export function createLab(cfg) {
     panelHost.append(head);
     if (!embed) head.querySelector('.k-embed-btn').addEventListener('click', () => openEmbed(c));
     const body = document.createElement('div');
+    body.className = 'k-body';
     body.style.cssText = 'display:flex;flex-direction:column;gap:14px';
     panelHost.append(body);
     ctx.panel = body;

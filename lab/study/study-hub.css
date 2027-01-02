@@ -1,0 +1,45 @@
+/* Study Lab hub, in the site's Luminous look. Three looks for review (?look=a|b|c). */
+.study-hub .st-kicker { margin: 0 0 10px; font-size: 13px; font-weight: 500; color: var(--lum-ink-2); }
+.study-hub .st-kicker a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.st-wrap { padding-bottom: 64px; }
+.st-grid { list-style: none; margin: 0; padding: 0; }
+.st-card { display: flex; color: var(--lum-ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.st-media { display: block; overflow: hidden; background: var(--lum-panel); }
+.st-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--lum-spring); }
+.st-copy { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.st-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.st-title { margin: 0; font-weight: 300; letter-spacing: -0.02em; line-height: 1.05; color: var(--lum-ink); }
+.st-tag { font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 999px; background: var(--lum-glass-strong); border: 1px solid var(--lum-edge); color: var(--lum-ink-2); white-space: nowrap; }
+.st-desc { font-size: 15.5px; line-height: 1.5; color: var(--lum-ink-2); max-width: 52ch; }
+.st-prog { font-size: 13px; font-weight: 500; color: var(--lum-ink); min-height: 0; }
+.st-prog:empty { display: none; }
+.st-card:focus-visible { outline: 2px solid var(--lum-focus); outline-offset: 4px; }
+.st-item { opacity: 0; transform: translateY(8px); }
+.st-ready .st-item { opacity: 1; transform: none; transition: opacity 0.5s var(--lum-spring), transform 0.5s var(--lum-spring); transition-delay: calc(var(--i) * 40ms); }
+@media (prefers-reduced-motion: reduce) { .st-ready .st-item { transform: none; transition: opacity 0.3s linear; transition-delay: 0s; } .st-item { transform: none; } .st-media img { transition: none; } }
+
+/* ---- A: Shelf. Glass cards, image on top, title and line below. ---- */
+
+/* ---- B: Glow. Each subject a pale glow card in its own soft hue, image inset. ---- */
+
+/* ---- C: Index. A quiet list of subjects in big thin type; the image follows the pointer. ---- */
+[data-look="c"] .st-grid { display: grid; border-top: 1px solid color-mix(in oklab, var(--lum-ink) 14%, transparent); }
+[data-look="c"] .st-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: center; padding: 26px 8px; border-bottom: 1px solid color-mix(in oklab, var(--lum-ink) 14%, transparent); transition: background-color 0.15s, padding 0.4s var(--lum-spring); border-radius: 0; }
+[data-look="c"] .st-card .st-media { display: none; }
+[data-look="c"] .st-copy { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 32px; align-items: baseline; }
+[data-look="c"] .st-top { grid-row: span 2; }
+[data-look="c"] .st-title { font-size: clamp(34px, 4.4vw, 60px); font-weight: 200; }
+[data-look="c"] .st-item--hero .st-title { font-size: clamp(38px, 5.2vw, 72px); }
+@media (hover: hover) { [data-look="c"] .st-card:hover { background: var(--lum-glass); padding-left: 20px; padding-right: 20px; border-radius: 24px; } }
+[data-look="c"] .st-card:focus-visible { border-radius: 24px; }
+[data-look="c"] .st-float { position: fixed; z-index: 40; left: 0; top: 0; width: 320px; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; pointer-events: none; opacity: 0; transform: translate3d(-9999px, 0, 0) scale(0.94); transition: opacity 0.2s var(--lum-ease), scale 0.3s var(--lum-spring); box-shadow: var(--lum-float); border: 1px solid var(--lum-edge); }
+[data-look="c"] .st-float.on { opacity: 1; scale: 1.0; }
+[data-look="c"] .st-float img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (hover: none), (max-width: 760px) {
+  [data-look="c"] .st-card { grid-template-columns: 1fr; gap: 14px; }
+  [data-look="c"] .st-card .st-media { display: block; aspect-ratio: 16 / 9; border-radius: 18px; grid-row: 1; }
+  [data-look="c"] .st-copy { grid-template-columns: 1fr; row-gap: 6px; }
+  [data-look="c"] .st-top { grid-row: auto; }
+  [data-look="c"] .st-float { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { [data-look="c"] .st-float { transition: opacity 0.2s linear; } }

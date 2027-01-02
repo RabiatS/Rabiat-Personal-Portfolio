@@ -1,0 +1,164 @@
+/* Study Lab in the site's look. Layered over kit.css; the simulations keep their dark screen.
+   Notebook: a framed screen on the left, notes that read like a page. Light or dark follows the site's own setting. */
+html[data-kit-look] {
+  --f-display: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-body: 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius: 14px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --screen: #0d0d11;
+}
+html[data-kit-look] body { font: 400 16px/1.55 var(--f-body); }
+/* Sentence case everywhere: no capitals, no wide tracking, no 01 02 03 */
+html[data-kit-look] :is(.brand, .brand .b1, .brand .b2, .k-chap button, .site-link, .pop h4, .k-drawer h3, .k-drawer .hd b, .k-item .t, .eyebrow, h2.k-h, .k-side h3, .card::before, details.more summary, .stat span, .btn, .seg button, .chip, .slider label, .dock .grp > span, .dock button, .k-quiz .qh b, .prompt, .k-over h1, .k-over h2, .k-tile b, .k-embed-btn) { text-transform: none; letter-spacing: 0; }
+html[data-kit-look] .k-chap .k-cur .n, html[data-kit-look] .k-item .n, html[data-kit-look] .k-tile .n > span:first-child { display: none; }
+html[data-kit-look] .k-item { grid-template-columns: 1fr auto; }
+html[data-kit-look] .k-tile .n { justify-content: flex-end; position: absolute; top: 16px; right: 16px; }
+html[data-kit-look] .k-tile { position: relative; }
+
+/* Header: the site's capsule brand and a glass chapter pill */
+html[data-kit-look] .brand { display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--glass); border: 1px solid var(--edge, var(--border-strong)); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); text-shadow: none; line-height: 1; }
+html[data-kit-look] .brand .b1 { color: var(--muted); font-weight: 500; font-size: 14px; }
+html[data-kit-look] .brand .b1::after { content: ' /'; }
+html[data-kit-look] .brand .b2 { font-weight: 500; font-size: 15px; }
+html[data-kit-look] a.brand:hover .b2 { color: var(--text); }
+html[data-kit-look] .k-chap { border-radius: 999px; padding: 4px; }
+html[data-kit-look] .k-chap button { border-radius: 999px; font: 500 14px/1.1 var(--f-display); padding: 8px 12px; }
+html[data-kit-look] .site-link { font: 500 14px var(--f-display); text-shadow: none; }
+html[data-kit-look] .info-btn { width: 38px; height: 38px; font: 600 15px/1 var(--f-display); background: var(--glass); border-color: var(--edge, var(--border-strong)); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+html[data-kit-look] .k-theme { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--text); background: var(--glass); border: 1px solid var(--edge, var(--border-strong)); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+html[data-kit-look] .k-theme svg { width: 17px; height: 17px; }
+html:not([data-kit-look]) .k-theme { display: none; }
+html[data-kit-look] .pop { border-radius: 20px; padding: 16px 18px; }
+html[data-kit-look] .pop h4 { font: 500 17px var(--f-display); }
+html[data-kit-look] .pop .fine { font: 400 13px/1.45 var(--f-body); }
+
+/* Panel type */
+html[data-kit-look] .eyebrow { font: 500 13px/1.4 var(--f-body); }
+html[data-kit-look] h2.k-h { font: 300 clamp(30px, 2.6vw, 38px)/1.05 var(--f-display); letter-spacing: -0.02em; }
+html[data-kit-look] .k-side h3 { font: 500 17px var(--f-display); }
+html[data-kit-look] .lede { font-size: 17px; }
+html[data-kit-look] .card { border-radius: 18px; padding: 14px 16px; }
+html[data-kit-look] .card::before { font: 600 13px var(--f-display); }
+html[data-kit-look] details.more summary { font: 500 14px var(--f-display); }
+html[data-kit-look] .stat > div { border-radius: 14px; padding: 9px 11px; }
+html[data-kit-look] .stat b { font: 400 20px var(--f-display); letter-spacing: -0.01em; }
+html[data-kit-look] .stat span { font: 500 12px var(--f-body); }
+html[data-kit-look] .slider label { font: 500 13px var(--f-body); }
+html[data-kit-look] .slider output { font: 500 14px var(--f-display); }
+html[data-kit-look] .formula { border-radius: 12px; }
+html[data-kit-look] .btn { border-radius: 999px; font: 500 14.5px/1.1 var(--f-display); padding: 10px 18px; white-space: nowrap; transition: transform 0.4s var(--ease-out), background-color 0.15s, border-color 0.15s, color 0.15s; }
+html[data-kit-look] .btn:active:not(:disabled) { transform: scale(0.97); transition-duration: 0.1s; }
+html[data-kit-look] .btn.sm { font-size: 13.5px; padding: 7px 13px; }
+html[data-kit-look] .seg { border-radius: 999px; padding: 3px; gap: 2px; }
+html[data-kit-look] .seg button { border-radius: 999px; font: 500 13.5px/1.1 var(--f-display); padding: 7px 12px; transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out); }
+html[data-kit-look] .chip { border-radius: 999px; font: 500 13.5px/1.1 var(--f-display); padding: 6px 11px; }
+html[data-kit-look] .dock .grp { border-radius: 999px; }
+html[data-kit-look] .dock button { border-radius: 999px; font: 500 13.5px/1.1 var(--f-display); }
+html[data-kit-look] .dock .grp > span { font: 500 12.5px var(--f-body); }
+html[data-kit-look] .k-quiz .qh b { font: 500 17px var(--f-display); }
+html[data-kit-look] .prompt { font: 400 21px/1.2 var(--f-display); letter-spacing: -0.01em; }
+html[data-kit-look] .choice { border-radius: 14px; font: 400 15px/1.35 var(--f-body); }
+html[data-kit-look] .fb { border-radius: 14px; }
+html[data-kit-look] .k-embed-btn { border-radius: 999px; font: 500 12.5px var(--f-display); padding: 4px 10px; }
+
+/* Drawer and overview */
+html[data-kit-look] .k-drawer .sheet { border-radius: 0 28px 28px 0; background: var(--sheet, var(--surface)); }
+html[data-kit-look] .k-drawer .hd b { font: 300 28px/1 var(--f-display); letter-spacing: -0.02em; }
+html[data-kit-look] .k-drawer h3 { font: 500 13px var(--f-body); color: var(--muted); }
+html[data-kit-look] .k-item { border-radius: 14px; padding: 10px 12px; }
+html[data-kit-look] .k-item .t { font: 500 16px/1.2 var(--f-display); }
+html[data-kit-look] .k-item .t small { font: 400 13.5px/1.4 var(--f-body); }
+html[data-kit-look] .k-item.on { background: var(--on-bg, var(--r-midnight)); }
+html[data-kit-look] .k-x { border-radius: 50%; }
+html[data-kit-look] .k-over h1 { font: 300 clamp(44px, 6.4vw, 88px)/1 var(--f-display); letter-spacing: -0.03em; margin-bottom: 16px; }
+html[data-kit-look] .k-over > p { font-size: 17px; line-height: 1.6; }
+html[data-kit-look] .k-over h2 { font: 500 14px var(--f-body); margin: 36px 0 12px; }
+html[data-kit-look] .k-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+html[data-kit-look] .k-tile { border-radius: 24px; padding: 20px 20px 22px; gap: 8px; }
+html[data-kit-look] .k-tile b { font: 400 22px/1.15 var(--f-display); letter-spacing: -0.01em; padding-right: 22px; }
+html[data-kit-look] .k-tile span.d { font-size: 14.5px; line-height: 1.45; }
+html[data-kit-look] .hint { font: 500 13px var(--f-body); }
+html[data-kit-look] .legend { font: 500 12.5px var(--f-body); }
+html[data-kit-look] code, html[data-kit-look] .code { border-radius: 6px; }
+
+/* Light notes (a and b in light mode): the panel, header, overview and drawer go light; the stage stays a dark screen */
+html[data-kit-look="b"]:not(.dark) {
+  color-scheme: light;
+  --bg: #eceaf0; --bg: oklch(0.938 0.010 300);
+}
+html[data-kit-look="b"]:not(.dark) body { background: var(--bg); }
+html[data-kit-look="b"]:not(.dark) :is(.k-top, .k-side, .k-over, .k-drawer, .pop) {
+  color-scheme: light;
+  --surface: rgba(255, 255, 255, 0.6); --surface-2: rgba(28, 27, 34, 0.05); --sheet: #f6f5f9;
+  --border: rgba(28, 27, 34, 0.1); --border-strong: rgba(28, 27, 34, 0.16); --edge: rgba(255, 255, 255, 0.8);
+  --text: #1c1b22; --text-2: #2c2a33; --muted: #4f4d58; --subtle: #6a6874;
+  --glass: rgba(255, 255, 255, 0.55); --on-bg: rgba(28, 27, 34, 0.08);
+  --r-bone: #1c1b22; --r-void: #ffffff; --r-midnight: rgba(28, 27, 34, 0.14);
+  --teal: #0a5650; --c1: #0a5650; --c2: #743a04; --c3: #4824a6; --c4: #86112e; --c5: #1a3f9c; --c6: #37530a;
+  --ok: #0e5c2d; --ok-soft: rgba(14, 92, 45, 0.1); --bad: #4824a6; --bad-soft: rgba(91, 52, 201, 0.1);
+  color: var(--text);
+}
+html[data-kit-look="b"]:not(.dark) .btn:hover:not(:disabled) { background: #000; border-color: #000; }
+html[data-kit-look="b"]:not(.dark) .btn.ghost:hover:not(:disabled) { background: rgba(28, 27, 34, 0.1); border-color: var(--border-strong); }
+html[data-kit-look="b"]:not(.dark) .card { background: rgba(255, 255, 255, 0.5); }
+html[data-kit-look="b"]:not(.dark) .card.tip { background: rgba(15, 111, 104, 0.06); border-color: rgba(15, 111, 104, 0.25); }
+html[data-kit-look="b"]:not(.dark) .info-btn { color: var(--text); }
+html[data-kit-look="b"]:not(.dark) .k-drawer .scrim { background: rgba(40, 36, 52, 0.28); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+/* Drawings that sit in the notes keep a small dark screen so their light lines still read */
+html[data-kit-look="b"]:not(.dark) .k-side canvas { background: var(--screen); border-radius: 12px; }
+
+/* Dark mode for a and b: the same quiet type on dark glass */
+html.dark[data-kit-look="b"] { --bg: #0b0b0f; --glass: rgba(24, 24, 30, 0.6); --edge: rgba(255, 255, 255, 0.1); --on-bg: rgba(255, 255, 255, 0.08); }
+
+/* ---- B: Notebook. A framed screen on the left, the notes read like a page on the right. ---- */
+html[data-kit-look="b"] { --side-w: 440px; }
+html[data-kit-look="b"] .k-stage { top: 80px; left: max(24px, env(safe-area-inset-left, 0px)); bottom: 24px; right: calc(var(--side-w) + 64px); border-radius: 20px; background: var(--screen); outline: 10px solid color-mix(in oklab, var(--bg) 70%, #000 6%); box-shadow: 0 30px 80px rgba(30, 24, 44, 0.22); }
+html[data-kit-look="b"] .k-stage.full { right: 24px; }
+html[data-kit-look="b"] .k-stage .k-inner { inset: 16px; }
+html[data-kit-look="b"] .k-side { top: 80px; bottom: 0; right: max(24px, env(safe-area-inset-right, 0px)); border-radius: 0; padding: 4px 4px 24px; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; font-size: 17px; }
+html[data-kit-look="b"] .k-side .card { background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 14px 0 0; }
+html[data-kit-look="b"] .k-side .card.tip { background: none; border-color: var(--border); }
+html[data-kit-look="b"] h2.k-h { font-size: clamp(34px, 3vw, 46px); }
+html[data-kit-look="b"] .k-tile { background: transparent; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; padding: 18px 4px 10px; }
+html[data-kit-look="b"] .k-tile:hover { transform: none; background: var(--surface); border-radius: 18px; }
+html[data-kit-look="b"] .k-grid { gap: 4px 24px; }
+
+/* Motion. Timing from transitions.dev (free, see transitions.dev/terms.html):
+   the drawer slides in with a short blur that clears; notes rise 8px, 40ms apart, when a chapter opens. */
+html[data-kit-look] .k-drawer .sheet { animation: kl-sheet 400ms var(--ease-out) both; }
+html[data-kit-look] .k-drawer .scrim { animation: fade 300ms var(--ease-out) both; }
+html[data-kit-look] .k-panel > *, html[data-kit-look] .k-panel > .k-body > * { animation: kl-rise 450ms var(--ease-out) both; }
+html[data-kit-look] .k-panel > :nth-child(2), html[data-kit-look] .k-panel > .k-body > :nth-child(1) { animation-delay: 40ms; }
+html[data-kit-look] .k-panel > .k-body > :nth-child(2) { animation-delay: 80ms; }
+html[data-kit-look] .k-panel > .k-body > :nth-child(3) { animation-delay: 120ms; }
+html[data-kit-look] .k-panel > .k-body > :nth-child(4) { animation-delay: 160ms; }
+html[data-kit-look] .k-panel > .k-body > :nth-child(n+5) { animation-delay: 200ms; }
+html[data-kit-look] .k-over > * { animation: kl-rise 450ms var(--ease-out) both; }
+html[data-kit-look] .k-over > :nth-child(2) { animation-delay: 40ms; }
+html[data-kit-look] .k-over > :nth-child(3) { animation-delay: 80ms; }
+html[data-kit-look] .k-over > :nth-child(n+4) { animation-delay: 120ms; }
+html[data-kit-look] .k-tile { transition: transform 0.4s var(--spring), border-color 0.2s, background-color 0.2s; }
+html[data-kit-look] .k-tile:active { transform: scale(0.98); }
+html[data-kit-look] .k-stage .k-inner { animation: kl-fade 350ms var(--ease-out) both; }
+@keyframes kl-sheet { from { transform: translateX(-16px); opacity: 0; filter: blur(2px); } }
+@keyframes kl-rise { from { transform: translateY(8px); opacity: 0; } }
+@keyframes kl-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-kit-look] .k-drawer .sheet, html[data-kit-look] .k-panel > *, html[data-kit-look] .k-panel > .k-body > *, html[data-kit-look] .k-over > * { animation-name: kl-fade !important; animation-duration: 0.2s !important; }
+  html[data-kit-look] .btn:active:not(:disabled), html[data-kit-look] .k-tile:active { transform: none; }
+}
+
+/* Phones and tablets: the screen sits on top, the notes follow */
+@media (max-width: 860px) {
+  html[data-kit-look] .brand { padding: 9px 14px; }
+  html[data-kit-look] .k-stage, html[data-kit-look="b"] .k-stage { position: sticky; top: 0; left: auto; right: auto; bottom: auto; width: auto; margin: 0 12px; border-radius: 22px; outline: 0; }
+  html[data-kit-look] .k-stage .k-inner, html[data-kit-look="b"] .k-stage .k-inner { inset: 10px; }
+  html[data-kit-look] .k-stage.tall .k-inner { inset: auto; }
+  html[data-kit-look] .k-side, html[data-kit-look="b"] .k-side { position: static; top: auto; bottom: auto; right: auto; width: auto; margin: 12px; border-radius: 22px; }
+  html[data-kit-look="b"] .k-side { padding: 8px 6px 24px; }
+  html[data-kit-look] .k-drawer .sheet { border-radius: 0 22px 22px 0; }
+}
+html[data-kit-look] .card::before, html[data-kit-look] details.more summary::before { text-transform: none; letter-spacing: 0; }
+html[data-kit-look] .card.tip::before, html[data-kit-look] .card.deep::before, html[data-kit-look] .card.try::before { font: 600 13px var(--f-display); letter-spacing: 0; text-transform: none; }
+html[data-kit-look] .check { font: 400 14px var(--f-body); }

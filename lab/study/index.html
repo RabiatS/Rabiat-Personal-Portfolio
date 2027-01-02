@@ -1,145 +1,273 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<title>Study Lab · Rabiat's Lab</title>
-<meta name="description" content="Pick what you want to learn and study it hands on: machine learning, audio, circuits, VR, design, physics, biology, anatomy, muscles and the elements.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap">
-<style>
-  :root { --void:#0A0A0A; --obsidian:#141414; --shadow:#1E1E1E; --midnight:#2A2A2A; --graphite:#3A3A38; --bone:#F5F5F0; --pearl:#E8E8E3; --ash:#A0A09A; --blood:#D62828; --teal:#5EEAD4;
-    --f-display:'Rajdhani','Barlow Condensed',system-ui,sans-serif; --f-body:'Lora',Georgia,serif; --f-mono:'DM Mono',ui-monospace,Menlo,monospace; color-scheme:dark; }
-  * { box-sizing:border-box; }
-  [hidden] { display:none !important; }
-  html, body { height:100%; }
-  body { margin:0; background:var(--void); color:var(--bone); font:15px/1.5 var(--f-body); -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100dvh; }
-  a { color:inherit; }
-  a:focus-visible, button:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
-  header { display:flex; align-items:center; gap:14px; padding:max(18px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) 14px max(24px,env(safe-area-inset-left,0px)); }
-  .brand { font-family:var(--f-display); text-transform:uppercase; line-height:.95; text-decoration:none; }
-  .brand .b1 { display:block; color:var(--blood); font-weight:700; font-size:13px; letter-spacing:.2em; }
-  .brand .b2 { display:block; font-weight:700; font-size:28px; letter-spacing:.01em; }
-  a.brand:hover .b2 { color:#fff; }
-  .spacer { flex:1; }
-  .site-link { font:600 13px var(--f-display); letter-spacing:.1em; text-transform:uppercase; color:var(--ash); text-decoration:none; padding:8px 4px; white-space:nowrap; }
-  .site-link:hover { color:var(--bone); }
-  .info { position:relative; }
-  .info-btn { width:30px; height:30px; border-radius:50%; border:1px solid var(--graphite); background:rgba(10,10,10,.5); color:var(--ash); font:italic 600 15px/1 Georgia,serif; display:grid; place-items:center; cursor:pointer; }
-  .info-btn:hover, .info-btn[aria-expanded="true"] { color:var(--bone); border-color:var(--pearl); }
-  .pop { position:absolute; right:0; top:calc(100% + 10px); z-index:50; width:min(320px,86vw); background:var(--obsidian); border:1px solid var(--graphite); border-radius:10px; padding:14px 16px; box-shadow:0 18px 50px rgba(0,0,0,.55); font-size:14px; color:var(--pearl); }
-  .pop p { margin:0; }
-  main { flex:1; display:flex; flex-direction:column; padding:6px max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px)); gap:18px; min-height:0; }
-  h1 { margin:0; font:700 clamp(32px,5vw,56px)/1 var(--f-display); letter-spacing:.005em; }
-  .subjects { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr)); gap:14px; }
-  .subject.hero { grid-column:1 / -1; min-height:min(52vh,460px); }
-  .subject { position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:300px; border-radius:14px; overflow:hidden; text-decoration:none; background:var(--obsidian); outline:1px solid var(--midnight); outline-offset:-1px; transition:outline-color .2s; }
-  .subject img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--focus,center); transition:transform .9s cubic-bezier(.16,1,.3,1); }
-  .subject::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,10,.95) 8%, rgba(10,10,10,.25) 46%, transparent 72%); }
-  .subject:hover { outline-color:var(--bone); }
-  .subject:hover img { transform:scale(1.035); }
-  .copy { position:relative; z-index:1; padding:20px 22px; display:grid; gap:4px; }
-  .copy h2 { margin:0; font:700 clamp(30px,3.6vw,44px)/1 var(--f-display); text-transform:uppercase; letter-spacing:.01em; }
-  .copy p { margin:0; color:var(--pearl); max-width:44ch; }
-  .copy .tag { font:600 11px var(--f-display); letter-spacing:.16em; text-transform:uppercase; color:var(--teal); }
-  .copy .prog { font:500 12px var(--f-mono); color:var(--ash); font-variant-numeric:tabular-nums; min-height:18px; }
-  @media (max-width:760px) { .subject, .subject.hero { min-height:62vw; } main { padding-left:16px; padding-right:16px; } header { padding-left:16px; padding-right:16px; } }
-  @media (max-width:440px) { .brand .b2 { font-size:21px; } .site-link { font-size:11px; letter-spacing:.05em; } }
-  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition-duration:.001ms !important; } }
-</style>
+  <meta charset="utf-8" />
+  <script>/* Storage guard: if this browser blocks storage, use an in-memory stand-in so the site still works */(function(){function m(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}['localStorage','sessionStorage'].forEach(function(n){try{var s=window[n];s.setItem('__t','1');s.removeItem('__t')}catch(e){try{Object.defineProperty(window,n,{configurable:true,value:m()})}catch(_){}}})})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta property="og:site_name" content="Rabiat Sadiq" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+
+  <!-- Prevent theme flash & minimalist Rabiat -->
+  <script>
+    (function(){
+      var g = localStorage.getItem('glassLevel');
+      var legacy = { clear: 0, 'default': 50, frosted: 100 };
+      var t = (g in legacy ? legacy[g] : parseInt(g, 10));
+      if (!isFinite(t)) t = 0;
+      t = Math.min(100, Math.max(0, t)) / 100;
+      var st = document.documentElement.style;
+      st.setProperty('--glass-blur', (40 * Math.pow(t, 3.75)).toFixed(2) + 'px');
+      st.setProperty('--glass-saturate', (1.05 + t * 1.05).toFixed(3));
+      st.setProperty('--glass-alpha-boost', (-0.055 + t * 0.2).toFixed(4));
+      st.setProperty('--glass-lens', (1 - t).toFixed(3));
+      var plain = localStorage.getItem('plainMode') === 'true';
+      var rabiat = localStorage.getItem('plainModeVariant') === 'rabiat';
+      if (plain && rabiat) {
+        document.documentElement.classList.add('plain-mode', 'plain-mode--rabiat', 'dark');
+        document.documentElement.style.colorScheme = 'dark';
+        return;
+      }
+      if (plain) {
+        document.documentElement.classList.add('plain-mode');
+        document.documentElement.style.colorScheme = 'light';
+        return;
+      }
+      var saved = localStorage.getItem('theme');
+      var dark = !saved || saved === 'dark';
+      if (dark) { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;family=Rajdhani:wght@500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" />
+  <script>try{var d=document.documentElement;d.classList.add('luminous');var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Urbanist:wght@200..700&display=swap';l.setAttribute('data-lum-font','');document.head.appendChild(l);}catch(e){}</script>
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <link rel="stylesheet" href="../../assets/luminous.css" />
+  <link rel="stylesheet" href="../../assets/site-next.css" />
+  <link rel="stylesheet" href="../../assets/glass.css" />
+  <script src="../../assets/glass.js" defer></script>
+  <script src="../../assets/luminous.js" defer></script>
+  <script src="../../assets/eggs.js" defer></script>
+  <script src="../../assets/script.js" defer></script>
+  <script src="../../assets/night-shift.js" defer></script>
+  <style>
+    .lab-filter { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 4px 0 8px; }
+    .lab-filter button { appearance: none; background: none; border: 0; padding: 6px 0; cursor: pointer; font: inherit; font-size: 14px; color: var(--muted); border-bottom: 2px solid transparent; }
+    .lab-filter button:hover { color: var(--text); }
+    .lab-filter button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--primary); }
+    .lab-filter button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .lab-month { margin-top: 36px; }
+    /* auto-fill keeps empty columns, so a month with one model keeps a card-sized card */
+    .lab-month .grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .lab-month[hidden] { display: none; }
+    .lab-month-h { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border, rgba(127,127,127,.25)); }
+    .lab-card[hidden] { display: none; }
+    .lab-meta { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .lab-meta .kind { color: var(--primary-readable); font-weight: 600; }
+    .lab-by { margin: -4px 0 10px; font-size: 13px; }
+    .lab-note { font-size: 13px; }
+    .lab-fit { margin: 12px 0 0; font-size: 12.5px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+    .lab-card.blocked .lab-fit, .lab-watch .lab-fit { color: var(--text); }
+  </style>
   <!-- Privacy friendly visit counts (no cookies): https://rabiatsadiq.goatcounter.com -->
   <script data-goatcounter="https://rabiatsadiq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <title>Study Lab | Rabiat Sadiq</title>
+  <meta name="description" content="Pick what you want to learn and study it hands on: machine learning, audio, circuits, VR, design, physics, biology, anatomy, muscles and the elements." />
+  <link rel="canonical" href="https://www.rabiatsadiq.com/lab/study/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rabiat Sadiq" />
+  <meta property="og:title" content="Study Lab | Rabiat Sadiq" />
+  <meta property="og:description" content="Pick what you want to learn and study it hands on: machine learning, audio, circuits, VR, design, physics, biology, anatomy, muscles and the elements." />
+  <meta property="og:url" content="https://www.rabiatsadiq.com/lab/study/" />
   <meta property="og:image" content="https://www.rabiatsadiq.com/assets/img/og-home.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://www.rabiatsadiq.com/assets/img/og-home.jpg" />
+  <link rel="stylesheet" href="study-hub.css" />
+  <script src="study-hub.js" defer></script>
 </head>
-<body>
-<header>
-  <a class="brand" href="../"><span class="b1">Rabiat's Lab</span><span class="b2">Study Lab</span></a>
-  <div class="spacer"></div>
-  <div class="info">
-    <button class="info-btn" id="infoBtn" aria-controls="about" aria-expanded="false" aria-label="About Study Lab">i</button>
-    <div class="pop" id="about" hidden><p>Hands on study labs, each built around one subject. Every chapter has a live demo, a plain words explanation, a going deeper part and a short check. Everything runs on your device and your scores stay in this browser.</p></div>
-  </div>
-  <a class="site-link" href="https://www.rabiatsadiq.com/lab/">rabiatsadiq.com</a>
-</header>
-<main>
-  <h1>What do you want to learn?</h1>
-  <div class="subjects">
-    <a class="subject hero" href="../ml-lab/" style="--focus:50% 45%">
-      <img src="ml.jpg" alt="A small neural network learning to separate two spirals of points" width="1200" height="800" loading="lazy">
-      <div class="copy"><span class="tag">New</span><h2>Machine learning</h2><p>From fitting a line to neural networks, convolutions, how LLMs write and how agents use tools and MCP. 28 hands on chapters.</p><span class="prog" id="prog-ml"></span></div>
-    </a>
-    <a class="subject" href="../audio-lab/" style="--focus:50% 40%">
-      <img src="audio.jpg" alt="A live waveform and frequency spectrum" width="1200" height="800" loading="lazy">
-      <div class="copy"><span class="tag">New</span><h2>Audio</h2><p>Sound from air pressure to bits: frequency, harmonics, the spectrum, sampling, filters, EQ and compression.</p><span class="prog" id="prog-audio"></span></div>
-    </a>
-    <a class="subject" href="../circuits-lab/" style="--focus:50% 40%">
-      <img src="circuits.jpg" alt="A battery, switch and bulbs with current flowing as dots" width="1200" height="800" loading="lazy">
-      <div class="copy"><span class="tag">New</span><h2>Circuits</h2><p>Build circuits and watch current flow. Ohm's law, series and parallel, capacitors, LEDs and fuses.</p><span class="prog" id="prog-circuits"></span></div>
-    </a>
-    <a class="subject" href="../vr-lab/" style="--focus:50% 40%">
-      <img src="vr.jpg" alt="Left and right eye views of a 3D scene" width="1200" height="800" loading="lazy">
-      <div class="copy"><span class="tag">New</span><h2>VR and XR</h2><p>How headsets trick your eyes: stereo depth, lenses, tracking, latency, foveated rendering and comfort.</p><span class="prog" id="prog-vr"></span></div>
-    </a>
-    <a class="subject" href="../design-lab/" style="--focus:50% 40%">
-      <img src="design.jpg" alt="The same interface card shown in several design styles" width="1200" height="800" loading="lazy">
-      <div class="copy"><span class="tag">New</span><h2>Design</h2><p>UI styles from skeuomorphism to glass, plus white space, hierarchy, colour, type and the UX laws you can measure.</p><span class="prog" id="prog-design"></span></div>
-    </a>
-    <a class="subject" href="../physics-lab/" style="--focus:50% 40%">
-      <img src="physics.jpg" alt="A projectile arc and motion graphs" width="1200" height="800" loading="lazy">
-      <div class="copy"><span class="tag">New</span><h2>Physics</h2><p>Motion, forces, energy, orbits, waves, light and gases as live simulations with graphs.</p><span class="prog" id="prog-physics"></span></div>
-    </a>
-    <a class="subject" href="../bio-lab/" style="--focus:50% 40%">
-      <img src="bio.jpg" alt="A 3D DNA double helix" width="1200" height="800" loading="lazy">
-      <div class="copy"><span class="tag">New</span><h2>Biology</h2><p>Cells, DNA, protein synthesis, genetics, the heart, neurons and homeostasis. Built for pre-med study.</p><span class="prog" id="prog-bio"></span></div>
-    </a>
-    <a class="subject" href="../light-lab/" style="--focus:50% 45%">
-      <img src="light.jpg" alt="A lit sphere with its highlight, core shadow and cast shadow labelled" width="1200" height="800" loading="lazy">
-      <div class="copy"><span class="tag">New</span><h2>Light</h2><p>Light for artists and builders: light versus paint, warm and cool light, drawing shadows, light shows and projection mapping.</p><span class="prog" id="prog-light"></span></div>
-    </a>
-    <a class="subject" href="../anatomy-lab/" style="--focus:50% 45%">
-      <img src="anatomy.jpg" alt="A 3D human skull with cranial and facial bones coloured" width="1200" height="800" loading="lazy">
-      <div class="copy"><span class="tag">New</span><h2>Anatomy</h2><p>The whole body in 3D: skeleton and skull, circulation with blood flow, brain and nerves, pain pathways, organs and female and male anatomy.</p><span class="prog" id="prog-anatomy"></span></div>
-    </a>
-    <a class="subject" href="../crna-lab/" style="--focus:40% 50%">
-      <img src="crna.jpg" alt="Onset and duration bars for four neuromuscular blockers, read from their FDA labels" width="1200" height="800" loading="lazy">
-      <div class="copy"><span class="tag">New</span><h2>CRNA</h2><p>Anesthesia, cardiac and supporting drugs straight from their FDA labels, with flashcards, a mock quiz and airway anatomy in 3D. A study aid, not clinical guidance.</p><span class="prog" id="prog-crna"></span></div>
-    </a>
-    <a class="subject" href="../muscle-lab/" style="--focus:50% 30%">
-      <img src="muscles.jpg" alt="A 3D human body with its muscles labelled" width="1200" height="800" loading="lazy">
-      <div class="copy"><h2>Muscles</h2><p>63 muscles on a 3D body, with origin, insertion and action.</p><span class="prog" id="prog-muscles"></span></div>
-    </a>
-    <a class="subject" href="../elements-lab/" style="--focus:22% 40%">
-      <img src="elements.jpg" alt="A 3D atom above the periodic table" width="1200" height="800" loading="lazy">
-      <div class="copy"><h2>Elements</h2><p>Atoms and the periodic table, with the math, electrons, Lewis dots and a mock exam.</p><span class="prog" id="prog-elements"></span></div>
-    </a>
-  </div>
-</main>
-<script>
-  // Show how far you got in each subject. Both labs keep their scores in this browser.
-  (() => {
-    const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } };
-    const set = (id, text) => { const el = document.getElementById(`prog-${id}`); if (el && text) el.textContent = text; };
-    const tested = Object.keys(read('myo:stats')).length;
-    if (tested) set('muscles', `${tested} of 63 muscles tried`);
-    const elements = Object.keys(read('elements:stats')).filter((k) => /^z\d+$/.test(k)).length;
-    if (elements) set('elements', `${elements} elements tried`);
-    // Kit based labs keep a list of finished chapters under <id>:done
-    for (const id of ['ml', 'audio', 'circuits', 'vr', 'design', 'physics', 'bio', 'anatomy', 'light', 'crna']) {
-      const d = read(`${id}:done`);
-      const n = Array.isArray(d) ? d.length : 0;
-      if (n) set(id, `${n} chapter${n === 1 ? '' : 's'} done`);
-    }
-    const btn = document.getElementById('infoBtn'); const pop = document.getElementById('about');
-    btn.addEventListener('click', (e) => { e.stopPropagation(); pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', String(!pop.hidden)); });
-    document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
-  })();
-</script>
+<body class="study-hub">
+  <header class="header">
+    <a class="brand" href="../../index.html">Rabiat Sadiq</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../index.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="home" aria-hidden="true"></span>
+        <span class="nav-text">Home</span>
+      </a>
+      <a href="../../projects.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="rocket" aria-hidden="true"></span>
+        <span class="nav-text">Projects</span>
+      </a>
+      <a href="../../coursework.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="cap" aria-hidden="true"></span>
+        <span class="nav-text">Coursework</span>
+      </a>
+      <a href="../" class="nav-pill" aria-current="page">
+        <span class="nav-icon ico" data-icon="flask" aria-hidden="true"></span>
+        <span class="nav-text">Lab</span>
+      </a>
+      <a href="../../cool.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="sparkle" aria-hidden="true"></span>
+        <span class="nav-text">Cool</span>
+      </a>
+      <a href="../../contact.html" class="nav-pill">
+        <span class="nav-icon ico" data-icon="mail" aria-hidden="true"></span>
+        <span class="nav-text">Contact</span>
+      </a>
+    </nav>
+    <div class="header-controls">
+      <a class="toggle social-link" href="https://www.linkedin.com/in/rabiat-sadiq/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><span class="ico" data-icon="linkedin" aria-hidden="true"></span></a>
+      <button class="toggle" id="funToggle" title="Fun colors" aria-label="Fun colors"><span class="ico" data-icon="palette" aria-hidden="true"></span></button>
+      <button class="toggle" id="themeToggle" aria-label="Toggle theme"><span class="ico" data-icon="theme" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main style="padding-top: var(--header-height);">
+    <div class="cool-hero">
+      <div class="container section-head">
+        <div>
+          <p class="st-kicker"><a href="../">Lab</a> / Study Lab</p>
+          <h1>What do you want to learn?</h1>
+          <p class="lead" style="margin-top: 16px;">Hands on study labs, each built around one subject. Every chapter has a live demo, a plain words explanation, a going deeper part and a short check. Everything runs on your device and your scores stay in this browser.</p>
+        </div>
+      </div>
+    </div>
+    <section class="container st-wrap" aria-label="Subjects">
+      <ul class="st-grid" role="list">
+      <li class="st-item st-item--hero" style="--i:0">
+        <a class="st-card" href="../ml-lab/">
+          <span class="st-media"><img src="ml.jpg" alt="A small neural network learning to separate two spirals of points" width="1200" height="800" loading="eager" decoding="async"></span>
+          <span class="st-copy">
+            <span class="st-top"><h2 class="st-title">Machine learning</h2><span class="st-tag">New</span></span>
+            <span class="st-desc">From fitting a line to neural networks, convolutions, how LLMs write and how agents use tools and MCP. 28 hands on chapters.</span>
+            <span class="st-prog" id="prog-ml"></span>
+          </span>
+        </a>
+      </li>
+<li class="st-item" style="--i:1">
+        <a class="st-card" href="../audio-lab/">
+          <span class="st-media"><img src="audio.jpg" alt="A live waveform and frequency spectrum" width="1200" height="800" loading="eager" decoding="async"></span>
+          <span class="st-copy">
+            <span class="st-top"><h2 class="st-title">Audio</h2><span class="st-tag">New</span></span>
+            <span class="st-desc">Sound from air pressure to bits: frequency, harmonics, the spectrum, sampling, filters, EQ and compression.</span>
+            <span class="st-prog" id="prog-audio"></span>
+          </span>
+        </a>
+      </li>
+<li class="st-item" style="--i:2">
+        <a class="st-card" href="../circuits-lab/">
+          <span class="st-media"><img src="circuits.jpg" alt="A battery, switch and bulbs with current flowing as dots" width="1200" height="800" loading="eager" decoding="async"></span>
+          <span class="st-copy">
+            <span class="st-top"><h2 class="st-title">Circuits</h2><span class="st-tag">New</span></span>
+            <span class="st-desc">Build circuits and watch current flow. Ohm's law, series and parallel, capacitors, LEDs and fuses.</span>
+            <span class="st-prog" id="prog-circuits"></span>
+          </span>
+        </a>
+      </li>
+<li class="st-item" style="--i:3">
+        <a class="st-card" href="../vr-lab/">
+          <span class="st-media"><img src="vr.jpg" alt="Left and right eye views of a 3D scene" width="1200" height="800" loading="lazy" decoding="async"></span>
+          <span class="st-copy">
+            <span class="st-top"><h2 class="st-title">VR and XR</h2><span class="st-tag">New</span></span>
+            <span class="st-desc">How headsets trick your eyes: stereo depth, lenses, tracking, latency, foveated rendering and comfort.</span>
+            <span class="st-prog" id="prog-vr"></span>
+          </span>
+        </a>
+      </li>
+<li class="st-item" style="--i:4">
+        <a class="st-card" href="../design-lab/">
+          <span class="st-media"><img src="design.jpg" alt="The same interface card shown in several design styles" width="1200" height="800" loading="lazy" decoding="async"></span>
+          <span class="st-copy">
+            <span class="st-top"><h2 class="st-title">Design</h2><span class="st-tag">New</span></span>
+            <span class="st-desc">UI styles from skeuomorphism to glass, plus white space, hierarchy, colour, type and the UX laws you can measure.</span>
+            <span class="st-prog" id="prog-design"></span>
+          </span>
+        </a>
+      </li>
+<li class="st-item" style="--i:5">
+        <a class="st-card" href="../physics-lab/">
+          <span class="st-media"><img src="physics.jpg" alt="A projectile arc and motion graphs" width="1200" height="800" loading="lazy" decoding="async"></span>
+          <span class="st-copy">
+            <span class="st-top"><h2 class="st-title">Physics</h2><span class="st-tag">New</span></span>
+            <span class="st-desc">Motion, forces, energy, orbits, waves, light and gases as live simulations with graphs.</span>
+            <span class="st-prog" id="prog-physics"></span>
+          </span>
+        </a>
+      </li>
+<li class="st-item" style="--i:6">
+        <a class="st-card" href="../bio-lab/">
+          <span class="st-media"><img src="bio.jpg" alt="A 3D DNA double helix" width="1200" height="800" loading="lazy" decoding="async"></span>
+          <span class="st-copy">
+            <span class="st-top"><h2 class="st-title">Biology</h2><span class="st-tag">New</span></span>
+            <span class="st-desc">Cells, DNA, protein synthesis, genetics, the heart, neurons and homeostasis. Built for pre-med study.</span>
+            <span class="st-prog" id="prog-bio"></span>
+          </span>
+        </a>
+      </li>
+<li class="st-item" style="--i:7">
+        <a class="st-card" href="../light-lab/">
+          <span class="st-media"><img src="light.jpg" alt="A lit sphere with its highlight, core shadow and cast shadow labelled" width="1200" height="800" loading="lazy" decoding="async"></span>
+          <span class="st-copy">
+            <span class="st-top"><h2 class="st-title">Light</h2><span class="st-tag">New</span></span>
+            <span class="st-desc">Light for artists and builders: light versus paint, warm and cool light, drawing shadows, light shows and projection mapping.</span>
+            <span class="st-prog" id="prog-light"></span>
+          </span>
+        </a>
+      </li>
+<li class="st-item" style="--i:8">
+        <a class="st-card" href="../anatomy-lab/">
+          <span class="st-media"><img src="anatomy.jpg" alt="A 3D human skull with cranial and facial bones coloured" width="1200" height="800" loading="lazy" decoding="async"></span>
+          <span class="st-copy">
+            <span class="st-top"><h2 class="st-title">Anatomy</h2><span class="st-tag">New</span></span>
+            <span class="st-desc">The whole body in 3D: skeleton and skull, circulation with blood flow, brain and nerves, pain pathways, organs and female and male anatomy.</span>
+            <span class="st-prog" id="prog-anatomy"></span>
+          </span>
+        </a>
+      </li>
+<li class="st-item" style="--i:9">
+        <a class="st-card" href="../crna-lab/">
+          <span class="st-media"><img src="crna.jpg" alt="Onset and duration bars for four neuromuscular blockers, read from their FDA labels" width="1200" height="800" loading="lazy" decoding="async"></span>
+          <span class="st-copy">
+            <span class="st-top"><h2 class="st-title">CRNA</h2><span class="st-tag">New</span></span>
+            <span class="st-desc">Anesthesia, cardiac and supporting drugs straight from their FDA labels, with flashcards, a mock quiz and airway anatomy in 3D. A study aid, not clinical guidance.</span>
+            <span class="st-prog" id="prog-crna"></span>
+          </span>
+        </a>
+      </li>
+<li class="st-item" style="--i:10">
+        <a class="st-card" href="../muscle-lab/">
+          <span class="st-media"><img src="muscles.jpg" alt="A 3D human body with its muscles labelled" width="1200" height="800" loading="lazy" decoding="async"></span>
+          <span class="st-copy">
+            <span class="st-top"><h2 class="st-title">Muscles</h2></span>
+            <span class="st-desc">63 muscles on a 3D body, with origin, insertion and action.</span>
+            <span class="st-prog" id="prog-muscles"></span>
+          </span>
+        </a>
+      </li>
+<li class="st-item" style="--i:11">
+        <a class="st-card" href="../elements-lab/">
+          <span class="st-media"><img src="elements.jpg" alt="A 3D atom above the periodic table" width="1200" height="800" loading="lazy" decoding="async"></span>
+          <span class="st-copy">
+            <span class="st-top"><h2 class="st-title">Elements</h2></span>
+            <span class="st-desc">Atoms and the periodic table, with the math, electrons, Lewis dots and a mock exam.</span>
+            <span class="st-prog" id="prog-elements"></span>
+          </span>
+        </a>
+      </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year"></span> Rabiat Sadiq</p>
+    <p class="footer-tagline">Can't believe this is not a portfolio.</p>
+    <div class="footer-links">
+      <a href="../../contact.html">Email</a>
+      <a href="https://github.com/RabiatS" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/rabiat-sadiq/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </footer>
 </body>
 </html>
