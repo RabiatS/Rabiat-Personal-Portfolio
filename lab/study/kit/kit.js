@@ -57,6 +57,9 @@ const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 
 function applyLook() {
   const root = document.documentElement;
   root.dataset.kitLook = 'b';
+  let quiz = (/[?&]quiz=([123])/.exec(location.search) || [])[1];
+  try { if (quiz) sessionStorage.setItem('kitQuiz', quiz); else quiz = sessionStorage.getItem('kitQuiz'); } catch { /* storage blocked */ }
+  root.dataset.quiz = quiz || '1';
   let saved = null;
   try { saved = localStorage.getItem('theme'); } catch { /* storage blocked */ }
   root.classList.toggle('dark', !saved || saved === 'dark');
@@ -315,8 +318,8 @@ export function createLab(cfg) {
             const j = +b.dataset.j; const ok = j === q.answer; if (ok) right++;
             qb.querySelectorAll('.choice').forEach((x) => { x.disabled = true; if (+x.dataset.j === q.answer) x.classList.add('right'); });
             if (!ok) b.classList.add('wrong');
-            const fb = h(`<div class="fb ${ok ? 'ok' : 'bad'}">${ok ? 'Right. ' : 'Not quite. '}${q.why || ''}</div>`);
-            const nx = h(`<div class="row"><button class="btn sm">${k + 1 < questions.length ? 'Next question' : 'See score'}</button></div>`);
+            const fb = h(`<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Right.' : 'Not quite.'}</b> ${q.why || ''}</div>`);
+            const nx = h(`<div class="row k-nx"><button class="btn sm">${k + 1 < questions.length ? 'Next question' : 'See score'}</button></div>`);
             qb.append(fb, nx);
             nx.querySelector('button').onclick = () => { k++; render(); };
           }));
