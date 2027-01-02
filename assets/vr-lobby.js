@@ -66,7 +66,7 @@ function roomTheme(t) {
   if (ROOM === 'b') Object.assign(t, {
     heading: ink, lead: ink2, eyebrow: ink2, text: ink, muted: ink2, soft: '#7a7885',
     skyTop: [0.925, 0.918, 0.94], skyHor: mixRgb([0.93, 0.91, 0.96], t.p, 0.1), skyLow: [0.9, 0.89, 0.93],
-    floor: [0.9, 0.89, 0.925], grid: mixRgb([0.5, 0.48, 0.6], t.p, 0.2), neb: 1, mode: 2, gridAmt: 0,
+    floor: [0.9, 0.89, 0.925], grid: mixRgb([0.5, 0.48, 0.6], t.p, 0.2), neb: 1, mode: 2, gridAmt: LAYOUT === 3 ? 0.9 : 0,
     glassA: [1, 1, 1], glassB: [0.98, 0.975, 0.99], glassAlpha: [0.55, 0.68], edge: 0.75, glow: 0.12, sheen: 0.05,
   });
   if (ROOM === 'c') Object.assign(t, {
@@ -813,7 +813,8 @@ function layoutDetail(p, pal) {
   let y = pad;
   // Leave room on the right for the close button
   const meta = [p.category, p.year].filter(Boolean).map(clean).join('  \u00b7  ');
-  ops.push(text(ellipsize(meta.toUpperCase(), 0.042, 600, cw - 0.17, 0.12), x0, base(y, 0.042), 0.042, { weight: 600, color: pal.accentText, track: 0.12 }));
+  if (ROOM) ops.push(text(ellipsize(meta, 0.046, 500, cw - 0.17), x0, base(y, 0.042), 0.046, { weight: 500, color: pal.soft }));
+  else ops.push(text(ellipsize(meta.toUpperCase(), 0.042, 600, cw - 0.17, 0.12), x0, base(y, 0.042), 0.042, { weight: 600, color: pal.accentText, track: 0.12 }));
   y += 0.042 * 1.3 + 0.03;
   for (const l of wrap(clean(p.title), 0.09, W_HEAD, cw, 2, TR.h2)) {
     ops.push(text(l, x0, base(y, 0.09, 1.12), 0.09, { weight: W_HEAD, color: pal.heading, track: TR.h2 }));
@@ -822,7 +823,7 @@ function layoutDetail(p, pal) {
   if (p.subtitle) {
     y += 0.008;
     for (const l of wrap(clean(p.subtitle), 0.058, 500, cw, 2)) {
-      ops.push(text(l, x0, base(y, 0.058, 1.3), 0.058, { weight: 500, color: pal.text }));
+      ops.push(text(l, x0, base(y, 0.058, 1.3), 0.058, { weight: ROOM ? 400 : 500, color: ROOM ? pal.lead : pal.text }));
       y += 0.058 * 1.3;
     }
   }
@@ -964,7 +965,7 @@ void main() {
   vec2 gl = abs(fract(gp - 0.5) - 0.5) / max(fw, 1e-4);
   float line = 1.0 - min(min(gl.x, gl.y), 1.0);
   float lod = 1.0 - smoothstep(0.25, 0.7, max(fw.x, fw.y));
-  float grid = line * lod * (1.0 - smoothstep(1.2, 7.5, r)) * smoothstep(0.75, 1.1, r);
+  float grid = line * lod * (1.0 - smoothstep(1.2, uGridAmt > 0.0 && uGridAmt < 0.99 ? 11.0 : 7.5, r)) * smoothstep(0.75, 1.1, r);
   // Platform ring under the viewer
   float rd = abs(r - 0.62);
   float ring = (1.0 - smoothstep(0.0, 0.006 + fwidth(r), rd)) + exp(-rd * 22.0) * 0.35;
@@ -1971,6 +1972,7 @@ function labTiles(thetaOf, y, w, h, group) {
   });
 }
 
+const layoutExtras = [];
 function buildLayout(kind) {
   const { data } = content;
   const featured = featuredEntries();
@@ -2099,6 +2101,30 @@ function buildLayout(kind) {
     addA11y(card, 'card', '');
   });
   singlePageGallery(featured, cards);
+  if (!/[?&]lines=0/.test(location.search)) {
+    // Faint lines join the floating work like stars, drawn just behind the cards
+    const spot = (theta, y, r) => new THREE.Vector3(r * Math.sin(theta * DEG), y, -r * Math.cos(theta * DEG));
+    const c3 = (c) => new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace);
+    const col = c3(pal.dark ? mixRgb(mixRgb(pal.p, pal.a, 0.5), [1, 1, 1], 0.4) : mixRgb(mixRgb(pal.p, pal.a, 0.5), [0.3, 0.28, 0.36], 0.35));
+    for (const sign of [-1, 1]) {
+      const pts = [spot(sign * 19, 1.5 + 0.05, R + 0.1)];
+      featured.forEach((f, i) => {
+        if ((i % 2 ? 1 : -1) !== sign) return;
+        const k = (i / 2) | 0;
+        pts.push(spot(sign * (31 + k * 15.5), k % 2 ? 1.2 : 1.82, (k % 2 ? 2.35 : 2.15) + 0.1));
+      });
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      // A thin tube rather than a GL line, which is always 1 px and vanishes in a headset
+      const path = new THREE.CurvePath();
+      for (let j = 1; j < pts.length; j++) path.add(new THREE.LineCurve3(pts[j - 1], pts[j]));
+      const line = new THREE.Mesh(new THREE.TubeGeometry(path, (pts.length - 1) * 8, 0.0035, 6, false), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: pal.dark ? 0.45 : 0.4, depthWrite: false }));
+      line.renderOrder = -3;
+      const dots = new THREE.Points(geo, new THREE.PointsMaterial({ color: col, size: 0.03, transparent: true, opacity: 0.7, depthWrite: false }));
+      dots.renderOrder = -3;
+      (sign < 0 ? groups.left : groups.right).add(line, dots);
+      layoutExtras.push(line, dots);
+    }
+  }
   const EW = 1.0;
   sectionLabel(data.experience.title, 98, 2.02, groups.right, 'head:experience');
   const expH = experiencePanel(98 + arcDeg(EW / 2), 1.95, EW, groups.right);
@@ -2111,6 +2137,7 @@ function rebuildUI() {
   finishClose();
   if (firstHint) { firstHint.dispose(); firstHint = null; }
   [...panels].forEach((p) => p.dispose());
+  layoutExtras.splice(0).forEach((o) => { o.removeFromParent(); o.geometry.dispose(); o.material.dispose(); });
   a11y.textContent = '';
   focused = null;
   buildUI();
@@ -2981,6 +3008,7 @@ function frame(now) {
   dim += (dimT - dim) * damp(REDUCE ? 40 : 8, dt);
   updateFly(dt);
   for (const p of panels) p.update(dt, dim);
+  for (const o of layoutExtras) { if (o.userData.base == null) o.userData.base = o.material.opacity; o.material.opacity = o.userData.base * (1 - 0.85 * dim); }
   updateBlink(dt);
   if (mascotWait > 0) mascotWait -= dt;
   else if (mascotIntro > 0.0005) mascotIntro -= mascotIntro * damp(4.5, dt);
