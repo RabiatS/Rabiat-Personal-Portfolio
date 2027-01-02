@@ -151,7 +151,7 @@ function init() {
 
   // ---------- Moods ----------
   // window.vrMood('sleepy' | 'surprised' | 'love' | 'dizzy' | 'wink' | 'curious', ms) shows a face for a while
-  let mood = null; let moodUntil = 0;
+  let mood = null; let moodUntil = 0; let moodTilt = 0;
   window.vrMood = (m, ms = 2400) => { mood = m || null; moodUntil = m ? performance.now() + ms : 0; };
   function drawMood(m, px, py, left) {
     const t = performance.now() / 1000;
@@ -171,7 +171,7 @@ function init() {
       else { eg.beginPath(); eg.roundRect(px - 27, py - 54, 54, 108, 27); eg.fill(); }
       return true;
     }
-    if (m === 'curious') { const h = left ? 118 : 64; eg.beginPath(); eg.roundRect(px - 27, py - h / 2, 54, h, 27); eg.fill(); return true; }
+    if (m === 'curious') { const big = Math.abs(cur.x) < 0.08 ? left : (left ? cur.x < 0 : cur.x >= 0); const h = big ? 112 : 68; eg.beginPath(); eg.roundRect(px - 27, py - h / 2, 54, h, 27); eg.fill(); return true; }
     return false;
   }
 
@@ -260,7 +260,10 @@ function init() {
     const ease = 1 - Math.exp(-dt * 7);
     for (const k of ['x', 'y']) cur[k] += (target[k] - cur[k]) * ease;
     if (mood && now > moodUntil) mood = null;
-    head.rotation.set(cur.y * 0.45, cur.x * 0.6, -cur.x * 0.06 + (mood === 'curious' ? 0.18 : mood === 'sleepy' ? Math.sin(t * 1.6) * 0.05 : 0));
+    // Curious leans gently toward where it is looking (no lean when looking straight ahead), eased in and out
+    const tiltTarget = mood === 'curious' ? -Math.tanh(cur.x * 3) * 0.14 : 0;
+    moodTilt += (tiltTarget - moodTilt) * (1 - Math.exp(-dt * 4));
+    head.rotation.set(cur.y * 0.45, cur.x * 0.6, -cur.x * 0.06 + moodTilt + (mood === 'sleepy' ? Math.sin(t * 1.6) * 0.05 : 0));
     head.position.y = reduce ? 0 : Math.sin(t * 1.1) * 0.025;
     if (stage) { const e = placeStage(); look.x = cur.x * (1 - e); look.y = cur.y * (1 - e); }
     else { look.x = cur.x; look.y = cur.y; }
