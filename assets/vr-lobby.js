@@ -18,9 +18,12 @@ const PPM = 900; // canvas pixels per metre of panel
 const MAX_TEX = 2048;
 const DEG = Math.PI / 180;
 // 'InterVR' is declared with @font-face in vr.html; the rest is the site's stack
-const FONT_FAMILY = 'InterVR';
+// The room follows the site's theme: 'a' is the night sky (dark), 'b' the lilac day (light)
+const ROOM = document.documentElement.classList.contains('dark') ? 'a' : 'b';
+const FONT_FAMILY = ROOM ? 'UrbanistVR' : 'InterVR';
+const W_HEAD = ROOM ? 300 : 800;
 const FONT = `${FONT_FAMILY}, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`;
-const FONT_WEIGHTS = [400, 500, 600, 700, 800];
+const FONT_WEIGHTS = ROOM ? [300, 400, 500, 600, 700] : [400, 500, 600, 700, 800];
 const NATIVE_TRACK = typeof CanvasRenderingContext2D !== 'undefined' && 'letterSpacing' in CanvasRenderingContext2D.prototype;
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
@@ -48,6 +51,25 @@ const saturation = (c) => Math.max(...c) - Math.min(...c);
 const v3 = (c) => new THREE.Vector3(c[0], c[1], c[2]);
 const v4 = (c, a) => new THREE.Vector4(c[0], c[1], c[2], a);
 
+// Room colours layered over the theme. a: aurora night, b: lilac day.
+function roomTheme(t) {
+  if (!ROOM) return t;
+  const ink = '#1c1b22', ink2 = '#5b5966';
+  if (ROOM === 'a') Object.assign(t, {
+    heading: '#f2f3f7', lead: '#c9ccd8', eyebrow: '#a2a7b5', text: '#f2f3f7', muted: '#a2a7b5', soft: '#7d8292',
+    skyTop: [0.02, 0.03, 0.06], skyHor: mixRgb([0.05, 0.06, 0.11], t.p, 0.1), skyLow: [0.03, 0.04, 0.07],
+    floor: [0.035, 0.045, 0.075], grid: mixRgb([0.5, 0.55, 0.7], t.p, 0.3), neb: 1, mode: 1, gridAmt: 0.9,
+    glassA: [0.16, 0.18, 0.26], glassB: [0.09, 0.1, 0.16], glassAlpha: [0.55, 0.62], edge: 0.3, glow: 0.14,
+  });
+  if (ROOM === 'b') Object.assign(t, {
+    heading: ink, lead: ink2, eyebrow: ink2, text: ink, muted: ink2, soft: '#7a7885',
+    skyTop: [0.925, 0.918, 0.94], skyHor: mixRgb([0.93, 0.91, 0.96], t.p, 0.1), skyLow: [0.9, 0.89, 0.93],
+    floor: [0.9, 0.89, 0.925], grid: mixRgb([0.5, 0.48, 0.6], t.p, 0.2), neb: 1, mode: 2, gridAmt: 0.9,
+    glassA: [1, 1, 1], glassB: [0.98, 0.975, 0.99], glassAlpha: [0.55, 0.68], edge: 0.75, glow: 0.12, sheen: 0.05,
+  });
+  t.onFill = t.dark ? '#1c1b22' : '#ffffff';
+  return t;
+}
 function readTheme() {
   const root = document.documentElement;
   const cs = getComputedStyle(root);
@@ -58,7 +80,7 @@ function readTheme() {
   if (!plain && store('rainbowMode') === 'true') { p = rgb('#ff006e'); a = rgb('#8338ec'); }
   if (plain && variant === 'rabiat') { p = rgb('#d62828'); a = rgb('#5eead4'); }
   if (saturation(p) < 0.08 && saturation(a) < 0.08) { p = rgb('#7c3aed'); a = rgb('#ec4899'); }
-  const dark = root.classList.contains('dark') || (plain && variant === 'rabiat');
+  const dark = ROOM === 'a';
   const rainbow = !plain && store('rainbowMode') === 'true';
   const W = [1, 1, 1];
   const K = [0, 0, 0];
@@ -295,7 +317,7 @@ function runOps(ctx, s, ops, pal) {
       ctx.stroke();
       drawText(ctx, { str: o.str, x: o.x + o.w / 2, y: o.y + o.h / 2 + o.size * 0.36, size: o.size, weight: 500, color: pal.chipText, align: 'center' }, s);
     } else if (o.t === 'rule') {
-      ctx.fillStyle = pal.rule;
+      ctx.fillStyle = o.color || pal.rule;
       ctx.fillRect(o.x * s, o.y * s, Math.max(1, o.w * s), Math.max(1, (o.h || 0.002) * s));
     } else if (o.t === 'dot') {
       ctx.beginPath();
@@ -643,7 +665,10 @@ function makeStyles(pal) {
       hoverTint: v4(pal.hoverTint, pal.dark ? 0.32 : 0.98),
       edge: pal.dark ? 0.3 : 0.36, ...edge, ...glow(0.0),
     },
-    primary: {
+    primary: ROOM ? {
+      fillA: v4(pal.dark ? [0.95, 0.953, 0.97] : [0.11, 0.106, 0.133], 1), fillB: v4(pal.dark ? [0.95, 0.953, 0.97] : [0.11, 0.106, 0.133], 1), gradX: 1,
+      edge: 0.2, edgeA: v3([1, 1, 1]), edgeB: v3([1, 1, 1]), ...glow(0.06),
+    } : {
       fillA: v4(pal.p, 1), fillB: v4(pal.a, 1), gradX: 1,
       edge: 0.35, edgeA: v3([1, 1, 1]), edgeB: v3([1, 1, 1]), ...glow(pal.dark ? 0.28 : 0.2),
     },
@@ -673,16 +698,16 @@ function layoutHero(d, pal, w) {
   const ops = [];
   let y = pad;
   // Eyebrow: uppercase, 600, wide tracking, like the site's .eyebrow
-  ops.push(text(d.eyebrow.toUpperCase(), cx, base(y, SZ.tag), SZ.tag, { weight: 600, color: pal.eyebrow, align: 'center', track: TR.eyebrow }));
+  ops.push(text(ROOM ? d.eyebrow : d.eyebrow.toUpperCase(), cx, base(y, SZ.tag), SZ.tag, { weight: ROOM ? 500 : 600, color: pal.eyebrow, align: 'center', track: ROOM ? 0 : TR.eyebrow }));
   y += SZ.tag * 1.3 + 0.03;
   // Both h1 lines share one size, weight 800 and -0.04em, as on the homepage
   const hs = Math.min(
-    fitSize(d.name, 800, SZ.display, 0.08, inner, TR.display),
-    fitSize(d.headline, 800, SZ.display, 0.08, inner, TR.display),
+    fitSize(d.name, W_HEAD, SZ.display, 0.08, inner, TR.display),
+    fitSize(d.headline, W_HEAD, SZ.display, 0.08, inner, TR.display),
   );
-  ops.push(text(d.name, cx, base(y, hs, 1.08), hs, { weight: 800, color: pal.heading, align: 'center', track: TR.display }));
+  ops.push(text(d.name, cx, base(y, hs, 1.08), hs, { weight: W_HEAD, color: pal.heading, align: 'center', track: TR.display }));
   y += hs * 1.08;
-  ops.push(text(d.headline, cx, base(y, hs, 1.08), hs, { weight: 800, grad: pal.grad, align: 'center', track: TR.display }));
+  ops.push(text(d.headline, cx, base(y, hs, 1.08), hs, { weight: W_HEAD, ...(ROOM ? { color: pal.lead } : { grad: pal.grad }), align: 'center', track: TR.display }));
   y += hs * 1.08 + 0.04;
   const lines = wrap(d.lead, SZ.body, 400, inner * 0.9, 3);
   for (const l of lines) {
@@ -711,25 +736,6 @@ function layoutButton(label, icon, pal, primary, size = SZ.label) {
   if (icon) ops.push({ t: 'icon', name: icon, x: padX, y: (h - iconS) / 2, size: iconS, color, weight: 2 });
   ops.push(text(label, padX + iconS + gap, h / 2 + size * 0.36, size, { weight: 600, color }));
   return { w, h, ops };
-}
-
-function layoutCard(item, project, pal, w, h) {
-  const pad = 0.032;
-  const ops = [];
-  const imgH = 0.27;
-  const iw = w - pad * 2;
-  ops.push({ t: 'img', entry: loadImage(project.image), x: pad, y: pad, w: iw, h: imgH, r: 0.026, label: project.title });
-  let y = pad + imgH + 0.034;
-  const ts = fitSize(item.title, 700, SZ.title, 0.058, iw, TR.title);
-  ops.push(text(item.title, pad, base(y, ts, 1.15), ts, { weight: 700, color: pal.text, track: TR.title }));
-  y += ts * 1.15 + 0.01;
-  for (const l of wrap(item.line, SZ.body * 0.96, 400, iw, 2)) {
-    ops.push(text(l, pad, base(y, SZ.body * 0.96, 1.32), SZ.body * 0.96, { color: pal.muted }));
-    y += SZ.body * 0.96 * 1.32;
-  }
-  const chips = chipRow(project.tags.slice(0, 3), pad, h - pad - SZ.tag * 2.4, iw, SZ.tag);
-  ops.push(...chips.ops);
-  return ops;
 }
 
 function layoutExperience(d, pal, w) {
@@ -780,16 +786,17 @@ function layoutDetail(p, pal) {
   let y = pad;
   // Leave room on the right for the close button
   const meta = [p.category, p.year].filter(Boolean).map(clean).join('  \u00b7  ');
-  ops.push(text(ellipsize(meta.toUpperCase(), 0.042, 600, cw - 0.17, 0.12), x0, base(y, 0.042), 0.042, { weight: 600, color: pal.accentText, track: 0.12 }));
+  if (ROOM) ops.push(text(ellipsize(meta, 0.046, 500, cw - 0.17), x0, base(y, 0.042), 0.046, { weight: 500, color: pal.soft }));
+  else ops.push(text(ellipsize(meta.toUpperCase(), 0.042, 600, cw - 0.17, 0.12), x0, base(y, 0.042), 0.042, { weight: 600, color: pal.accentText, track: 0.12 }));
   y += 0.042 * 1.3 + 0.03;
-  for (const l of wrap(clean(p.title), 0.09, 800, cw, 2, TR.h2)) {
-    ops.push(text(l, x0, base(y, 0.09, 1.12), 0.09, { weight: 800, color: pal.heading, track: TR.h2 }));
+  for (const l of wrap(clean(p.title), 0.09, W_HEAD, cw, 2, TR.h2)) {
+    ops.push(text(l, x0, base(y, 0.09, 1.12), 0.09, { weight: W_HEAD, color: pal.heading, track: TR.h2 }));
     y += 0.09 * 1.12;
   }
   if (p.subtitle) {
     y += 0.008;
     for (const l of wrap(clean(p.subtitle), 0.058, 500, cw, 2)) {
-      ops.push(text(l, x0, base(y, 0.058, 1.3), 0.058, { weight: 500, color: pal.text }));
+      ops.push(text(l, x0, base(y, 0.058, 1.3), 0.058, { weight: ROOM ? 400 : 500, color: ROOM ? pal.lead : pal.text }));
       y += 0.058 * 1.3;
     }
   }
@@ -846,7 +853,7 @@ float fbm(vec3 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 6; i++) { s += a
 `;
 const SKY_BAKE_FS = /* glsl */`
 uniform vec3 uTop; uniform vec3 uHor; uniform vec3 uLow; uniform vec3 uP; uniform vec3 uA;
-uniform float uNeb; uniform float uDark;
+uniform float uNeb; uniform float uDark; uniform float uMode;
 varying vec2 vUv;
 ${NOISE}
 void main() {
@@ -869,6 +876,26 @@ void main() {
   m *= 1.0 - 0.6 * front;
   m *= smoothstep(-0.08, 0.12, y);
   vec3 neb = mix(uP, uA, smoothstep(0.35, 0.75, n2));
+  if (uMode > 0.5) {
+    if (uMode < 1.5) {
+      // Aurora: slow ribbons of palette light across the northern sky
+      float rib = 0.0;
+      for (int k = 0; k < 3; k++) {
+        float fk = float(k);
+        float cy = 0.22 + 0.1 * fk + 0.06 * sin(lon * (1.6 + fk * 0.7) + fk * 2.1) + 0.05 * (noise(vec3(lon * 1.3, fk, 2.0)) - 0.5);
+        float dy = y - cy;
+        rib += exp(-pow(dy / (0.035 + 0.02 * fk), 2.0)) * (0.55 + 0.45 * noise(vec3(lon * 6.0, fk * 3.0, 1.0))) * smoothstep(-0.2, 0.35, -d.z + 0.4);
+        rib += exp(-max(dy, 0.0) * 9.0) * step(0.0, dy) * 0.18 * exp(-pow(dy / 0.2, 2.0));
+      }
+      vec3 auroraCol = mix(uP, uA, smoothstep(0.15, 0.5, y));
+      col += auroraCol * rib * 0.55;
+    } else {
+      // Lilac day: one soft colour field low on the horizon, nothing else
+      col = mix(col, mix(col, mix(uP, uA, 0.35), 0.35), exp(-pow((y - 0.02) / 0.16, 2.0)) * 0.8);
+    }
+    gl_FragColor = vec4(col, 1.0);
+    return;
+  }
   if (uDark > 0.5) {
     col += neb * m * 0.5 * uNeb;
     col += vec3(0.9, 0.85, 1.0) * pow(m, 3.0) * 0.08;
@@ -898,7 +925,7 @@ varying vec3 vW;
 void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const FLOOR_FS = /* glsl */`
 uniform vec3 uBase; uniform vec3 uHor; uniform vec3 uGrid; uniform vec3 uP; uniform vec3 uA;
-uniform vec2 uCenter; uniform float uDark; uniform float uTime;
+uniform vec2 uCenter; uniform float uDark; uniform float uTime; uniform float uGridAmt;
 varying vec3 vW;
 void main() {
   vec2 p = vW.xz - uCenter;
@@ -908,7 +935,7 @@ void main() {
   vec2 gl = abs(fract(gp - 0.5) - 0.5) / max(fw, 1e-4);
   float line = 1.0 - min(min(gl.x, gl.y), 1.0);
   float lod = 1.0 - smoothstep(0.25, 0.7, max(fw.x, fw.y));
-  float grid = line * lod * (1.0 - smoothstep(1.2, 7.5, r)) * smoothstep(0.75, 1.1, r);
+  float grid = line * lod * (1.0 - smoothstep(1.2, uGridAmt > 0.0 && uGridAmt < 0.99 ? 11.0 : 7.5, r)) * smoothstep(0.75, 1.1, r);
   // Platform ring under the viewer
   float rd = abs(r - 0.62);
   float ring = (1.0 - smoothstep(0.0, 0.006 + fwidth(r), rd)) + exp(-rd * 22.0) * 0.35;
@@ -919,7 +946,7 @@ void main() {
   vec3 poolCol = mix(uP, uA, 0.5 + 0.5 * sin(ang * 1.4));
   vec3 col = uBase;
   col = mix(col, poolCol, pool * (uDark > 0.5 ? 0.22 : 0.12));
-  col = mix(col, uGrid, grid * (uDark > 0.5 ? 0.22 : 0.3));
+  col = mix(col, uGrid, grid * uGridAmt * (uDark > 0.5 ? 0.22 : 0.3));
   col = mix(col, ringCol, clamp(ring, 0.0, 1.0) * (uDark > 0.5 ? 0.85 : 0.6));
   // Glossy falloff: the floor picks up the horizon glow as it recedes
   col = mix(col, uHor, pow(smoothstep(0.5, 20.0, r), 0.45));
@@ -1008,7 +1035,7 @@ function buildEnvironment(renderer, scene, pal) {
     fragmentShader: SKY_BAKE_FS,
     uniforms: {
       uTop: { value: v3(pal.skyTop) }, uHor: { value: v3(pal.skyHor) }, uLow: { value: v3(pal.skyLow) },
-      uP: { value: v3(pal.p) }, uA: { value: v3(pal.a) }, uNeb: { value: pal.neb }, uDark: { value: pal.dark ? 1 : 0 },
+      uP: { value: v3(pal.p) }, uA: { value: v3(pal.a) }, uNeb: { value: pal.neb }, uDark: { value: pal.dark ? 1 : 0 }, uMode: { value: pal.mode || 0 },
     },
     depthTest: false,
     depthWrite: false,
@@ -1072,7 +1099,7 @@ function buildEnvironment(renderer, scene, pal) {
     uniforms: {
       uBase: { value: v3(pal.floor) }, uHor: { value: v3(mixRgb(pal.skyHor, pal.skyLow, 0.15)) }, uGrid: { value: v3(pal.grid) },
       uP: { value: v3(pal.p) }, uA: { value: v3(pal.a) }, uCenter: { value: new THREE.Vector2() },
-      uDark: { value: pal.dark ? 1 : 0 }, uTime: { value: 0 },
+      uDark: { value: pal.dark ? 1 : 0 }, uTime: { value: 0 }, uGridAmt: { value: pal.gridAmt == null ? 1 : pal.gridAmt },
     },
   });
   const floor = new THREE.Mesh(new THREE.CircleGeometry(36, 72), floorMat);
@@ -1096,10 +1123,26 @@ function buildEnvironment(renderer, scene, pal) {
 // Mascot: the homepage headset, scaled down, with shader eyes
 // ---------------------------------------------------------------------------
 const EYES_FS = /* glsl */`
-uniform vec2 uLook; uniform float uLid; uniform float uHappy; uniform vec3 uIris; uniform vec3 uGlow;
+uniform vec2 uLook; uniform float uLid; uniform float uHappy; uniform vec3 uIris; uniform vec3 uGlow; uniform float uLed;
 varying vec2 vUv;
+float sdCapsule(vec2 p, float h, float r) { p.y -= clamp(p.y, -h, h); return length(p) - r; }
 vec3 eye(vec2 p, float cx) {
   vec2 c = vec2(cx + uLook.x * 30.0, 128.0 + uLook.y * 22.0);
+  if (uLed > 0.5) {
+    // White LED capsule with a soft tinted glow; a blink squashes it, happy turns it into an arc
+    vec2 q = p - c;
+    float hh = 38.0 * (1.0 - uLid * 0.92);
+    float d = sdCapsule(q, hh, 20.0);
+    if (uHappy > 0.02) {
+      vec2 a = q - vec2(0.0, -26.0);
+      float ring = abs(length(a) - 44.0) - 9.0;
+      ring = max(ring, a.y + 6.0);
+      d = mix(d, ring, clamp(uHappy * 2.2, 0.0, 1.0));
+    }
+    float core = 1.0 - smoothstep(-1.2, 1.2, d);
+    float glow = exp(-max(d, 0.0) / 16.0) * 0.55;
+    return vec3(1.0) * core + uGlow * glow * (1.0 - core);
+  }
   float d = length(p - c) / 92.0;
   vec3 col; float a;
   if (d < 0.18) { col = mix(vec3(1.0), uIris, d / 0.18); a = 1.0; }
@@ -1162,7 +1205,7 @@ function buildMascot(renderer, pal) {
     blending: THREE.AdditiveBlending,
     uniforms: {
       uLook: { value: new THREE.Vector2() }, uLid: { value: 0 }, uHappy: { value: 0 },
-      uIris: { value: v3(pal.a) }, uGlow: { value: v3(mixRgb(pal.p, pal.a, 0.5)) },
+      uIris: { value: v3(pal.a) }, uGlow: { value: v3(ROOM ? mixRgb(mixRgb(pal.p, pal.a, 0.5), [1, 1, 1], 0.35) : mixRgb(pal.p, pal.a, 0.5)) }, uLed: { value: ROOM ? 1 : 0 },
     },
   });
   // In front of the visor glass (front face at z 0.29) so the shell never cuts the eyes off
@@ -1247,7 +1290,7 @@ function buildMascot(renderer, pal) {
           if (state.blinkT > 0.15) { state.blinkT = -1; state.lid = 0; state.nextBlink = t + 2 + Math.random() * 3; }
         }
       }
-      state.happy += (happyTarget * 0.45 - state.happy) * damp(12, dt);
+      state.happy += (happyTarget * (ROOM ? 1 : 0.45) - state.happy) * damp(12, dt);
       eyeMat.uniforms.uLid.value = state.lid;
       eyeMat.uniforms.uHappy.value = state.happy;
     },
@@ -1384,7 +1427,7 @@ async function boot() {
   renderer.xr.setReferenceSpaceType('local-floor');
   renderer.xr.setFoveation(1);
 
-  pal = readTheme();
+  pal = roomTheme(readTheme());
   styles = makeStyles(pal);
   scene = new THREE.Scene();
   scene.background = new THREE.Color().setRGB(...pal.skyHor, THREE.SRGBColorSpace);
@@ -1443,7 +1486,8 @@ function resize() {
   const aspect = w / h;
   // About 80 degrees across on wide screens, enough of the hero on phones
   const hfov = aspect >= 1.2 ? 80 : 50;
-  camera.fov = clamp(2 * Math.atan(Math.tan((hfov * DEG) / 2) / aspect) / DEG, 50, 92);
+  // At least 58 degrees tall on wide screens, so the headset and the dock both fit
+  camera.fov = clamp(2 * Math.atan(Math.tan((hfov * DEG) / 2) / aspect) / DEG, aspect < 1 ? 50 : 58, aspect < 1 ? 100 : 92);
   camera.aspect = aspect;
   camera.updateProjectionMatrix();
   if (!renderer.xr.isPresenting) renderer.setSize(w, h, false);
@@ -1511,186 +1555,99 @@ function lookAtPanel(panel) {
 const arcDeg = (m, r = R) => (m / r) / DEG;
 
 function buildUI() {
+  return buildLayout();
+}
+
+// Image first: the picture fills the tile, the words sit quietly underneath
+function layoutTile(item, project, pal, w, h, selected) {
+  const pad = 0.026;
+  const iw = w - pad * 2;
+  const ts = 0.058;
+  const textH = ts * 1.2 + 0.052 * 1.3 + 0.03;
+  const imgH = h - pad * 2 - textH;
+  const ops = [{ t: 'img', entry: loadImage(project.image), x: pad, y: pad, w: iw, h: imgH, r: 0.03, label: project.title }];
+  let y = pad + imgH + 0.022;
+  ops.push(text(ellipsize(item.title, ts, 500, iw, -0.01), pad, base(y, ts, 1.2), ts, { weight: 500, color: pal.text, track: -0.01 }));
+  y += ts * 1.2;
+  ops.push(text(ellipsize(item.line, 0.046, 400, iw), pad, base(y, 0.046, 1.3), 0.046, { color: pal.muted }));
+  if (selected) ops.push({ t: 'rule', x: pad, y: h - 0.012, w: iw, h: 0.006, color: css(mixRgb(pal.p, pal.a, 0.5)) });
+  return ops;
+}
+
+function featuredEntries() {
   const { data, projects } = content;
   const byId = new Map(projects.map((p) => [p.id, p]));
-  const HERO_W = 1.84;
-  const COL_W = 0.64;
-  const GAP = 0.05;
-  const ARC_W = COL_W * 2 + GAP;
-  const sideStart = arcDeg(HERO_W / 2) + 4.2; // degrees from centre to the side arcs
-  const centerY = 1.47;
-
-  // ----- Hero -----
-  const hero = layoutHero(data.hero, pal, HERO_W);
-  const heroPanel = new Panel({
-    parent: groups.hero, group: groups.hero, key: 'hero', theta: 0, y: centerY, w: hero.w, h: hero.h, radius: 0.07, margin: 0.07,
-    style: styles.glass, paint: (ctx, s) => runOps(ctx, s, hero.ops, pal),
-  });
-  mascot.root.position.y = centerY + hero.h / 2 + 0.26;
-
-  // Shrink the button row until it fits inside the hero
-  const ctaGap = 0.03;
-  let ctaSize = SZ.label;
-  let ctaLayouts;
-  let total;
-  do {
-    ctaLayouts = data.ctas.map((c) => ({ c, l: layoutButton(c.label, c.icon, pal, c.primary, ctaSize) }));
-    total = ctaLayouts.reduce((s, x) => s + x.l.w, 0) + ctaGap * (ctaLayouts.length - 1);
-    ctaSize *= 0.98;
-  } while (total > HERO_W - 0.16 && ctaSize > 0.042);
-  let x = (HERO_W - total) / 2;
-  const btnY = hero.h / 2 - hero.buttonsTop - ctaLayouts[0].l.h / 2;
-  for (const { c, l } of ctaLayouts) {
-    const cx = x + l.w / 2 - HERO_W / 2;
-    const p = new Panel({
-      parent: heroPanel, key: `cta:${c.label}`, theta: arcDeg(cx), y: btnY, w: l.w, h: l.h, radius: l.h / 2, margin: 0.04, lift: 0.02,
-      style: c.primary ? styles.primary : styles.button, paint: (ctx, s) => runOps(ctx, s, l.ops, pal),
-      onSelect: () => go(c), label: c.label,
-    });
-    addA11y(p, 'cta', c.label, c);
-    x += l.w + ctaGap;
-  }
-
-  // ----- Left arc: featured projects, two by two with paging -----
-  const featured = data.featured.items
+  return data.featured.items
     .map((it) => {
       const p = byId.get(it.id);
       if (!p) return null;
       return { item: it, project: { ...p, image: (p.images || [])[0] || '', tags: (p.tags || []).filter((t) => t !== 'Personal') } };
     })
     .filter(Boolean);
-  const perPage = 4;
-  const pages = Math.max(1, Math.ceil(featured.length / perPage));
-  const CARD_H = 0.75;
-  const blockH = CARD_H * 2 + GAP;
-  const leftStart = -(sideStart + arcDeg(ARC_W));
-  const colTheta = (c, startDeg) => startDeg + arcDeg(c * (COL_W + GAP) + COL_W / 2);
-  const cards = [];
-  gallery = { featured, cards, perPage, pages, page: 0, showPage: null };
-  for (let i = 0; i < perPage; i++) {
-    const row = (i / 2) | 0;
-    const col = i % 2;
-    const card = new Panel({
-      parent: groups.left, group: groups.left, key: `card:${i}`, theta: colTheta(col, leftStart), y: centerY + blockH / 2 - CARD_H / 2 - row * (CARD_H + GAP),
-      w: COL_W, h: CARD_H, radius: 0.05, margin: 0.06, lift: 0.0, style: styles.card,
-      paint: (ctx, s, self) => { if (self.entry) runOps(ctx, s, layoutCard(self.entry.item, self.entry.project, pal, COL_W, CARD_H), pal); },
-      onSelect: () => {},
-    });
-    cards.push(card);
-    addA11y(card, 'card', '');
-  }
-  const showPage = (n, animate) => {
-    const prev = gallery.page;
-    gallery.page = (n + pages) % pages;
-    const dir = Math.sign(n - prev) || 1;
-    cards.forEach((card, i) => {
-      const index = gallery.page * perPage + i;
-      const entry = featured[index] || null;
-      card.entry = entry;
-      card.visible = !!entry;
-      card.onSelect = entry ? () => openDetail(index, 'card') : null;
-      if (card.a11y) {
-        card.a11y.textContent = entry ? `Project: ${entry.item.title}. ${entry.item.line}` : '';
-        card.a11y.hidden = !entry;
-      }
-      card.repaint();
-      if (animate && !REDUCE) {
-        // New page slides up into place, one card after another
-        card.fade = 0;
-        card.rise = dir > 0 ? 0.6 : -0.6;
-        card.wait = i * 0.04;
-      }
-      const img = entry && loadImage(entry.project.image);
-      if (img && !img.ok && !img.failed) img.waiters.push(() => { if (card.entry === entry) card.repaint(); });
-    });
-    pageLabel.repaint();
-  };
-  gallery.showPage = showPage;
+}
 
-  // Header rows above the side arcs: h2 style, 800 and tight tracking
-  const headerY = centerY + blockH / 2 + 0.1;
-  const headerLabel = (str, startDeg, key, group) => {
-    const w = mw(str, SZ.h2, 800, TR.h2) + 0.04;
-    return new Panel({
-      parent: group, group, key, theta: startDeg + arcDeg(w / 2), y: headerY, w, h: 0.12, margin: 0.01, style: styles.label,
-      paint: (ctx, s) => runOps(ctx, s, [text(str, 0.0, 0.09, SZ.h2, { weight: 800, color: pal.heading, track: TR.h2 })], pal),
-    });
-  };
-  headerLabel(data.featured.title, leftStart, 'head:featured', groups.left);
-  const leftEnd = -sideStart;
-  const pagerSize = 0.105;
-  const pageLabelW = 0.17;
-  const mkRound = (icon, deg, key, label, onSelect) => {
-    const p = new Panel({
-      parent: groups.left, group: groups.left, key, theta: deg, y: headerY, w: pagerSize, h: pagerSize, radius: pagerSize / 2, margin: 0.03, style: styles.button,
-      paint: (ctx, s) => runOps(ctx, s, [{ t: 'icon', name: icon, x: pagerSize * 0.2, y: pagerSize * 0.2, size: pagerSize * 0.6, color: pal.text, weight: 2.2 }], pal),
-      onSelect, label,
-    });
-    addA11y(p, 'pager', label);
-    return p;
-  };
-  const nextDeg = leftEnd - arcDeg(pagerSize / 2);
-  const labelDeg = nextDeg - arcDeg(pagerSize / 2 + pageLabelW / 2);
-  const prevDeg = labelDeg - arcDeg(pageLabelW / 2 + pagerSize / 2);
-  const pageLabel = new Panel({
-    parent: groups.left, group: groups.left, key: 'pager:label', theta: labelDeg, y: headerY, w: pageLabelW, h: 0.1, margin: 0.01, style: styles.label,
-    paint: (ctx, s) => runOps(ctx, s, [text(`${gallery.page + 1} / ${pages}`, pageLabelW / 2, 0.07, SZ.small, { weight: 600, color: pal.muted, align: 'center' })], pal),
+// Every project is on screen at once, so the gallery is a single page
+function singlePageGallery(featured, cards, onShow) {
+  gallery = { featured, cards, perPage: featured.length, pages: 1, page: 0, sel: 0, showPage: () => onShow && onShow() };
+  cards.forEach((card, i) => {
+    const entry = featured[i];
+    card.entry = entry;
+    card.visible = !!entry;
+    if (card.a11y) card.a11y.textContent = entry ? `Project: ${entry.item.title}. ${entry.item.line}` : '';
+    const img = entry && loadImage(entry.project.image);
+    if (img && !img.ok && !img.failed) img.waiters.push(() => card.repaint());
   });
-  if (pages > 1) {
-    mkRound('chevL', prevDeg, 'pager:prev', 'Previous projects', () => pageCards(-1));
-    mkRound('chevR', nextDeg, 'pager:next', 'More projects', () => pageCards(1));
-  } else pageLabel.visible = false;
-  showPage(0, false);
+}
 
-  // ----- Right arc: experience and the labs -----
-  const rightStart = sideStart;
-  headerLabel(data.experience.title, rightStart, 'head:experience', groups.right);
-  const exp = layoutExperience(data.experience, pal, ARC_W);
-  const expTop = centerY + blockH / 2;
-  new Panel({
-    parent: groups.right, group: groups.right, key: 'experience', theta: rightStart + arcDeg(ARC_W / 2), y: expTop - exp.h / 2, w: ARC_W, h: exp.h, radius: 0.06, margin: 0.06,
-    style: styles.glass, paint: (ctx, s) => runOps(ctx, s, exp.ops, pal),
+function sectionLabel(str, theta, y, group, key, r = R, align = 'left') {
+  const w = mw(str, SZ.label, 500) + 0.04;
+  return new Panel({
+    parent: group, group, key, theta: align === 'left' ? theta + arcDeg(w / 2, r) : theta, y, r, w, h: 0.09, margin: 0.01, style: styles.label,
+    paint: (ctx, s) => runOps(ctx, s, [text(str, 0.0, 0.066, SZ.label, { weight: 500, color: pal.muted })], pal),
   });
-  // Social links at the end of the header row
-  let end = rightStart + arcDeg(ARC_W);
-  [...(data.links || [])].reverse().forEach((lnk) => {
-    const l = layoutButton(lnk.label, lnk.icon, pal, false, 0.046);
-    const deg = end - arcDeg(l.w / 2);
-    const p = new Panel({
-      parent: groups.right, group: groups.right, key: `link:${lnk.label}`, theta: deg, y: headerY, w: l.w, h: l.h, radius: l.h / 2, margin: 0.03, style: styles.button,
-      paint: (ctx, s) => runOps(ctx, s, l.ops, pal), onSelect: () => go(lnk), label: lnk.label,
-    });
-    addA11y(p, 'link', lnk.label, lnk);
-    end = deg - arcDeg(l.w / 2 + 0.025);
-  });
-  const tileH = blockH - exp.h - GAP;
-  (data.labs || []).slice(0, 2).forEach((lab, i) => {
-    const entry = loadImage(lab.image);
-    const tile = new Panel({
-      parent: groups.right, group: groups.right, key: `lab:${lab.title}`, theta: colTheta(i, rightStart), y: expTop - exp.h - GAP - tileH / 2,
-      w: COL_W, h: tileH, radius: 0.05, margin: 0.06, style: styles.card,
-      paint: (ctx, s) => runOps(ctx, s, layoutLabTile(lab, pal, COL_W, tileH), pal),
-      onSelect: () => go(lab), label: lab.title,
-    });
-    if (entry && !entry.ok) entry.waiters.push(() => tile.repaint());
-    addA11y(tile, 'lab', `${lab.title}: ${lab.line}`, lab);
-  });
+}
 
-  // ----- Navigation dock below eye level, tilted toward the viewer -----
-  // Site navigation, a divider, then Recenter and the sound toggle
+// The intro's buttons, wrapped into rows that are each centred under the text
+function ctaButtons(parentPanel, data, y0, maxW, size = SZ.label) {
+  const gap = 0.03;
+  const rows = [[]];
+  let used = 0;
+  data.ctas.forEach((c) => {
+    const l = layoutButton(c.label, c.icon, pal, c.primary, size);
+    if (rows[rows.length - 1].length && used + gap + l.w > maxW) { rows.push([]); used = 0; }
+    used += (rows[rows.length - 1].length ? gap : 0) + l.w;
+    rows[rows.length - 1].push({ c, l });
+  });
+  let y = y0;
+  rows.forEach((row) => {
+    let x = -(row.reduce((sum, b) => sum + b.l.w, 0) + gap * (row.length - 1)) / 2;
+    row.forEach(({ c, l }) => {
+      const p = new Panel({
+        parent: parentPanel, key: `cta:${c.label}`, theta: arcDeg(x + l.w / 2), y: y - l.h / 2, w: l.w, h: l.h, radius: l.h / 2, margin: 0.04, lift: 0.02,
+        style: c.primary ? styles.primary : styles.button, paint: (ctx, s) => runOps(ctx, s, l.ops, pal), onSelect: () => go(c), label: c.label,
+      });
+      addA11y(p, 'cta', c.label, c);
+      x += l.w + gap;
+    });
+    y -= row[0].l.h + gap;
+  });
+}
+
+function buildDock(dockY, DR = 2.0) {
+  const { data } = content;
   const tools = [
     { label: 'Recenter', icon: 'recenter', action: () => recenter() },
     { label: 'Sound', icon: 'sound', toggle: true, action: () => toggleSound() },
   ];
   const items = [...(data.nav || []), { divider: true }, ...tools];
-  const DR = 2.0;
-  const itemH = 0.158;
-  const dockPad = 0.018;
-  const labelSize = 0.044;
-  const widthOf = (n) => (n.divider ? 0.03 : Math.max(0.19, mw(n.toggle ? 'Muted' : n.label, labelSize, 600) + 0.07));
-  const dockW = items.reduce((s, n) => s + widthOf(n), 0) + (items.length - 1) * 0.008 + dockPad * 2;
+  // Tighter on tall, narrow screens so the whole dock fits across a phone
+  const compact = innerWidth / innerHeight < 0.8;
+  const itemH = 0.15;
+  const dockPad = 0.016;
+  const labelSize = compact ? 0.036 : 0.042;
+  const widthOf = (n) => (n.divider ? 0.03 : Math.max(compact ? 0.14 : 0.18, mw(n.toggle ? 'Muted' : n.label, labelSize, 500) + (compact ? 0.04 : 0.07)));
+  const dockW = items.reduce((sum, n) => sum + widthOf(n), 0) + (items.length - 1) * 0.008 + dockPad * 2;
   const dockH = itemH + dockPad * 2;
-  const dockY = Math.min(0.64, centerY - hero.h / 2 - 0.36);
   let dx = dockPad - dockW / 2;
   const dockOps = [];
   items.forEach((n) => { if (n.divider) dockOps.push({ t: 'rule', x: dx + dockW / 2 + 0.014, y: dockPad + 0.04, w: 0.0022, h: itemH - 0.08 }); dx += widthOf(n) + 0.008; });
@@ -1704,25 +1661,82 @@ function buildUI() {
     const cx = dx + iw / 2;
     dx += iw + 0.008;
     if (n.divider) return;
-    const icon = 0.054;
+    const icon = 0.05;
     const p = new Panel({
-      parent: dock, key: `dock:${n.label}`, theta: arcDeg(cx, DR), y: 0, w: iw, h: itemH, radius: 0.05, margin: 0.02, lift: 0.012,
-      style: styles.ghost,
+      parent: dock, key: `dock:${n.label}`, theta: arcDeg(cx, DR), y: 0, w: iw, h: itemH, radius: itemH / 2, margin: 0.02, lift: 0.012, style: styles.ghost,
       paint: (ctx, s) => {
         const name = n.toggle ? (sound.on ? 'sound' : 'mute') : n.icon;
         const label = n.toggle ? (sound.on ? 'Sound' : 'Muted') : n.label;
         runOps(ctx, s, [
-          { t: 'icon', name, x: (iw - icon) / 2, y: 0.026, size: icon, color: pal.text, weight: 1.9 },
-          text(label, iw / 2, 0.132, fitSize(label, 600, labelSize, 0.036, iw - 0.024), { weight: 600, color: pal.muted, align: 'center' }),
+          { t: 'icon', name, x: (iw - icon) / 2, y: 0.024, size: icon, color: pal.text, weight: 1.6 },
+          text(label, iw / 2, 0.126, fitSize(label, 500, labelSize, 0.03, iw - 0.024), { weight: 500, color: pal.muted, align: 'center' }),
         ], pal);
       },
       onSelect: () => (n.action ? n.action() : go(n)), label: n.label,
     });
-    if (n.toggle) {
-      gallery.soundItem = p;
-      addA11y(p, 'tool', soundLabel());
-    } else addA11y(p, n.action ? 'tool' : 'nav', n.label, n.action ? null : n);
+    if (n.toggle) { gallery.soundItem = p; addA11y(p, 'tool', soundLabel()); } else addA11y(p, n.action ? 'tool' : 'nav', n.label, n.action ? null : n);
   });
+}
+
+function experiencePanel(theta, yTop, w, group, glass = true) {
+  const { data } = content;
+  const exp = layoutExperience(data.experience, pal, w);
+  new Panel({
+    parent: group, group, key: 'experience', theta, y: yTop - exp.h / 2, w, h: exp.h, radius: 0.06, margin: 0.06,
+    style: glass ? styles.glass : styles.label, paint: (ctx, s) => runOps(ctx, s, exp.ops, pal),
+  });
+  return exp.h;
+}
+
+function labTiles(thetaOf, y, w, h, group) {
+  (content.data.labs || []).slice(0, 2).forEach((lab, i) => {
+    const entry = loadImage(lab.image);
+    const tile = new Panel({
+      parent: group, group, key: `lab:${lab.title}`, theta: thetaOf(i), y, w, h, radius: 0.05, margin: 0.06, style: styles.card,
+      paint: (ctx, s) => runOps(ctx, s, layoutLabTile(lab, pal, w, h), pal), onSelect: () => go(lab), label: lab.title,
+    });
+    if (entry && !entry.ok) entry.waiters.push(() => tile.repaint());
+    addA11y(tile, 'lab', `${lab.title}: ${lab.line}`, lab);
+  });
+}
+
+const layoutExtras = [];
+function buildLayout() {
+  const { data } = content;
+  const featured = featuredEntries();
+  const cards = [];
+
+  // ----- Constellation -----
+  const IW = 1.5;
+  const INTRO_Y = 1.3;
+  const intro = layoutHero(data.hero, pal, IW);
+  const introPanel = new Panel({
+    parent: groups.hero, group: groups.hero, key: 'hero', theta: 0, y: INTRO_Y, w: IW, h: intro.h, margin: 0.02, style: styles.label,
+    paint: (ctx, s) => runOps(ctx, s, intro.ops, pal),
+  });
+  mascot.root.position.set(0, INTRO_Y + intro.h / 2 + 0.13, -R + 0.17);
+  ctaButtons(introPanel, data, intro.h / 2 - intro.buttonsTop, IW, 0.05);
+  const TW = 0.5, TH = 0.58;
+  featured.forEach((f, i) => {
+    const sideSign = i % 2 ? 1 : -1;
+    const k = (i / 2) | 0;
+    const theta = sideSign * (31 + k * 15.5);
+    const y = k % 2 ? 1.2 : 1.82;
+    const r = k % 2 ? 2.35 : 2.15;
+    const card = new Panel({
+      parent: sideSign < 0 ? groups.left : groups.right, group: sideSign < 0 ? groups.left : groups.right, key: `card:${i}`, theta, y, r, w: TW, h: TH, radius: 0.05, margin: 0.06, style: styles.card,
+      paint: (ctx, s, self) => { if (self.entry) runOps(ctx, s, layoutTile(self.entry.item, self.entry.project, pal, TW, TH), pal); },
+      onSelect: () => openDetail(i, 'card'),
+    });
+    cards.push(card);
+    addA11y(card, 'card', '');
+  });
+  singlePageGallery(featured, cards);
+  const EW = 1.0;
+  sectionLabel(data.experience.title, 98, 2.02, groups.right, 'head:experience');
+  const expH = experiencePanel(98 + arcDeg(EW / 2), 1.95, EW, groups.right);
+  labTiles((i) => -(98 + arcDeg(0.25)) - i * arcDeg(0.55), 1.5, 0.5, 0.56, groups.left);
+  buildDock(0.5, 1.9);
 }
 
 function rebuildUI() {
@@ -1730,6 +1744,7 @@ function rebuildUI() {
   finishClose();
   if (firstHint) { firstHint.dispose(); firstHint = null; }
   [...panels].forEach((p) => p.dispose());
+  layoutExtras.splice(0).forEach((o) => { o.removeFromParent(); o.geometry.dispose(); o.material.dispose(); });
   a11y.textContent = '';
   focused = null;
   buildUI();
@@ -2600,6 +2615,7 @@ function frame(now) {
   dim += (dimT - dim) * damp(REDUCE ? 40 : 8, dt);
   updateFly(dt);
   for (const p of panels) p.update(dt, dim);
+  for (const o of layoutExtras) { if (o.userData.base == null) o.userData.base = o.material.opacity; o.material.opacity = o.userData.base * (1 - 0.85 * dim); }
   updateBlink(dt);
   if (mascotWait > 0) mascotWait -= dt;
   else if (mascotIntro > 0.0005) mascotIntro -= mascotIntro * damp(4.5, dt);
