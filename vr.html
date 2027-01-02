@@ -43,9 +43,16 @@
     }
   </script>
   <link rel="preload" href="assets/vr/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script>document.documentElement.dataset.room=document.documentElement.classList.contains('dark')?'a':'b';</script>
   <style>
     /* Inter (OFL, assets/vr/fonts/OFL.txt), self hosted so the canvas text in the
        3D scene looks the same on every headset instead of falling back to Roboto */
+    @font-face {
+      font-family: 'UrbanistVR';
+      src: url('assets/vr/fonts/urbanist-latin-wght-normal.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: block;
+    }
     @font-face {
       font-family: 'InterVR';
       src: url('assets/vr/fonts/inter-latin-wght-normal.woff2') format('woff2');
@@ -269,7 +276,56 @@
     @media (prefers-reduced-motion: reduce) {
       .vr-overlay, .vr-hud, .vr-btn { transition: none; }
     }
-  </style>
+      /* The room's 2D layer in the site's Luminous look: 'a' night (dark), 'b' lilac day (light) */
+    html[data-room] body, html[data-room] .vr-card, html[data-room] button, html[data-room] a { font-family: 'UrbanistVR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    html[data-room] .vr-card { border-radius: 28px; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+    html[data-room="b"] .vr-card { background: rgba(255, 255, 255, 0.62) !important; border: 1px solid rgba(255, 255, 255, 0.8) !important; color: #1c1b22; box-shadow: 0 24px 60px rgba(42, 36, 51, 0.14) !important; }
+    html[data-room="a"] .vr-card { background: rgba(18, 22, 36, 0.62) !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; color: #f2f3f7; }
+    html[data-room] .vr-card h1, html[data-room] .vr-card h1 span { font-weight: 300 !important; letter-spacing: -0.03em; background: none !important; -webkit-text-fill-color: currentColor !important; color: inherit !important; }
+    html[data-room="b"] .vr-card p { color: #5b5966 !important; }
+    html[data-room="a"] .vr-card p { color: #a2a7b5 !important; }
+    html[data-room] .vr-btn, html[data-room] .vr-pill { font-weight: 500 !important; }
+    html[data-room] .vr-btn--primary, html[data-room] .vr-btn--primary:hover, html[data-room] .vr-pill--accent { background: #1c1b22 !important; color: #fff !important; box-shadow: none !important; }
+    html[data-room="a"] .vr-btn--primary, html[data-room="a"] .vr-btn--primary:hover, html[data-room="a"] .vr-pill--accent { background: #f2f3f7 !important; color: #1c1b22 !important; }
+    html[data-room] .vr-btn:active { transform: scale(0.97); }
+
+    /* The room's 2D layer, in the site's quiet look: no pink badge, no purple wash */
+    html[data-room] .vr-overlay { background: rgba(236, 234, 240, 0.42); }
+    html[data-room="a"] .vr-overlay { background: rgba(6, 8, 16, 0.5); }
+    html[data-room] .vr-card__badge { color: inherit; background: rgba(255, 255, 255, 0.5); border-color: rgba(255, 255, 255, 0.8); font-weight: 500; letter-spacing: 0; }
+    html[data-room="a"] .vr-card__badge { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); }
+    html[data-room="b"] .vr-hint { color: #5b5966; }
+    html[data-room="a"] .vr-hint { color: #a2a7b5; }
+    html[data-room] .vr-pill:focus-visible, html[data-room] .vr-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+    /* Motion. Panel reveal from transitions.dev (free, see transitions.dev/terms.html):
+       the card drops in 10px with a fade and a 2px blur that clears, then its
+       contents rise 8px, 40ms apart. The top bar and tip reveal the same way. */
+    html[data-room] { --panel-open-dur: 400ms; --panel-close-dur: 350ms; --panel-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+    html[data-room] .vr-overlay { transition: opacity var(--panel-close-dur) var(--panel-ease), visibility var(--panel-close-dur) var(--panel-ease); }
+    html[data-room] .vr-card { animation: vr-panel-in var(--panel-open-dur) var(--panel-ease) both; transition: transform var(--panel-close-dur) var(--panel-ease), filter var(--panel-close-dur) var(--panel-ease); }
+    html[data-room] .vr-overlay.is-hidden .vr-card { transform: translateY(-10px) scale(0.98); filter: blur(2px); }
+    html[data-room] .vr-card > * { animation: vr-rise var(--panel-open-dur) var(--panel-ease) both; }
+    html[data-room] .vr-card > :nth-child(1) { animation-delay: 80ms; }
+    html[data-room] .vr-card > :nth-child(2) { animation-delay: 120ms; }
+    html[data-room] .vr-card > :nth-child(3) { animation-delay: 160ms; }
+    html[data-room] .vr-card > :nth-child(4) { animation-delay: 200ms; }
+    html[data-room] .vr-card > :nth-child(5) { animation-delay: 240ms; }
+    html[data-room] .vr-hud { transition: opacity var(--panel-open-dur) var(--panel-ease), transform var(--panel-open-dur) var(--panel-ease), filter var(--panel-open-dur) var(--panel-ease); }
+    html[data-room] .vr-hud--top.is-hidden { transform: translateY(-10px); filter: blur(2px); }
+    html[data-room] .vr-hud--bottom.is-hidden { transform: translate(-50%, -10px); filter: blur(2px); }
+    html[data-room] .vr-btn { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s, color 0.15s; }
+    html[data-room] .vr-btn:active, html[data-room] .vr-pill:active { transform: scale(0.97); transition-duration: 0.1s; }
+    @keyframes vr-panel-in { from { opacity: 0; transform: translateY(-10px); filter: blur(2px); } }
+    @keyframes vr-rise { from { opacity: 0; transform: translateY(8px); } }
+    @media (prefers-reduced-motion: reduce) {
+      html[data-room] .vr-card, html[data-room] .vr-card > * { animation-name: vr-fade; }
+      html[data-room] .vr-overlay.is-hidden .vr-card, html[data-room] .vr-hud--top.is-hidden { transform: none; filter: none; }
+      html[data-room] .vr-hud--bottom.is-hidden { transform: translateX(-50%); filter: none; }
+      html[data-room] .vr-btn:active, html[data-room] .vr-pill:active { transform: none; }
+      @keyframes vr-fade { from { opacity: 0; } }
+    }
+</style>
   <!-- Privacy friendly visit counts (no cookies): https://rabiatsadiq.goatcounter.com -->
   <script data-goatcounter="https://rabiatsadiq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
