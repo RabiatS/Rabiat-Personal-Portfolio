@@ -97,8 +97,8 @@ html[data-kit-look="b"]:not(.dark) :is(.k-top, .k-side, .k-over, .k-drawer, .pop
   --text: #1c1b22; --text-2: #2c2a33; --muted: #4f4d58; --subtle: #6a6874;
   --glass: rgba(255, 255, 255, 0.55); --on-bg: rgba(28, 27, 34, 0.08);
   --r-bone: #1c1b22; --r-void: #ffffff; --r-midnight: rgba(28, 27, 34, 0.14);
-  --teal: #0f6f68; --c1: #0f6f68; --c2: #9a4d06; --c3: #5b34c9; --c4: #b0173c; --c5: #1d4fc4; --c6: #4a6f0c;
-  --ok: #157a3c; --ok-soft: rgba(21, 122, 60, 0.1); --bad: #5b34c9; --bad-soft: rgba(91, 52, 201, 0.1);
+  --teal: #0a5650; --c1: #0a5650; --c2: #743a04; --c3: #4824a6; --c4: #86112e; --c5: #1a3f9c; --c6: #37530a;
+  --ok: #0e5c2d; --ok-soft: rgba(14, 92, 45, 0.1); --bad: #4824a6; --bad-soft: rgba(91, 52, 201, 0.1);
   color: var(--text);
 }
 html[data-kit-look="a"]:not(.dark) .btn:hover:not(:disabled), html[data-kit-look="b"]:not(.dark) .btn:hover:not(:disabled) { background: #000; border-color: #000; }
