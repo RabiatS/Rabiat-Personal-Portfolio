@@ -32,7 +32,7 @@
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s7: 32px;
   --spring: cubic-bezier(0.16, 1, 0.3, 1);
   --page: min(1200px, calc(100vw - 48px));
-  color-scheme: light;
+  color-scheme: only light;
 }
 :root.dark {
   --ground: #0b0f1a;

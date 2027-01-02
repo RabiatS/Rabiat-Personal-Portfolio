@@ -110,7 +110,7 @@ html:not(.plain-mode) {
    glass: ~1.6px blur, no fill, just a hairline border and a soft shadow. */
 
 html {
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 html.dark {
